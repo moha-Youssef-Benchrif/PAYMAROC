@@ -4,7 +4,7 @@ import json, sys, os
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -35,10 +35,16 @@ txt = lambda runs: ''.join(r['t'] for r in runs)
 for b in blocks:
     k = b['k']
     if k == 'header':
-        t = d.add_table(rows=1, cols=2); t.autofit = False
-        for c, w in zip(t.rows[0].cells, (Cm(8), Cm(9.4))): c.width = w
-        p = t.rows[0].cells[0].paragraphs[0]; r = p.add_run(b['l']); r.bold = True; r.font.size = Pt(13); r.font.color.rgb = GREEN
-        p2 = t.rows[0].cells[1].paragraphs[0]; p2.alignment = WD_ALIGN_PARAGRAPH.RIGHT; r2 = p2.add_run(b['r']); r2.font.size = Pt(9)
+        has_logo = b.get('logo') and os.path.exists(f'{src}/note-logo.png')
+        t = d.add_table(rows=1, cols=3 if has_logo else 2); t.autofit = False
+        widths = (Cm(1.8), Cm(6.7), Cm(8.9)) if has_logo else (Cm(8), Cm(9.4))
+        for i, w in enumerate(widths): t.columns[i].width = w
+        for c, w in zip(t.rows[0].cells, widths): c.width = w; c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+        cells = t.rows[0].cells
+        if has_logo: cells[0].paragraphs[0].add_run().add_picture(f'{src}/note-logo.png', height=Cm(0.95))
+        p = cells[1 if has_logo else 0].paragraphs[0]
+        r = p.add_run(b['l']); r.bold = True; r.font.size = Pt(13); r.font.color.rgb = GREEN
+        p2 = cells[-1].paragraphs[0]; p2.alignment = WD_ALIGN_PARAGRAPH.RIGHT; r2 = p2.add_run(b['r']); r2.font.size = Pt(9)
         sp = d.add_paragraph(); sp.paragraph_format.space_after = Pt(2); border_bottom(sp); sp.paragraph_format.line_spacing = 0.3
     elif k == 'h2':
         p = d.add_paragraph(); p.paragraph_format.space_before = Pt(5); p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True

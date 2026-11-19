@@ -15,6 +15,7 @@ A = {a['id']: a['nom'] for a in D['actors']}
 rgb = lambda h: RGBColor.from_string(h)
 GREEN, INK, MUTED, LINE, TINT = rgb('1F6B45'), rgb('17231D'), rgb('6B7B72'), rgb('D8E2DC'), rgb('E4F1E9')
 ZC = {'hi': ('F9DCD8', 'C2392B'), 'mid': ('FBEBC8', 'B9770E'), 'lo': ('D7EDDF', '2D7D4F')}
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
 prs = Presentation(); prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 blank = prs.slide_layouts[6]
 W, H = 13.333, 7.5
@@ -36,6 +37,7 @@ def box(s, x, y, w, h, fill=TINT, line=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE):
     return b
 def base(i, kick, title):
     s = prs.slides.add_slide(blank); sl = I['slides'][i]
+    s.shapes.add_picture(os.path.join(ASSETS, 'logo-192.png'), Inches(12.35), Inches(0.32), Inches(0.5), Inches(0.5))
     tb(s, 0.6, 0.35, 10, 0.3, kick.upper(), 11, False, MUTED)
     tb(s, 0.6, 0.65, 12.1, 0.8, title, 28, True, GREEN)
     ln = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.65), Inches(1.4), Inches(1.2), Inches(0.05)); ln.fill.solid(); ln.fill.fore_color.rgb = GREEN; ln.line.fill.background()
@@ -68,6 +70,7 @@ R = I['ranked']
 # 1 Titre
 s = prs.slides.add_slide(blank); sl = I['slides'][0]
 bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, Inches(0.5)); bg.fill.solid(); bg.fill.fore_color.rgb = GREEN; bg.line.fill.background()
+s.shapes.add_picture(os.path.join(ASSETS, 'logo-horizontal.png'), Inches(4.65), Inches(0.75), Inches(4.0), Inches(0.768))
 tb(s, 1, 1.9, 11.3, 0.4, f"{M['ecole']} · {M['filiere']} · Contrôle continu intégré".upper(), 12, False, MUTED, PP_ALIGN.CENTER)
 tb(s, 1, 2.5, 11.3, 1.6, M['titre'], 40, True, GREEN, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
 tb(s, 1, 4.2, 11.3, 0.5, f"Cas {M['organisation']} · {M['sujet']} · Groupe {M['groupe']}", 20, False, INK, PP_ALIGN.CENTER)
