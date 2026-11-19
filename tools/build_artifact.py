@@ -3,8 +3,8 @@
 import re, sys, os, shutil
 out = sys.argv[1]; root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 shutil.rmtree(out, ignore_errors=True); os.makedirs(f'{out}/assets')
-for f in ['data.js', 'lib.js', 'views.js', 'report.js', 'transp.js', 'main.js', 'styles.css']: shutil.copy(f'{root}/assets/{f}', f'{out}/assets/{f}')
-for f in ['main.js', 'views.js', 'report.js', 'lib.js', 'transp.js']:
+for f in ['data.js', 'lib.js', 'views.js', 'report.js', 'transp.js', 'train.js', 'main.js', 'styles.css']: shutil.copy(f'{root}/assets/{f}', f'{out}/assets/{f}')
+for f in ['main.js', 'views.js', 'report.js', 'lib.js', 'transp.js', 'train.js']:
     p = f'{out}/assets/{f}'; s = open(p, encoding='utf-8').read(); s = s.replace('#/', '#')
     s = re.sub(r'<a class="btn[^"]*" href="downloads/[^"]*"[^>]*download[^>]*>[^<]*</a>', '', s)
     s = re.sub(r'<button class="btn[^"]*" id="csv-[a-z]+">[^<]*</button>', '', s)
@@ -35,6 +35,7 @@ html = '''<title>PayMaroc Maîtrise des Risques</title>
 <script src="assets/views.js"></script>
 <script src="assets/report.js"></script>
 <script src="assets/transp.js"></script>
+<script src="assets/train.js"></script>
 <script src="assets/main.js"></script>
 '''
 open(f'{out}/index.html', 'w', encoding='utf-8').write(html)
