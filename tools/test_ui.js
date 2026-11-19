@@ -14,6 +14,16 @@ const { chromium } = require('playwright'); const errs = []; const ok = (c, m) =
   await p.hover('.bar[data-risk="R04"]'); ok(await p.locator('body.hlon').count() === 1, 'hl on'); ok(await p.locator('.hl').count() >= 2, 'hl multiple');
   await p.mouse.move(5, 5);
   await p.screenshot({ path: '/tmp/shots/u_dash.png' });
+  // transition entre pages : le contenu sort en fondu puis entre, la pastille du menu glisse
+  await p.goto(url + hs + 'dash'); await p.waitForTimeout(500);
+  const y0 = await p.evaluate(() => document.querySelector('#nav-pill').getBoundingClientRect().top); const t0 = await p.textContent('#view h1');
+  await p.click('#nav a[data-n="registre"]'); await p.waitForTimeout(60);
+  const mid = await p.evaluate(() => ({ cls: document.querySelector('#view').className, op: +getComputedStyle(document.querySelector('#view')).opacity }));
+  ok(/leaving/.test(mid.cls) || mid.op < 1, 'transition en cours (' + mid.cls + ', opacité ' + mid.op + ')');
+  await p.waitForTimeout(700); const t1 = await p.textContent('#view h1'); ok(t1 !== t0 && t1.includes('Registre'), 'page changée après transition: ' + t1);
+  ok(+(await p.evaluate(() => getComputedStyle(document.querySelector('#view')).opacity)) === 1, 'page pleinement visible après transition');
+  const y1 = await p.evaluate(() => document.querySelector('#nav-pill').getBoundingClientRect().top); ok(y1 > y0, 'pastille du menu descendue (' + y0 + ' → ' + y1 + ')');
+  await p.click('#nav a[data-n="dash"]'); await p.waitForTimeout(800); ok((await p.textContent('#view h1')).includes('Tableau de bord'), 'retour au tableau de bord');
   // excel page
   await p.goto(url + hs + 'excel'); await p.waitForSelector('.sheet-tab', { timeout: 20000 }); await p.waitForTimeout(200);
   ok(await p.locator('.sheet-tab').count() === 15, '15 sheet tabs'); ok(await p.locator('.xl-wrap table.xl').count() === 1, 'sheet table');

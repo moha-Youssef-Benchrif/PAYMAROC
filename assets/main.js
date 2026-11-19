@@ -52,7 +52,7 @@ function render() {
   else h = V[cur]();
   if (!doc) h = thread(cur) + h;
   $('#view').innerHTML = h; S.mode = keepMode;
-  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === cur));
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === cur)); movePill();
   $('#m-now').setAttribute('aria-pressed', S.mode === 'now'); $('#m-tgt').setAttribute('aria-pressed', S.mode === 'target'); $('#m-plan').setAttribute('aria-pressed', S.mode === 'plan'); $('#tr-toggle').setAttribute('aria-pressed', S.tr);
   $('#ovflag').textContent = hasOv() ? '⚠ Notes modifiées par simulation' : '';
   document.title = `${TITLES[cur]} — PayMaroc · Maîtrise des risques (G5)`;
@@ -60,7 +60,25 @@ function render() {
   if (cur === 'gouv') { const ok = D.raci.rows.every(r => r.v.filter(x => x.startsWith('A')).length === 1); $('#raci-check').innerHTML = `<b class="${ok ? 'ok' : 'ko'}">${ok ? '✔' : '✘'}</b> Contrôle : un seul « A » par activité (${D.raci.rows.length} lignes).`; }
   $('#side').classList.remove('open'); if (!KEEP) window.scrollTo(0, 0); $('#view').classList.toggle('anim', !KEEP); postRender(!KEEP); KEEP = false;
 }
-function route() { const h = (location.hash || '#/dash').replace('#/', ''); cur = (V[h] || LAZY[h] || ['rapport', 'note'].includes(h)) ? h : 'dash'; render(); }
+/* Transition entre pages : l'ancienne page sort en fondu (glissement vers l'arrière), la nouvelle entre depuis le sens de navigation */
+const NAV_ORDER = NAV.filter(n => n[0] !== 'grp').map(n => n[0]);
+let _rt = null, _routed = false;
+function route() {
+  const h = (location.hash || '#/dash').replace('#/', ''), next = (V[h] || LAZY[h] || ['rapport', 'note'].includes(h)) ? h : 'dash';
+  const v = $('#view'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  clearTimeout(_rt);
+  if (!_routed || next === cur || reduce || !v) { _routed = true; cur = next; render(); return; }
+  const dir = NAV_ORDER.indexOf(next) >= NAV_ORDER.indexOf(cur) ? 1 : -1;
+  v.style.setProperty('--dx', (-14 * dir) + 'px'); v.classList.add('leaving');
+  _rt = setTimeout(() => { cur = next; render(); v.classList.remove('leaving'); v.style.setProperty('--dx', (22 * dir) + 'px'); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); }, 120);
+}
+/* Repère de menu : une pastille unique glisse vers la page active */
+function movePill(instant) {
+  const nav = $('#nav'), a = $('#nav a.on'); if (!nav || !a) return; let pill = $('#nav-pill');
+  if (!pill) { pill = document.createElement('div'); pill.id = 'nav-pill'; pill.className = 'nav-pill'; nav.prepend(pill); instant = true; }
+  pill.style.transition = instant ? 'none' : ''; pill.style.height = a.offsetHeight + 'px'; pill.style.transform = `translateY(${a.offsetTop}px)`;
+  if (instant) { void pill.offsetWidth; pill.style.transition = ''; }
+}
 function calcBlock(r, c) {
   const rk = ranked(), i = rankOf(r.id) - 1, same = rk.filter(x => x.id !== r.id && sc(x).s === c.s), o = S.ov[r.id], hs = hrefs(r);
   const mode = S.mode === 'target' ? 'cotation cible (hypothèse H12)' : S.mode === 'plan' ? 'cotation avec le plan choisi' : o ? 'note modifiée par simulation' : 'cotation du registre';

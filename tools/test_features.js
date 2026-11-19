@@ -31,7 +31,7 @@ const { chromium } = require('playwright'); const errs = []; const ok = (c, m) =
   await p.click('[data-applyplan]'); await p.waitForTimeout(150);
   await p.goto(url + hs + 'dash'); await p.waitForTimeout(100);
   // modifier une note + journal
-  await p.goto(url + hs + 'carto'); await p.$eval('[data-sl="R04:p"]', e => { e.value = 2; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
+  await p.goto(url + hs + 'carto'); await p.waitForSelector('[data-sl="R04:p"]'); await p.$eval('[data-sl="R04:p"]', e => { e.value = 2; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
   await p.goto(url + hs + 'transparence'); await p.waitForTimeout(100);
   // (navigation recharge la page : le journal est vide après rechargement, normal)
   // mobile
