@@ -18,6 +18,21 @@ ZC = {'hi': ('F9DCD8', 'C2392B'), 'mid': ('FBEBC8', 'B9770E'), 'lo': ('D7EDDF', 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
 prs = Presentation(); prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 blank = prs.slide_layouts[6]
+
+from lxml import etree
+def add_master_logo(prs, path, x, y, w, h):
+    """Insère une image dans le masque des diapositives : elle apparaît sur toutes les mises en page et reste déplaçable depuis Affichage > Masque des diapositives."""
+    master = prs.slide_master
+    _, rid = master.part.get_or_add_image_part(path)
+    tree = master.shapes._spTree
+    ids = [int(e.get('id')) for e in tree.iter() if e.tag.endswith('}cNvPr') and (e.get('id') or '').isdigit()]
+    nid = max(ids or [1]) + 1
+    ns = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+    xml = (f'<p:pic {ns}><p:nvPicPr><p:cNvPr id="{nid}" name="Logo PayMaroc" descr="Logo PayMaroc"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr userDrawn="1"/></p:nvPicPr>'
+           f'<p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+           f'<p:spPr><a:xfrm><a:off x="{int(Inches(x))}" y="{int(Inches(y))}"/><a:ext cx="{int(Inches(w))}" cy="{int(Inches(h))}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
+    tree.append(etree.fromstring(xml))
+add_master_logo(prs, os.path.join(ASSETS, 'logo-192.png'), 12.35, 0.32, 0.5, 0.5)
 W, H = 13.333, 7.5
 
 def tb(s, x, y, w, h, text='', size=14, bold=False, color=INK, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
@@ -37,7 +52,6 @@ def box(s, x, y, w, h, fill=TINT, line=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE):
     return b
 def base(i, kick, title):
     s = prs.slides.add_slide(blank); sl = I['slides'][i]
-    s.shapes.add_picture(os.path.join(ASSETS, 'logo-192.png'), Inches(12.35), Inches(0.32), Inches(0.5), Inches(0.5))
     tb(s, 0.6, 0.35, 10, 0.3, kick.upper(), 11, False, MUTED)
     tb(s, 0.6, 0.65, 12.1, 0.8, title, 28, True, GREEN)
     ln = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.65), Inches(1.4), Inches(1.2), Inches(0.05)); ln.fill.solid(); ln.fill.fore_color.rgb = GREEN; ln.line.fill.background()
@@ -69,6 +83,7 @@ def table(s, x, y, w, head, rows, widths, size=10, rowh=0.3, colorcol=None):
 R = I['ranked']
 # 1 Titre
 s = prs.slides.add_slide(blank); sl = I['slides'][0]
+s._element.set('showMasterSp', '0')
 bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, Inches(0.5)); bg.fill.solid(); bg.fill.fore_color.rgb = GREEN; bg.line.fill.background()
 s.shapes.add_picture(os.path.join(ASSETS, 'logo-horizontal.png'), Inches(4.65), Inches(0.75), Inches(4.0), Inches(0.768))
 tb(s, 1, 1.9, 11.3, 0.4, f"{M['ecole']} · {M['filiere']} · Contrôle continu intégré".upper(), 12, False, MUTED, PP_ALIGN.CENTER)
