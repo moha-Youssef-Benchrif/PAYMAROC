@@ -414,5 +414,9 @@ from openpyxl.drawing.image import Image as XLImage
 img = XLImage(os.path.join(ROOT, 'assets/logo-horizontal.png')); img.width, img.height = 292, 56; img.anchor = 'A1'; S['Lisez-moi'].add_image(img)
 S['Synthèse'].row_dimensions[1].height = 34
 mk = XLImage(os.path.join(ROOT, 'assets/logo-192.png')); mk.width, mk.height = 40, 40; mk.anchor = 'D1'; S['Synthèse'].add_image(mk)
+# --- pictogramme sur les feuilles à titre libre (excel_logo2) ---
+for _name, _cell in (('Cartographie', 'G1'), ('Plan', 'M1'), ('Acteurs-Risques', 'N1'), ('Contrôles', 'C1')):
+    S[_name].row_dimensions[1].height = 34
+    _im = XLImage(os.path.join(ROOT, 'assets/logo-192.png')); _im.width, _im.height = 40, 40; _im.anchor = _cell; S[_name].add_image(_im)
 out = os.path.join(ROOT, 'downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx'); wb.save(out)
 print('OK data.js + xlsx;', N, 'risques,', M, 'recommandations,', len(SN), 'feuilles')
