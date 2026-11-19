@@ -5,6 +5,8 @@ const out = process.argv[2] || '/tmp/docx_build'; fs.mkdirSync(out, { recursive:
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' });
   const p = await ctx.newPage(); await p.goto('file:///home/user/PROJET1/index.html#/rapport'); await p.waitForSelector('#report');
+  await (await p.$('#report .cover-logo svg')).screenshot({ path: `${out}/cover-logo.png`, omitBackground: true });
+  await p.evaluate(() => { document.querySelector('#report .cover-logo').style.display = 'none'; });
   const figs = await p.$$('#report .fig'); let k = 0; const figFile = new Map();
   for (const f of figs) {
     const isTable = await f.$('table'); if (isTable) continue;
@@ -22,7 +24,7 @@ const out = process.argv[2] || '/tmp/docx_build'; fs.mkdirSync(out, { recursive:
     const res = [];
     document.querySelector('#report').childNodes.forEach(n => {
       if (n.nodeType !== 1) return; const tag = n.nodeName;
-      if (n.classList.contains('cover')) { res.push({ k: 'cover', lines: n.innerText.split('\n').map(s => s.trim()).filter(Boolean) }); return; }
+      if (n.classList.contains('cover')) { res.push({ k: 'cover', logo: true, lines: n.innerText.split('\n').map(s => s.trim()).filter(Boolean) }); return; }
       if (tag === 'H1') res.push({ k: 'h1', t: n.textContent.trim(), pb: n.classList.contains('pb') });
       else if (tag === 'H2') res.push({ k: 'h2', t: n.textContent.trim() });
       else if (tag === 'H3') res.push({ k: 'h3', t: n.textContent.trim() });

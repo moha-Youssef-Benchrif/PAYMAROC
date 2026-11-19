@@ -61,7 +61,12 @@ for b in blocks:
     k = b['k']
     if k == 'cover':
         L = b['lines']
-        d.add_paragraph().paragraph_format.space_after = Pt(90)
+        if b.get('logo') and os.path.exists(f'{src}/cover-logo.png'):
+            d.add_paragraph().paragraph_format.space_after = Pt(30)
+            lp = d.add_paragraph(); lp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            lp.add_run().add_picture(f'{src}/cover-logo.png', width=Cm(6.2)); lp.paragraph_format.space_after = Pt(30)
+        else:
+            d.add_paragraph().paragraph_format.space_after = Pt(90)
         def cp(t, size, bold=False, color=None, after=8):
             p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run(t); r.font.size = Pt(size); r.bold = bold
             if color: r.font.color.rgb = color
