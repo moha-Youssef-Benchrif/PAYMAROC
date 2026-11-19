@@ -361,14 +361,14 @@ for k in range(5):
 widths(ws, [38, 16, 52, 14])
 ch = DoughnutChart(); ch.title = 'Risques par niveau'; ch.holeSize = 55
 ch.add_data(Reference(ws, min_col=2, min_row=z0 + 1, max_row=z0 + 3), titles_from_data=False); ch.set_categories(Reference(ws, min_col=1, min_row=z0 + 1, max_row=z0 + 3))
-ch.dataLabels = DataLabelList(); ch.dataLabels.showVal = True; ch.height = 7.5; ch.width = 10
+ch.dataLabels = DataLabelList(); ch.dataLabels.showVal = True; ch.dataLabels.showSerName = False; ch.dataLabels.showCatName = False; ch.dataLabels.showLegendKey = False; ch.dataLabels.showPercent = False; ch.height = 7.5; ch.width = 10
 from openpyxl.chart.series import DataPoint
 for idx, col in enumerate([ 'C2392B', 'E0A030', '3A9A62']):
     pt = DataPoint(idx=idx); pt.graphicalProperties.solidFill = col; ch.series[0].dPt.append(pt)
 ws.add_chart(ch, 'F3')
 bc = BarChart(); bc.type = 'bar'; bc.title = 'Score P×G par risque'; bc.style = 10; bc.height = 9.5; bc.width = 17
 bc.add_data(Reference(S['Registre'], min_col=11, min_row=1, max_row=last), titles_from_data=True); bc.set_categories(Reference(S['Registre'], min_col=1, min_row=2, max_row=last))
-bc.legend = None; bc.y_axis.scaling.min = 0; bc.y_axis.scaling.max = 25; bc.series[0].graphicalProperties.solidFill = G; bc.dataLabels = DataLabelList(); bc.dataLabels.showVal = True
+bc.legend = None; bc.y_axis.scaling.min = 0; bc.y_axis.scaling.max = 25; bc.series[0].graphicalProperties.solidFill = G; bc.dataLabels = DataLabelList(); bc.dataLabels.showVal = True; bc.dataLabels.showSerName = False; bc.dataLabels.showCatName = False; bc.dataLabels.showLegendKey = False; bc.dataLabels.showPercent = False
 ws.add_chart(bc, 'F20')
 bc2 = BarChart(); bc2.type = 'col'; bc2.title = 'Score actuel et score cible (hypothèse H12)'; bc2.height = 8.5; bc2.width = 17; bc2.grouping = 'clustered'
 cb = S['Cible']
@@ -378,15 +378,19 @@ ws.add_chart(bc2, 'F40')
 setup(ws)
 
 # ---------- Lisez-moi ----------
-ws = S['Lisez-moi']; title(ws, 'PayMaroc — Classeur de gestion des risques (Livrable 2)', 'Groupe G5 — BENCHRIF Mohamed Youssef, ABERCHAN Youssef — 5GF — EMSI Tanger — ' + D['meta']['professeur'])
-ws['A4'] = 'Comment utiliser ce classeur'; ws['A4'].font = Font(bold=True, color=G, size=12)
+# --- logo (excel_logo) : 3 lignes réservées en tête de la feuille Lisez-moi ---
+ws = S['Lisez-moi']; T = 3
+for r_ in range(1, T + 1): ws.row_dimensions[r_].height = 22
+ws.cell(row=1 + T, column=1, value='PayMaroc — Classeur de gestion des risques (Livrable 2)').font = Font(bold=True, size=14, color=G)
+c_ = ws.cell(row=2 + T, column=1, value='Groupe G5 — BENCHRIF Mohamed Youssef, ABERCHAN Youssef — 5GF — EMSI Tanger — ' + D['meta']['professeur']); c_.font = Font(italic=True, color='555555')
+ws.cell(row=4 + T, column=1, value='Comment utiliser ce classeur').font = Font(bold=True, color=G, size=12)
 guide = ['Saisissez uniquement dans les cellules JAUNES (P et G du Registre, cibles de la feuille Cible, activation des recommandations dans Plan).',
          'Les cellules VERTES sont des formules : ne les écrasez pas. Tout le reste du classeur (Synthèse, Cartographie, Cible, Plan, Contrôles) se met à jour.',
          'Règle : ' + D['meta']['regleCotation'], 'Seuils : ' + D['meta']['bareme'] + '. ' + D['meta']['departage'],
          'Périmètre : ' + D['meta']['horsPerimetre'], 'Toute information complémentaire (volumes, délais, effectifs) est une hypothèse fictive, listée dans la feuille Hypothèses.']
 for i, t in enumerate(guide):
-    c = ws.cell(row=5 + i, column=1, value='• ' + t); ws.merge_cells(start_row=5 + i, start_column=1, end_row=5 + i, end_column=3); c.alignment = wrap; ws.row_dimensions[5 + i].height = 32
-s0 = 5 + len(guide) + 1
+    c = ws.cell(row=5 + T + i, column=1, value='• ' + t); ws.merge_cells(start_row=5 + T + i, start_column=1, end_row=5 + T + i, end_column=3); c.alignment = wrap; ws.row_dimensions[5 + T + i].height = 32
+s0 = 5 + T + len(guide) + 1
 ws.cell(row=s0, column=1, value='Sommaire des feuilles').font = Font(bold=True, color=G, size=12)
 header(ws, s0 + 1, ['Feuille', 'Contenu', 'Type'], 22)
 desc = {'Synthèse': ('Indicateurs clés, répartition par niveau et par catégorie, top 5, graphiques.', 'Calculée'), 'Registre': ('Les 11 risques : cause → événement → conséquences, P, G, score, priorité, rang, contrôle, responsable.', 'Saisie + calcul'),
@@ -406,5 +410,9 @@ for k, (lab, col) in enumerate([('Saisie', 'FFF4CC'), ('Calculé', 'E8F3EC'), ('
     c = ws.cell(row=lg + 1 + k, column=1, value=lab); c.fill = PatternFill('solid', fgColor=col); c.border = border
 widths(ws, [24, 110, 18]); setup(ws, False)
 
+from openpyxl.drawing.image import Image as XLImage
+img = XLImage(os.path.join(ROOT, 'assets/logo-horizontal.png')); img.width, img.height = 292, 56; img.anchor = 'A1'; S['Lisez-moi'].add_image(img)
+S['Synthèse'].row_dimensions[1].height = 34
+mk = XLImage(os.path.join(ROOT, 'assets/logo-192.png')); mk.width, mk.height = 40, 40; mk.anchor = 'D1'; S['Synthèse'].add_image(mk)
 out = os.path.join(ROOT, 'downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx'); wb.save(out)
 print('OK data.js + xlsx;', N, 'risques,', M, 'recommandations,', len(SN), 'feuilles')
