@@ -9,7 +9,7 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni dépendance). Pages : t
 - L1 Rapport : page `#/rapport` → Imprimer / PDF, ou Word : `downloads/Livrable1_Rapport_PayMaroc_G5.docx` (régénéré par `node tools/export_docx.js /tmp/docx_build && python3 tools/make_docx.py /tmp/docx_build`, nécessite Playwright et python-docx)
 - L2 Classeur Excel : `downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx`
 - L3 Matrice des responsabilités : page `#/gouv` (RACI, schémas actuel/cible), `#/acteurs` (carte acteurs–risques)
-- L4 Note de décision : `#/note`
+- L4 Note de décision : `#/note` ou Word : `downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx` (régénéré par `node tools/export_note.js /tmp/note_build && python3 tools/make_note_docx.py /tmp/note_build`)
 - L5 Présentation : `#/soutenance`
 
 ## Source unique
