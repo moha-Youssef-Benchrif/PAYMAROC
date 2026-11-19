@@ -14,3 +14,6 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni dépendance). Pages : t
 
 ## Source unique
 `data/paymaroc.json` alimente tout. Après modification : `python3 tools/build.py` (régénère `assets/data.js` et le classeur Excel, et vérifie la cohérence).
+
+## Publication (GitHub Pages)
+Le site est statique : racine du dépôt, branche `main`. Dans Settings → Pages, choisir « Deploy from a branch », branche `main`, dossier `/ (root)`. Adresse : `https://<compte>.github.io/<nom-du-dépôt>/`. Un dépôt privé exige une offre GitHub payante ; sinon le dépôt doit être public.
