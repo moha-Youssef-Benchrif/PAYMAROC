@@ -94,7 +94,8 @@ para(tf, 'Périmètre', 16, True, GREEN); para(tf, 'Contrôle interne (séances 
 box(s, 6.9, 1.7, 5.75, 1.5); tb(s, 7.05, 1.75, 5.45, 1.4, M['regleCotation'], 14, False, INK, anchor=MSO_ANCHOR.MIDDLE)
 t = tb(s, 6.9, 3.5, 5.75, 3, '', 16); tf = t.text_frame
 para(tf, f"{len(D['hypotheses'])} hypothèses fictives déclarées (effectifs, volumes, SLA, délais), repérées « Hypothèse ».", 15, first=True, space=10)
-para(tf, f"{nf} risques « Fait du cas » · {ni} « Inférence » (aucun indice direct, probabilité cotée prudemment).", 15)
+para(tf, f"{nf} risques « Fait du cas » · {ni} « Inférence » (aucun indice direct, probabilité cotée prudemment).", 15, space=10)
+para(tf, f"Calculs reproduits par formules dans le classeur Excel : {I['xl']['sheets']} feuilles, {I['xl']['ctlOk']} contrôles de cohérence OK.", 14, True, GREEN)
 
 # 4 Registre
 s = base(3, '3 · Risques', 'Cause → événement → conséquences, sur 11 risques')
@@ -105,7 +106,7 @@ table(s, 0.65, 1.7, 12.0, ['ID', 'Risque', 'Catégorie', 'P × G'], rows, [0.7, 
 s = base(4, '3 · Risques', 'Quatre priorités émergent'); pic(s, f'{src}/heatmap.png', 0.65, 1.7, 7.4, 5.0)
 t = tb(s, 8.4, 1.8, 4.3, 4.6, '', 15); tf = t.text_frame
 for k, r in enumerate(R[:4]): para(tf, f"{r['id']} — {r['titre']} ({r['s']})", 15, True, INK, first=(k == 0), space=12)
-para(tf, 'Départage : score, puis G, puis P.', 12, False, MUTED)
+para(tf, 'Départage : score, puis G, puis P. Score, rang et cartographie : formules de la feuille Registre du classeur.', 12, False, MUTED)
 
 # 6 Acteurs
 s = base(5, '4 · Gouvernance', 'Carte acteurs–risques'); pic(s, f'{src}/actors.png', 0.5, 1.65, 8.3, 5.3)
@@ -143,8 +144,9 @@ table(s, 0.65, 4.75, 12.0, ['Niveau', 'Délai cible (H11)', 'Escalade'], rows, [
 # 11 Recommandations
 s = base(10, '7 · Plan', 'Sept recommandations priorisées')
 recs = sorted(D['recos'], key=lambda r: r['prio'])
-rows = [[r['prio'], r['titre'], ', '.join(r['risques']), CK[r['coso']], A[r['resp']], r['kpi']] for r in recs]
-table(s, 0.5, 1.65, 12.35, ['Prio.', 'Action', 'Risques', 'COSO', 'Resp.', 'KPI'], rows, [0.5, 3.1, 1.0, 1.6, 1.2, 4.8], 9.5, 0.62)
+rows = [[r['prio'], r['titre'], ', '.join(r['risques']), CK[r['coso']], A[r['resp']], r['kpi'], I['lev'][r['id']]] for r in recs]
+table(s, 0.5, 1.65, 12.35, ['Prio.', 'Action', 'Risques', 'COSO', 'Resp.', 'KPI', 'Levier'], rows, [0.5, 3.0, 1.0, 1.5, 1.2, 4.6, 0.7], 9.5, 0.62)
+tb(s, 0.5, 6.62, 12.3, 0.3, 'Levier : réduction de score cumulée si l\'action est seule active (feuille Plan du classeur Excel, hypothèse H12).', 10, False, MUTED)
 
 # 12 Conclusion
 s = base(11, '8 · Conclusion', 'Trois décisions pour piloter la croissance')
@@ -153,5 +155,7 @@ for k, w in enumerate(I['w3']):
     tb(s, x + 0.15, 1.85, 3.6, 1.0, f"{k + 1}. {w['t']}", 15, True, INK); tb(s, x + 0.15, 2.9, 3.6, 1.3, f"Action : {w['rc']['titre']}", 12, False, INK)
     tb(s, x + 0.15, 3.8, 3.6, 0.4, f"Responsable : {A[w['rc']['resp']]}", 12, True, GREEN)
 b = box(s, 0.65, 4.6, 12.0, 0.8); tb(s, 0.8, 4.62, 11.7, 0.76, 'Décision demandée à la Direction : valider REC1, REC3 et REC4, en désigner les responsables et lancer REC6 en parallèle, sous 30 jours.', 14, True, INK, anchor=MSO_ANCHOR.MIDDLE)
-b = box(s, 0.65, 5.6, 12.0, 0.7, rgb('FBEBC8')); tb(s, 0.8, 5.62, 11.7, 0.66, 'Limites : cotations qualitatives ; hypothèses fictives ; R01 reste à 15 après actions.', 13, False, INK, anchor=MSO_ANCHOR.MIDDLE)
+pl = I['plan']; pc = I['planCore']
+b = box(s, 0.65, 5.5, 12.0, 0.6); tb(s, 0.8, 5.52, 11.7, 0.56, f"Effet attendu (classeur Excel, feuille Plan, H12) : REC1, REC3, REC4 et REC6 ramènent les risques élevés de {pc['hb']} à {pc['ha']} ; le plan complet de {pl['hb']} à {pl['ha']} (score moyen {pl['ab']} → {pl['aa']}).", 13, False, INK, anchor=MSO_ANCHOR.MIDDLE)
+b = box(s, 0.65, 6.2, 12.0, 0.6, rgb('FBEBC8')); tb(s, 0.8, 6.22, 11.7, 0.56, 'Limites : cotations qualitatives ; hypothèses fictives ; R01 reste à 15 après actions.', 13, False, INK, anchor=MSO_ANCHOR.MIDDLE)
 os.makedirs(os.path.dirname(out), exist_ok=True); prs.save(out); print('OK', out, len(prs.slides), 'diapositives')
