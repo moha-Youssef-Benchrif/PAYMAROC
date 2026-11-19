@@ -2,7 +2,9 @@
 """Concatène et minifie les scripts et styles du site (esbuild). Les noms globaux sont conservés : les scripts partagent la portée globale."""
 import os, shutil, subprocess, tempfile
 
-ORDER = ['data.js', 'lib.js', 'views.js', 'report.js', 'transp.js', 'train.js', 'excelview.js', 'ui.js', 'main.js']   # excel.js : chargé à la demande
+CORE = ['data.js', 'lib.js', 'views.js', 'transp.js', 'ui.js', 'main.js']   # chargé au démarrage
+EXTRA = ['report.js', 'train.js', 'excelview.js']                         # chargé à la demande (extra.min.js)
+ORDER = CORE + EXTRA                                                       # excel.js : chargé à la demande
 
 def find_esbuild():
     for c in (os.environ.get('ESBUILD'), shutil.which('esbuild'), '/tmp/esb/node_modules/.bin/esbuild'):

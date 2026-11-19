@@ -3,7 +3,7 @@
 Scripts regroupés et minifiés ; le classeur (excel.js) est chargé à la demande."""
 import re, sys, os, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bundle import ORDER, minify_js, minify_css
+from bundle import CORE, EXTRA, ORDER, minify_js, minify_css
 out = sys.argv[1]; root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd = lambda p: open(p, encoding='utf-8').read()
 shutil.rmtree(out, ignore_errors=True); os.makedirs(f'{out}/assets')
@@ -19,10 +19,10 @@ def adapt(f, s):
     s = s.replace(' onclick="event.stopPropagation()"', '')
     if f == 'main.js':
         s = s.replace("window.addEventListener('DOMContentLoaded', () => {", "const boot = () => {")
-        s = s.replace("  route();\n});", "  route();\n};\nif (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();\ndocument.addEventListener('click', e => { if (e.target.closest('#menubtn')) $('#side').classList.toggle('open'); });")
+        s = s.replace("  route(); setTimeout(loadFonts, 700);\n});", "  route(); setTimeout(loadFonts, 700);\n};\nif (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();\ndocument.addEventListener('click', e => { if (e.target.closest('#menubtn')) $('#side').classList.toggle('open'); });")
     return s
-js = minify_js([adapt(f, rd(f'{root}/assets/{f}')) for f in ORDER])
-open(f'{out}/assets/app.min.js', 'w', encoding='utf-8').write(js)
+js = minify_js([adapt(f, rd(f'{root}/assets/{f}')) for f in CORE]); extra = minify_js([adapt(f, rd(f'{root}/assets/{f}')) for f in EXTRA])
+open(f'{out}/assets/app.min.js', 'w', encoding='utf-8').write(js); open(f'{out}/assets/extra.min.js', 'w', encoding='utf-8').write(extra)
 css = rd(f'{root}/assets/styles.css') + """
 .main{padding-left:max(30px,env(safe-area-inset-left,0px));padding-right:max(30px,env(safe-area-inset-right,0px))}
 @media (max-width:980px){.main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
@@ -39,7 +39,6 @@ boot = ('.boot{position:fixed;inset:0;display:grid;place-items:center;align-cont
         '.boot i{display:block;width:44px;height:44px;border-radius:12px;background:var(--brand);animation:bt 1s ease-in-out infinite alternate}@keyframes bt{to{transform:scale(.82);opacity:.6}}')
 html = f'''<title>PayMaroc Maîtrise des Risques</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>{css}{boot}</style>
 {top}
 <div class="app" id="app"><div class="boot" role="status"><i></i><span>Chargement…</span></div></div>

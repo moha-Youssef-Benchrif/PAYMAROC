@@ -8,17 +8,19 @@ function shell() {
   <div class="foot">${D.meta.ecole} · ${D.meta.professeur}<br>Cas fictif — hypothèses signalées.<br>P × G : règle pédagogique.</div></aside>
   <main class="main" id="view" tabindex="-1"></main>`;
 }
-/* Chargement paresseux du classeur : seules ces pages utilisent PM_XL */
-const NEEDS_XL = ['excel', 'rapport', 'note', 'soutenance'];
-let _xlP = null;
-function ensureXL() {
-  if (window.PM_XL) return Promise.resolve();
-  return _xlP = _xlP || new Promise((ok, ko) => { const el = document.createElement('script'); el.src = 'assets/excel.js'; el.onload = ok; el.onerror = () => { _xlP = null; ko(); }; document.head.appendChild(el); });
+/* Pages chargées à la demande : le code des pages lourdes (rapport, classeur, entraînement, grille) n'est téléchargé qu'à la première visite */
+const LAZY = { excel: ['extra', 'xl'], rapport: ['extra', 'xl'], note: ['extra', 'xl'], soutenance: ['extra', 'xl'], entrainement: ['extra'], grille: ['extra'] };
+const LAZY_SRC = { extra: 'assets/extra.min.js', xl: 'assets/excel.js' }, _lp = {};
+const lazyReady = k => k === 'xl' ? !!window.PM_XL : typeof V.grille === 'function';
+function lazyLoad(k) {
+  if (lazyReady(k)) return Promise.resolve();
+  return _lp[k] = _lp[k] || new Promise((ok, ko) => { const el = document.createElement('script'); el.src = LAZY_SRC[k]; el.onload = ok; el.onerror = () => { delete _lp[k]; ko(); }; document.head.appendChild(el); });
 }
+function loadFonts() { if (document.getElementById('gf')) return; const l = document.createElement('link'); l.id = 'gf'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap'; document.head.appendChild(l); }
 function render() {
-  if (NEEDS_XL.includes(cur) && !window.PM_XL) {
-    $('#view').innerHTML = '<div class="card"><p class="muted" style="margin:0">Chargement du classeur…</p></div>';
-    const page = cur; ensureXL().then(() => { if (cur === page) render(); }, () => { $('#view').innerHTML = '<div class="card"><p>Le classeur n\'a pas pu être chargé. Rechargez la page.</p></div>'; });
+  if (LAZY[cur] && !LAZY[cur].every(lazyReady)) {
+    $('#view').innerHTML = '<div class="card"><p class="muted" style="margin:0">Chargement…</p></div>';
+    const page = cur; Promise.all(LAZY[cur].map(lazyLoad)).then(() => { if (cur === page) render(); }, () => { $('#view').innerHTML = '<div class="card"><p>Cette page n\'a pas pu être chargée. Rechargez la page.</p></div>'; });
     return;
   }
   const keepMode = S.mode, doc = ['rapport', 'note'].includes(cur);
@@ -37,7 +39,7 @@ function render() {
   if (cur === 'gouv') { const ok = D.raci.rows.every(r => r.v.filter(x => x.startsWith('A')).length === 1); $('#raci-check').innerHTML = `<b class="${ok ? 'ok' : 'ko'}">${ok ? '✔' : '✘'}</b> Contrôle : un seul « A » par activité (${D.raci.rows.length} lignes).`; }
   $('#side').classList.remove('open'); if (!KEEP) window.scrollTo(0, 0); $('#view').classList.toggle('anim', !KEEP); postRender(!KEEP); KEEP = false;
 }
-function route() { const h = (location.hash || '#/dash').replace('#/', ''); cur = V[h] || ['rapport', 'note'].includes(h) ? h : 'dash'; render(); }
+function route() { const h = (location.hash || '#/dash').replace('#/', ''); cur = (V[h] || LAZY[h] || ['rapport', 'note'].includes(h)) ? h : 'dash'; render(); }
 function calcBlock(r, c) {
   const rk = ranked(), i = rankOf(r.id) - 1, same = rk.filter(x => x.id !== r.id && sc(x).s === c.s), o = S.ov[r.id], hs = hrefs(r);
   const mode = S.mode === 'target' ? 'cotation cible (hypothèse H12)' : S.mode === 'plan' ? 'cotation avec le plan choisi' : o ? 'note modifiée par simulation' : 'cotation du registre';
@@ -118,5 +120,5 @@ window.addEventListener('DOMContentLoaded', () => {
   <div class="deck" id="deck"><div class="bar2"><b id="dpos"></b><span class="sp" style="flex:1"></span><span id="dtimer" style="font-variant-numeric:tabular-nums;font-weight:700">12:00</span><button class="btn" id="dtoggle">⏱ Chrono</button><button class="btn" id="dprev">←</button><button class="btn" id="dnext">→</button><button class="btn" id="dclose">✕ Quitter</button></div><div class="stage" id="stage"></div><div class="notes" id="dnotes"></div></div>`);
   shell(); initTransp();
   $('#view').insertAdjacentHTML('beforebegin', '');
-  route();
+  route(); setTimeout(loadFonts, 700);
 });

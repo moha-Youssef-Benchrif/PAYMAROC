@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:1.9rem} h2{font-size:1.35rem} h3{font-size:1.05rem} h4{font-size:.95rem}
 p{margin:.4em 0 .8em} a{color:var(--brand)}
@@ -261,10 +261,10 @@ kbd{font:inherit;font-size:.7rem;padding:0 5px;border:1px solid var(--line);bord
 ul.chk{list-style:none;margin:0;padding:0;font-size:.88rem}ul.chk li{padding:3px 0}
 
 /* ---- fil conducteur, héros, compromis, classeur, animations ---- */
-h1,h2,h3,.kpi .v,.fc .q,.hero-q{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.kpi .v,.fc .q,.hero-q{font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 .thread{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:8px 10px;background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:12px;font-size:.8rem}
 .thread a{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink2);border:1px solid transparent}
-.thread a b{font-family:"Space Grotesk",Inter,sans-serif;font-size:.95rem;color:var(--ink)}
+.thread a b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:.95rem;color:var(--ink)}
 .thread a:hover{background:var(--surface2)}.thread a.on{background:var(--brand);color:#fff}.thread a.on b{color:#fff}
 .thread .ar{color:var(--muted);font-style:normal}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;margin-bottom:14px;padding:22px 24px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand-tint) 70%,var(--surface)),var(--surface) 60%)}
@@ -302,7 +302,7 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 .brand{display:flex;gap:11px;align-items:center;text-decoration:none;color:inherit}
 .logo-mark{width:40px;height:40px;flex:none;border-radius:11px;filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--brand) 35%,transparent));transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 .brand:hover .logo-mark{transform:rotate(-6deg) scale(1.06)}
-.wm{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:1.22rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.wm{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.22rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
 .wm span{color:var(--brand)}
 .brand small{display:block;margin-top:2px}
 .brand:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:10px}
