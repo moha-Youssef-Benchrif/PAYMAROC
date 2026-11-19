@@ -1,10 +1,10 @@
-const NAV = [['grp', 'Pilotage'], ['dash', '◧', 'Tableau de bord'], ['grp', 'Analyse'], ['cadrage', '◎', 'Cadrage et hypothèses'], ['registre', '☰', 'Registre des risques'], ['carto', '▦', 'Cartographie P × G'], ['acteurs', '⚇', 'Acteurs et conflits'], ['gouv', '⛓', 'Gouvernance et RACI'], ['coso', '⬠', 'Diagnostic COSO'], ['incidents', '⚑', 'Incidents'], ['recos', '✔', 'Recommandations'], ['grp', 'Livrables'], ['rapport', '❡', 'Rapport (L1)'], ['note', '✉', 'Note de décision (L4)'], ['soutenance', '▶', 'Soutenance (L5)'], ['qualite', '✓', 'Contrôle qualité']];
-const TITLES = { dash: 'Tableau de bord', cadrage: 'Cadrage', registre: 'Registre', carto: 'Cartographie', acteurs: 'Acteurs', gouv: 'Gouvernance', coso: 'COSO', incidents: 'Incidents', recos: 'Recommandations', rapport: 'Rapport', note: 'Note de décision', soutenance: 'Soutenance', qualite: 'Qualité' };
-let cur = 'dash';
+const NAV = [['grp', 'Pilotage'], ['dash', '◧', 'Tableau de bord'], ['grp', 'Analyse'], ['cadrage', '◎', 'Cadrage et hypothèses'], ['registre', '☰', 'Registre des risques'], ['carto', '▦', 'Cartographie P × G'], ['acteurs', '⚇', 'Acteurs et conflits'], ['gouv', '⛓', 'Gouvernance et RACI'], ['coso', '⬠', 'Diagnostic COSO'], ['incidents', '⚑', 'Incidents'], ['recos', '✔', 'Recommandations'], ['grp', 'Méthode'], ['transparence', '◌', 'Transparence'], ['grp', 'Livrables'], ['rapport', '❡', 'Rapport (L1)'], ['note', '✉', 'Note de décision (L4)'], ['soutenance', '▶', 'Soutenance (L5)'], ['qualite', '✓', 'Contrôle qualité']];
+const TITLES = { dash: 'Tableau de bord', cadrage: 'Cadrage', registre: 'Registre', carto: 'Cartographie', acteurs: 'Acteurs', gouv: 'Gouvernance', coso: 'COSO', incidents: 'Incidents', recos: 'Recommandations', rapport: 'Rapport', note: 'Note de décision', soutenance: 'Soutenance', qualite: 'Qualité', transparence: 'Transparence' };
+let cur = 'dash', KEEP = false;
 function shell() {
   $('#app').innerHTML = `<aside class="side" id="side"><div class="brand"><div class="logo">PM</div><div><b>PayMaroc</b><small>Maîtrise des risques · G5 · 5GF</small></div></div>
   <nav class="nav" id="nav">${NAV.map(n => n[0] === 'grp' ? `<div class="grp">${n[1]}</div>` : `<a href="#/${n[0]}" data-n="${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join('')}</nav>
-  <div><div class="grp" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 8px">Cotation affichée</div><div class="seg" style="margin:4px 8px;display:flex"><button id="m-now" style="flex:1">Actuelle</button><button id="m-tgt" style="flex:1">Cible</button></div><div id="ovflag" class="small" style="margin:6px 8px;color:var(--mid)"></div><div class="row" style="margin:6px 8px"><button class="btn" id="theme">◐ Thème</button></div></div>
+  <div><div class="grp" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 8px">Cotation affichée</div><div class="seg" style="margin:4px 8px;display:flex"><button id="m-now" style="flex:1">Actuelle</button><button id="m-tgt" style="flex:1">Cible</button><button id="m-plan" style="flex:1">Plan</button></div><div id="ovflag" class="small" style="margin:6px 8px;color:var(--mid)"></div><div class="row" style="margin:6px 8px"><button class="btn" id="tr-toggle" aria-pressed="false" title="Affiche la provenance de chaque chiffre">◌ Transparence</button><button class="btn" id="theme">◐ Thème</button></div><div style="margin:6px 8px"><button class="btn" id="srch" style="width:100%;text-align:left">⌕ Rechercher <span class="muted small" style="float:right">Ctrl K</span></button></div></div>
   <div class="foot">${D.meta.ecole} · ${D.meta.professeur}<br>Cas fictif — hypothèses signalées.<br>P × G : règle pédagogique.</div></aside>
   <main class="main" id="view" tabindex="-1"></main>`;
 }
@@ -17,20 +17,31 @@ function render() {
   else h = V[cur]();
   $('#view').innerHTML = h; S.mode = keepMode;
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === cur));
-  $('#m-now').setAttribute('aria-pressed', S.mode === 'now'); $('#m-tgt').setAttribute('aria-pressed', S.mode === 'target');
+  $('#m-now').setAttribute('aria-pressed', S.mode === 'now'); $('#m-tgt').setAttribute('aria-pressed', S.mode === 'target'); $('#m-plan').setAttribute('aria-pressed', S.mode === 'plan'); $('#tr-toggle').setAttribute('aria-pressed', S.tr);
   $('#ovflag').textContent = hasOv() ? '⚠ Notes modifiées par simulation' : '';
   document.title = `${TITLES[cur]} — PayMaroc · Maîtrise des risques (G5)`;
   if (cur === 'incidents') simUpdate();
   if (cur === 'gouv') { const ok = D.raci.rows.every(r => r.v.filter(x => x.startsWith('A')).length === 1); $('#raci-check').innerHTML = `<b class="${ok ? 'ok' : 'ko'}">${ok ? '✔' : '✘'}</b> Contrôle : un seul « A » par activité (${D.raci.rows.length} lignes).`; }
-  $('#side').classList.remove('open'); window.scrollTo(0, 0);
+  $('#side').classList.remove('open'); if (!KEEP) window.scrollTo(0, 0); KEEP = false;
 }
 function route() { const h = (location.hash || '#/dash').replace('#/', ''); cur = V[h] || ['rapport', 'note'].includes(h) ? h : 'dash'; render(); }
+function calcBlock(r, c) {
+  const rk = ranked(), i = rankOf(r.id) - 1, same = rk.filter(x => x.id !== r.id && sc(x).s === c.s), o = S.ov[r.id], hs = hrefs(r);
+  const mode = S.mode === 'target' ? 'cotation cible (hypothèse H12)' : S.mode === 'plan' ? 'cotation avec le plan choisi' : o ? 'note modifiée par simulation' : 'cotation du registre';
+  return `<div class="calc"><div class="eq"><span>P</span><b>${c.p}</b><span>×</span><span>G</span><b>${c.g}</b><span>=</span><b class="res-n" style="color:var(--${zone(c.s)})">${c.s}</b></div>${gauge(c.s)}
+  <p class="small" style="margin:10px 0 4px">Zone <b>${ZL[zone(c.s)]}</b> (${zone(c.s) === 'hi' ? '15 à 25' : zone(c.s) === 'mid' ? '6 à 12' : '1 à 5'}). Source affichée : ${mode}.</p>
+  <p class="small" style="margin:0 0 4px"><b>Rang ${i + 1}/${rk.length}.</b> ${same.length ? `Ex æquo avec ${same.map(x => x.id).join(', ')} : départage par gravité, puis probabilité, puis identifiant.` : 'Score unique, aucun départage nécessaire.'}${rk[i - 1] ? ` Au-dessus : ${rk[i - 1].id} (${sc(rk[i - 1]).s}).` : ''}${rk[i + 1] ? ` En dessous : ${rk[i + 1].id} (${sc(rk[i + 1]).s}).` : ''}</p>
+  <p class="small" style="margin:0 0 4px"><b>Sources :</b> ${basisTag(r)} · indices ${r.indices.join(', ')}${hs.length ? ' · ' + hs.map(h => `<a href="#transparence" data-gohyp>${hyp(h)}</a>`).join(' ') : ''}</p>
+  ${o ? `<p class="small" style="margin:0 0 4px;color:var(--mid)">Note modifiée : P ${r.p} → ${o.p}, G ${r.g} → ${o.g}. <button class="btn" data-resetrisk="${r.id}">Rétablir</button></p>` : ''}
+  <p class="small muted" style="margin:6px 0 0">${D.meta.regleCotation}</p></div>`;
+}
 function drawer(id) {
   const r = R(id), c = sc(r), b = base(r);
   $('#drawer').innerHTML = `<button class="btn x" data-close>✕</button><div class="row"><span class="chip z-${zone(c.s)}" style="cursor:default">${r.id}</span><h2 style="margin:0">${esc(r.titre)}</h2></div>
   <div class="row" style="margin:8px 0">${tagZ(c.s)} <span class="tag" style="background:var(--surface2)">${D.cats[r.cat]}</span> ${basisTag(r)} <b>P ${c.p} × G ${c.g} = ${c.s}</b> <span class="muted small">rang ${rankOf(r.id)}/${D.risks.length}</span></div>
   <div class="sec">Cause → événement → conséquences</div><div class="cev"><div><h5>Cause</h5>${esc(r.cause)}</div><div><h5>Événement de risque</h5>${esc(r.evenement)}</div><div><h5>Conséquences</h5><b>Financière</b> : ${esc(r.cons.fin)}<br><b>Opérationnelle</b> : ${esc(r.cons.op)}<br><b>Réputationnelle</b> : ${esc(r.cons.rep)}</div></div>
   <div class="sec">Justification de la cotation</div><p><b>P = ${b.p}</b> — ${esc(r.justP)}<br><b>G = ${b.g}</b> — ${esc(r.justG)}</p><p class="small muted">Indices du cas : ${r.indices.map(i => `<b>${i}</b> ${esc(D.indices[i - 1].txt)}`).join(' · ')}</p>
+  <div class="sec">Comment ce score est calculé</div>${calcBlock(r, c)}
   <div class="sec">Lacune COSO et contrôle</div><p><span class="tag z-mid">${CK[r.coso]}</span> ${esc(r.lacune)}</p><p><b>Mesure de contrôle :</b> ${esc(r.controle)}</p>
   <div class="sec">Acteurs</div><p><b>Pilote :</b> ${actorChip(r.owner)}<br><b>Contribuent :</b> ${r.sources.map(actorChip).join(' ')}<br><b>Impactés :</b> ${r.impacted.map(actorChip).join(' ')}</p>
   <div class="sec">Recommandations</div>${recosOf(r.id).map(rc => `<div style="margin:8px 0"><b>${rc.id} — ${esc(rc.titre)}</b>${chainFor(rc, r.id)}</div>`).join('')}
@@ -63,6 +74,8 @@ document.addEventListener('click', e => {
   if (t.id === 'm-now' || t.id === 'm-tgt') { S.mode = t.id === 'm-now' ? 'now' : 'target'; return render(); }
   if (t.id === 'theme') { const r = document.documentElement, d = r.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); r.dataset.theme = d === 'dark' ? 'light' : 'dark'; return render(); }
   if (t.id === 'reset-ov') { S.ov = {}; return render(); }
+  const rr = t.closest('[data-resetrisk]'); if (rr) { delete S.ov[rr.dataset.resetrisk]; drawer(rr.dataset.resetrisk); return render(); }
+  if (t.closest('[data-gohyp]')) { closeDrawer(); return; }
   if (t.id === 'csv-reg') return download('registre_risques_paymaroc.csv', toCSV([['Rang', 'ID', 'Catégorie', 'Risque', 'Cause', 'Événement', 'Conséq. financière', 'Conséq. opérationnelle', 'Conséq. réputationnelle', 'P', 'G', 'P×G', 'Niveau', 'Nature', 'COSO', 'Contrôle', 'Pilote'], ...ranked().map(r => [rankOf(r.id), r.id, D.cats[r.cat], r.titre, r.cause, r.evenement, r.cons.fin, r.cons.op, r.cons.rep, sc(r).p, sc(r).g, sc(r).s, ZL[zone(sc(r).s)], r.basis, CK[r.coso], r.controle, A(r.owner).nom])]));
   if (t.id === 'csv-raci') return download('raci_paymaroc.csv', toCSV([['Activité', ...D.raci.cols.map(c => A(c).nom), 'Constat actuel'], ...D.raci.rows.map(r => [r.act, ...r.v, r.constat])]));
   if (t.id === 'csv-inc') return download('suivi_incidents_paymaroc.csv', toCSV([['ID', 'Date', 'Source', 'Description', 'Service', 'Criticité', 'Risque', 'Responsable', 'Statut', 'PEC (min)', 'Cause racine', 'Action', 'Échéance'], ...INC.map(i => [i.id, i.date, i.source, i.desc, i.service, i.crit, i.risque, A(i.resp).nom, i.statut, i.pec, i.cause, i.action, i.ech])]));
@@ -90,7 +103,7 @@ window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', () => {
   document.body.insertAdjacentHTML('beforeend', `<div class="drawer-bg" id="dbg"><aside class="drawer" id="drawer" onclick="event.stopPropagation()"></aside></div>
   <div class="deck" id="deck"><div class="bar2"><b id="dpos"></b><span class="sp" style="flex:1"></span><span id="dtimer" style="font-variant-numeric:tabular-nums;font-weight:700">12:00</span><button class="btn" id="dtoggle">⏱ Chrono</button><button class="btn" id="dprev">←</button><button class="btn" id="dnext">→</button><button class="btn" id="dclose">✕ Quitter</button></div><div class="stage" id="stage"></div><div class="notes" id="dnotes"></div></div>`);
-  shell();
+  shell(); initTransp();
   $('#view').insertAdjacentHTML('beforebegin', '');
   route();
 });

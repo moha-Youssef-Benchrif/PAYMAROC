@@ -8,20 +8,20 @@ let INC = incState();
 const critZ = c => ({ C1: 'hi', C2: 'hi', C3: 'mid', C4: 'lo' }[c]);
 
 V.dash = () => {
-  const rk = ranked(), cnt = z => rk.filter(r => zone(sc(r).s) === z).length;
+  const rk = ranked().filter(r => !S.cat || r.cat === S.cat), cnt = z => rk.filter(r => zone(sc(r).s) === z).length;
   const avg = (rk.reduce((a, r) => a + sc(r).s, 0) / rk.length).toFixed(1);
   const open = INC.filter(i => i.statut !== 'Clôturé').length, c12 = INC.filter(i => i.statut !== 'Clôturé' && ['C1', 'C2'].includes(i.crit)).length;
   const mat = (D.coso.reduce((a, c) => a + c.mat, 0) / 5).toFixed(1);
   return hd('Tableau de bord', `PayMaroc — ${D.meta.problematique}`) + `
   <div class="note" style="margin-bottom:14px"><b>Lecture :</b> ${S.mode === 'now' ? 'cotation actuelle' : 'cotation cible après actions (hypothèse)'} · ${D.meta.regleCotation}</div>
   <div class="grid g4" style="margin-bottom:14px">
-    ${kpi(rk.length, 'risques au registre', '3 catégories · ' + D.risks.filter(r => r.basis === 'Fait du cas').length + ' faits du cas, ' + D.risks.filter(r => r.basis !== 'Fait du cas').length + ' inférences')}
+    ${kpi(rk.length, S.cat ? 'risques ' + D.cats[S.cat].toLowerCase() + 's' : 'risques au registre', '3 catégories · ' + D.risks.filter(r => r.basis === 'Fait du cas').length + ' faits du cas, ' + D.risks.filter(r => r.basis !== 'Fait du cas').length + ' inférences')}
     ${kpi(cnt('hi'), 'risques élevés (15–25)', cnt('mid') + ' modérés · ' + cnt('lo') + ' faibles', 'hi')}
     ${kpi(avg, 'score P × G moyen', 'indicateur de lecture, pas une perte attendue')}
     ${kpi(mat + ' / 4', 'maturité COSO moyenne', 'cible ' + (D.coso.reduce((a, c) => a + c.cible, 0) / 5).toFixed(1) + ' (hypothèse)', 'mid')}
   </div>
   <div class="grid g21" style="margin-bottom:14px">
-    <div class="card"><h3>Cartographie qualitative P × G</h3>${heatmap()}<p class="small muted" style="margin:8px 0 0">Cliquer un risque pour afficher cause → événement → conséquences. Les cases portent aussi le score et le niveau (couleur + libellé).</p></div>
+    <div class="card"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">Cartographie qualitative P × G</h3><span class="sp"></span><div class="seg" role="group" aria-label="Filtrer par catégorie"><button data-cat="" aria-pressed="${!S.cat}">Toutes</button>${Object.keys(D.cats).map(k => `<button data-cat="${k}" aria-pressed="${S.cat === k}">${D.cats[k]}</button>`).join('')}</div></div>${heatmap(r => !S.cat || r.cat === S.cat)}<p class="small muted" style="margin:8px 0 0">Cliquer un risque pour afficher cause → événement → conséquences. Les cases portent aussi le score et le niveau (couleur + libellé).</p></div>
     <div class="card"><h3>Classement des risques</h3>${bars(rk)}<p class="small muted" style="margin:8px 0 0">${D.meta.departage}</p></div>
   </div>
   <div class="grid g3" style="margin-bottom:14px">
@@ -59,8 +59,8 @@ V.registre = () => {
   const f = (k, v, l) => `<button class="btn" data-f="${k}:${v}" aria-pressed="${(k === 'cat' ? V._cat : V._z) === v}">${l}</button>`;
   return hd('Registre des risques', `${D.risks.length} risques · cause → événement → conséquences · cotation justifiée · contrôle associé`, `<a class="btn pri" href="downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx" download>⬇ Classeur Excel</a><button class="btn" id="csv-reg">⬇ CSV</button>`) + `
   <div class="row" style="margin-bottom:10px"><b class="small">Catégorie</b>${f('cat', '', 'Toutes')}${Object.keys(D.cats).map(k => f('cat', k, D.cats[k])).join('')}<span class="sp"></span><b class="small">Niveau</b>${f('z', '', 'Tous')}${['hi', 'mid', 'lo'].map(z => f('z', z, ZL[z])).join('')}</div>
-  <div class="tw"><table><thead><tr><th>Rang</th><th>ID</th><th>Risque</th><th>Catégorie</th><th>P</th><th>G</th><th>P×G</th><th>Niveau</th><th>Pilote</th><th>COSO</th><th>Reco</th></tr></thead><tbody>
-  ${rows.map(r => { const c = sc(r); return `<tr style="cursor:pointer" data-risk="${r.id}"><td><b>${rankOf(r.id)}</b></td><td>${chip(r)}</td><td><b>${esc(r.titre)}</b><div class="small muted">${esc(r.evenement)}</div></td><td>${D.cats[r.cat]}</td><td>${c.p}</td><td>${c.g}</td><td class="score" style="color:var(--${zone(c.s)})">${c.s}</td><td>${tagZ(c.s)}</td><td>${esc(A(r.owner).nom)}</td><td class="small">${CK[r.coso]}</td><td>${recosOf(r.id).map(x => x.id).join(', ')}</td></tr>`; }).join('')}</tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Rang</th><th>ID</th><th>Risque</th><th>Catégorie</th><th>P</th><th>G</th><th>P×G</th><th>Niveau</th><th>Pilote</th><th>COSO</th><th>Reco</th>${S.tr ? '<th>Sources</th>' : ''}</tr></thead><tbody>
+  ${rows.map(r => { const c = sc(r); return `<tr style="cursor:pointer" data-risk="${r.id}"><td><b>${rankOf(r.id)}</b></td><td>${chip(r)}</td><td><b>${esc(r.titre)}</b><div class="small muted">${esc(r.evenement)}</div></td><td>${D.cats[r.cat]}</td><td>${c.p}</td><td>${c.g}</td><td class="score" style="color:var(--${zone(c.s)})">${c.s}</td><td>${tagZ(c.s)}</td><td>${esc(A(r.owner).nom)}</td><td class="small">${CK[r.coso]}</td><td>${recosOf(r.id).map(x => x.id).join(', ')}</td>${S.tr ? `<td class="small">${basisTag(r)}<br>Indices ${r.indices.join(', ')}${hrefs(r).length ? '<br>' + hrefs(r).map(h => hyp(h)).join(' ') : ''}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>
   <p class="small muted" style="margin-top:8px">Cliquer une ligne : cause, événement, conséquences, justification des notes, mesure de contrôle. ${D.meta.regleCotation}</p>`;
 };
 
@@ -112,7 +112,7 @@ ${D.grille.dims.map(d => `<label class="f" style="margin-bottom:8px">${d.nom}<se
 ${l.map((i, k) => `<tr><td><b>${i.id}</b></td><td class="small">${i.date}</td><td>${i.source}</td><td>${esc(i.desc)}</td><td>${esc(i.service)}</td><td><span class="tag z-${critZ(i.crit)}">${i.crit}</span></td><td>${chip(R(i.risque))}</td><td>${esc(A(i.resp).nom)}</td><td><select data-st="${k}">${opts(['Ouvert', 'En cours', 'Escaladé', 'Clôturé'], i.statut)}</select></td><td>${i.pec}</td><td class="small">${esc(i.cause)}</td><td class="small">${esc(i.action)}</td><td class="small">${i.ech}</td></tr>`).join('')}</tbody></table></div></div>`;
 };
 
-V.recos = () => hd('Recommandations priorisées', 'Risque → lacune COSO → action → responsable → KPI', `<button class="btn" id="csv-rec">⬇ CSV</button>`) + `
+V.recos = () => hd('Recommandations priorisées', 'Risque → lacune COSO → action → responsable → KPI', `<button class="btn" id="csv-rec">⬇ CSV</button>`) + planCard() + `
 <div class="card" style="margin-bottom:14px"><h3>Calendrier de mise en œuvre ${hyp('H11')}</h3><div class="grid g3">${['Vague 1 (0–30 jours)', 'Vague 2 (30–90 jours)', 'Vague 3 (90–180 jours)'].map(v => `<div style="border-top:3px solid var(--brand);padding-top:6px"><b>${v}</b>${D.recos.filter(r => r.vague === v).sort((a, b) => a.prio - b.prio).map(r => `<div class="small" style="margin:4px 0"><b>${r.id}</b> (priorité ${r.prio}) ${esc(r.titre)}</div>`).join('')}</div>`).join('')}</div></div>
 ${[...D.recos].sort((a, b) => a.prio - b.prio).map(rc => `<div class="card" style="margin-bottom:12px"><div class="row"><span class="tag z-${rc.prio <= 3 ? 'hi' : 'mid'}">Priorité ${rc.prio}</span><h3 style="margin:0">${rc.id} — ${esc(rc.titre)}</h3></div>${chainFor(rc)}
 <div class="grid g3" style="margin-top:10px"><div class="small"><b>Action détaillée</b><br>${esc(rc.action)}</div><div class="small"><b>Bénéfice attendu</b><br>${esc(rc.benefice)}</div><div class="small"><b>Faisabilité</b> : ${esc(rc.faisabilite)}<br><b>Limites</b> : ${esc(rc.limites)}</div></div>
