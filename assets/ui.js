@@ -76,9 +76,14 @@ function insights() {
   li.push(`<b>${inf} risques sont des inférences</b> (aucun indice direct) : leur probabilité est cotée prudemment et signalée.`);
   return li;
 }
+/* Pictogramme du logo (couleurs du thème) ; animated : les cases se construisent l'une après l'autre */
+function logoMark(size, animated) {
+  const cells = [[7.5, 31.5], [19.5, 31.5], [19.5, 19.5], [31.5, 31.5], [31.5, 19.5]];
+  return `<svg class="logo-mark${animated ? ' lm-anim' : ''}" viewBox="0 0 48 48" width="${size}" height="${size}" role="img" aria-label="Logo PayMaroc"><rect width="48" height="48" rx="12" fill="var(--brand)"/><g fill="none" stroke="var(--surface)" stroke-opacity=".4"><rect x="8" y="8" width="8" height="8" rx="2"/><rect x="8" y="20" width="8" height="8" rx="2"/><rect x="20" y="8" width="8" height="8" rx="2"/></g><g fill="var(--surface)">${cells.map(([x, y], i) => `<rect x="${x}" y="${y}" width="9" height="9" rx="2.2" style="--k:${i}"/>`).join('')}</g><rect x="31.5" y="7.5" width="9" height="9" rx="2.2" fill="#F0B656" style="--k:5"/></svg>`;
+}
 function heroBlock() {
   const lev = recoLeverage().sort((a, b) => b.d - a.d), mx = lev[0].d || 1;
-  return `<div class="hero card"><div class="hero-l"><div class="kick">La question</div><h2 class="hero-q">${esc(D.meta.problematique)}</h2>
+  return `<div class="hero card"><div class="hero-l"><div class="hero-brand">${logoMark(64, true)}<div><b class="wm xl">Pay<span>Maroc</span></b><small>Maîtrise des risques · cas fictif<br>${esc(D.meta.ecole)} · Groupe ${esc(D.meta.groupe)}</small></div></div><div class="kick">La question</div><h2 class="hero-q">${esc(D.meta.problematique)}</h2>
    <div class="sec" style="margin-top:14px">Ce qu'il faut retenir</div><ul class="ins">${insights().map(x => `<li>${x}</li>`).join('')}</ul>
    <div class="sec">Où agir en premier <span class="muted" style="text-transform:none;letter-spacing:0">(levier, ${hyp('H12')})</span></div>
    <div class="bars">${lev.map(x => `<a class="bar lev" href="#/recos" title="${esc(x.rc.titre)}"><span class="t"><b>${x.rc.id}</b> ${esc(x.rc.titre)}</span><span class="tr"><span class="fl" style="width:${x.d / mx * 100}%;background:var(--brand)"></span></span><span class="score">${x.d}</span></a>`).join('')}</div></div>

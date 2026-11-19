@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const errs = []; const ok = (c, m) =
   const b = await chromium.launch(); const url = process.argv[2] || 'file:///home/user/PROJET1/index.html', hs = process.argv[3] || '#/';
   const p = await b.newPage({ viewport: { width: 1360, height: 900 } }); p.on('pageerror', e => errs.push('PAGEERROR ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
   await p.goto(url + hs + 'dash'); await p.waitForTimeout(900);
-  ok(await p.locator('.hero').count() === 1, 'hero'); ok(await p.locator('.thread a').count() === 5, 'thread');
+  ok(await p.locator('.hero').count() === 1, 'hero'); ok(await p.locator('.hero-brand .logo-mark').count() === 1, 'logo accueil'); ok((await p.textContent('.hero-brand .wm')).replace(/\s/g, '') === 'PayMaroc', 'nom accueil'); ok(await p.locator('.thread a').count() === 5, 'thread');
   ok(await p.locator('.ins li').count() === 4, 'insights'); const levs = await p.$$eval('.bar.lev .score', e => e.map(x => x.textContent).join(','));
   ok(levs.split(',').map(Number).sort((a, c) => a - c).join() === [8, 10, 12, 5, 8, 7, 7].sort((a, c) => a - c).join(), 'levier = Excel ' + levs);
   // triangle drag
