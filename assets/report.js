@@ -95,6 +95,11 @@ ${tb('Mesure de contrôle par risque', ['ID', 'Lacune COSO', 'Mesure de contrôl
 ${tb('Questions et éléments de réponse', ['Question', 'Réponse'], D.jury.map(j => [j.q, j.r]))}
 <h2>Annexe C. Tableau de suivi des incidents (exemples fictifs, H13)</h2>
 ${tb('Tableau de suivi des incidents', ['ID', 'Date', 'Description', 'Crit.', 'Risque', 'Resp.', 'Statut', 'Cause racine', 'Échéance'], INC.map(i => [i.id, i.date, i.desc, i.crit, i.risque, A(i.resp).nom, i.statut, i.cause, i.ech]), 'Source : exemples fictifs du groupe.')}
+<h2>Annexe D. Traçabilité des hypothèses</h2>
+<p>Chaque hypothèse est reliée aux éléments du dossier qui en dépendent. Une hypothèse sans usage ne soutient aucune cotation : elle ne sert qu'à poser le contexte.</p>
+${(() => { const U = hypUsage(); return tb('Hypothèses et éléments qui en dépendent', ['N°', 'Hypothèse', 'Utilisée dans'], D.hypotheses.map(h => { const u = U[h.id], l = [...u.risks, ...u.recos, ...u.coso.map(k => CK[k]), ...u.actors.map(a => A(a).nom)]; return [h.id, h.txt, l.length ? l.join(', ') : 'Contexte du cadrage uniquement']; }), 'Source : analyse du groupe ; usage relevé automatiquement dans les données du dossier.'); })()}
+<h2>Annexe E. Chaîne de traçabilité indice → risque → lacune → recommandation</h2>
+${tb('Traçabilité complète par risque', ['Risque', 'Indices du cas', 'Nature', 'Lacune COSO', 'Recommandations', 'Responsable'], rk.map(r => [`<b>${r.id}</b> ${r.titre}`, r.indices.join(', '), r.basis, CK[r.coso], recosOf(r.id).map(x => x.id).join(', '), recosOf(r.id).map(x => A(x.resp).nom).filter((v, i, a) => a.indexOf(v) === i).join(', ')]), 'Source : analyse du groupe. Les risques de nature « Inférence » n\'ont pas d\'indice direct dans le cas.')}
 </div>`;
 }
 function NOTE() {

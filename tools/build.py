@@ -153,6 +153,31 @@ for i, c in enumerate(D['coso']):
     for j, v in enumerate([ck[c['k']], c['q'], '\n'.join('• ' + o for o in c['obs']), c['lacune'], c['mat'], c['cible']], 1): ws.cell(row=i + 2, column=j, value=v)
 body(ws, 2, 6, 6); widths(ws, [24, 40, 75, 45, 12, 12])
 
+# Hypothèses (usage) et traçabilité
+import re as _re
+def _refs(o): return sorted(set(_re.findall(r'H\d\d', json.dumps(o, ensure_ascii=False))))
+usage = {h['id']: [] for h in D['hypotheses']}
+for r in D['risks']:
+    for h in _refs(r): usage.setdefault(h, []).append(r['id'])
+for rc in D['recos']:
+    for h in _refs(rc): usage.setdefault(h, []).append(rc['id'])
+for c in D['coso']:
+    for h in _refs(c): usage.setdefault(h, []).append(ck[c['k']])
+for a in D['actors']:
+    for h in _refs(a): usage.setdefault(h, []).append(a['nom'])
+ws = wb.create_sheet('Hypothèses')
+header(ws, 1, ['N°', 'Hypothèse', 'Utilisée dans'])
+for i, h in enumerate(D['hypotheses']):
+    for j, v in enumerate([h['id'], h['txt'], ', '.join(usage[h['id']]) or 'Contexte du cadrage uniquement'], 1): ws.cell(row=i + 2, column=j, value=v)
+body(ws, 2, len(D['hypotheses']) + 1, 3); widths(ws, [7, 110, 40])
+ws = wb.create_sheet('Traçabilité')
+header(ws, 1, ['Risque', 'Titre', 'Indices du cas', 'Nature', 'Lacune COSO (composante)', 'Lacune', 'Recommandations', 'Responsable(s)', 'Hypothèses citées'])
+for i, r in enumerate(D['risks']):
+    rcs = [x for x in D['recos'] if r['id'] in x['risques']]
+    vals = [r['id'], r['titre'], '; '.join(f"{x} — {D['indices'][x-1]['txt']}" for x in r['indices']), r['basis'], ck[r['coso']], r['lacune'], ', '.join(x['id'] for x in rcs), ', '.join(sorted({actors[x['resp']] for x in rcs})), ', '.join(_refs(r))]
+    for j, v in enumerate(vals, 1): ws.cell(row=i + 2, column=j, value=v)
+body(ws, 2, N + 1, 9); widths(ws, [7, 38, 55, 14, 24, 50, 16, 22, 16])
+
 # Incidents
 ws = wb.create_sheet('Suivi incidents')
 header(ws, 1, ['ID', 'Date', 'Source', 'Description', 'Service', 'Criticité', 'Risque lié', 'Responsable', 'Statut', 'Prise en charge (min)', 'Cause racine', 'Action corrective', 'Échéance'])

@@ -3,13 +3,14 @@ const D = window.PM;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const S = { mode: 'now', ov: {} };
+const S = { mode: 'now', ov: {}, tr: false, plan: new Set(), cat: '' };
 const A = id => D.actors.find(a => a.id === id);
 const R = id => D.risks.find(r => r.id === id);
 const ZL = { hi: 'Élevé', mid: 'Modéré', lo: 'Faible' };
 const ZI = { hi: '▲', mid: '◆', lo: '●' };
 const CK = D.cosoKeys;
-function sc(r) { const b = S.mode === 'target' ? r.target : (S.ov[r.id] || { p: r.p, g: r.g }); return { p: b.p, g: b.g, s: b.p * b.g }; }
+function planPG(r) { const b0 = S.ov[r.id] || { p: r.p, g: r.g }, cv = recosOf(r.id); if (!cv.length) return b0; const k = cv.filter(x => S.plan.has(x.id)).length / cv.length; return { p: Math.round(b0.p + (r.target.p - b0.p) * k), g: Math.round(b0.g + (r.target.g - b0.g) * k) }; }
+function sc(r) { const b = S.mode === 'target' ? r.target : S.mode === 'plan' ? planPG(r) : (S.ov[r.id] || { p: r.p, g: r.g }); return { p: b.p, g: b.g, s: b.p * b.g }; }
 function base(r) { return { p: r.p, g: r.g, s: r.p * r.g }; }
 const zone = s => s >= 15 ? 'hi' : s >= 6 ? 'mid' : 'lo';
 function ranked() { return [...D.risks].sort((a, b) => { const x = sc(a), y = sc(b); return y.s - x.s || y.g - x.g || y.p - x.p || a.id.localeCompare(b.id); }); }
@@ -18,7 +19,7 @@ const recosOf = rid => D.recos.filter(x => x.risques.includes(rid));
 const topN = n => ranked().slice(0, n);
 const hasOv = () => Object.keys(S.ov).length > 0;
 const tagZ = s => `<span class="tag z-${zone(s)}">${ZI[zone(s)]} ${ZL[zone(s)]}</span>`;
-const chip = r => { const s = sc(r).s; return `<button class="chip z-${zone(s)}" data-risk="${r.id}" title="${esc(r.titre)} — P×G = ${s}">${r.id}</button>`; };
+const chip = r => { const s = sc(r).s; return `<button class="chip z-${zone(s)}" data-risk="${r.id}" title="${esc(r.titre)} — P×G = ${s} — ${r.basis}">${r.id}${S.tr ? `<sup class="prov">${r.basis === 'Fait du cas' ? 'F' : 'I'}</sup>` : ''}</button>`; };
 const hyp = t => `<span class="hyp" title="Information fictive ajoutée par le groupe">Hypothèse${t ? ' ' + t : ''}</span>`;
 const basisTag = r => `<span class="tag ${r.basis === 'Fait du cas' ? 'fact' : 'infer'}">${r.basis}</span>`;
 const actorChip = id => `<span class="tag" style="background:var(--surface2);color:var(--ink);border-color:var(--line)">${esc(A(id).nom)}</span>`;
@@ -127,3 +128,19 @@ function chainFor(rc, rid) {
 }
 const toCSV = rows => rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
 function download(name, text, type = 'text/csv') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: type + ';charset=utf-8' })); a.download = name; a.click(); }
+
+/* ---- Transparence : provenance, calcul, usage des hypothèses ---- */
+const hrefs = o => [...new Set(JSON.stringify(o).match(/H\d\d/g) || [])].sort();
+function hypUsage() {
+  const m = {}; D.hypotheses.forEach(h => m[h.id] = { risks: [], recos: [], coso: [], actors: [] });
+  D.risks.forEach(r => hrefs(r).forEach(h => m[h] && m[h].risks.push(r.id)));
+  D.recos.forEach(r => hrefs(r).forEach(h => m[h] && m[h].recos.push(r.id)));
+  D.coso.forEach(c => hrefs(c).forEach(h => m[h] && m[h].coso.push(c.k)));
+  D.actors.forEach(a => hrefs(a).forEach(h => m[h] && m[h].actors.push(a.id)));
+  return m;
+}
+function gauge(s) {
+  const p = v => (v - 1) / 24 * 100;
+  return `<div class="gauge" role="img" aria-label="Score ${s} sur 25 : ${ZL[zone(s)]}"><span class="gz lo" style="left:0;width:${p(6)}%"></span><span class="gz mid" style="left:${p(6)}%;width:${p(15) - p(6)}%"></span><span class="gz hi" style="left:${p(15)}%;right:0"></span><i style="left:${p(s)}%"></i></div><div class="gl"><span style="left:0">1</span><span style="left:${p(6)}%">6</span><span style="left:${p(15)}%">15</span><span style="right:0">25</span></div>`;
+}
+function rankedBy(f) { return [...D.risks].sort((a, b) => { const x = f(a), y = f(b); return y.s - x.s || y.g - x.g || y.p - x.p || a.id.localeCompare(b.id); }); }
