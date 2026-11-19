@@ -10,7 +10,7 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni dépendance). Pages : t
 - L2 Classeur Excel : `downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx`
 - L3 Matrice des responsabilités : page `#/gouv` (RACI, schémas actuel/cible), `#/acteurs` (carte acteurs–risques)
 - L4 Note de décision : `#/note` ou Word : `downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx` (régénéré par `node tools/export_note.js /tmp/note_build && python3 tools/make_note_docx.py /tmp/note_build`)
-- L5 Présentation : `#/soutenance`
+- L5 Présentation : `#/soutenance` ou PowerPoint : `downloads/Livrable5_Presentation_PayMaroc_G5.pptx` (régénéré par `node tools/export_pptx.js /tmp/pptx_build && python3 tools/make_pptx.py /tmp/pptx_build`, nécessite python-pptx)
 
 ## Source unique
 `data/paymaroc.json` alimente tout. Après modification : `python3 tools/build.py` (régénère `assets/data.js` et le classeur Excel, et vérifie la cohérence).
