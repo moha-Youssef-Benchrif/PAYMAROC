@@ -77,7 +77,7 @@ ${tb('Plan d\'amélioration : chaîne de recommandation', ['Prio.', 'Risque', 'L
 ${tb('Bénéfice attendu, faisabilité et limites', ['ID', 'Bénéfice attendu', 'Faisabilité', 'Limites', 'Calendrier'], [...D.recos].sort((a, b) => a.prio - b.prio).map(rc => [rc.id, rc.benefice, rc.faisabilite, rc.limites, rc.vague]), 'Source : analyse du groupe (calendrier : hypothèse H11).')}
 <h2>5.1 Arbitrage entre rapidité, risque acceptable et contrôles</h2>
 <p>Trois scénarios sont comparés (figure 5). Le statu quo (A) maximise la rapidité mais laisse le risque résiduel et la fragilité des contrôles à leur maximum. Le gel des lancements (B) réduit le risque mais est incompatible avec une fintech en croissance. Le scénario C, recommandé, conserve une rapidité de 4 sur 5 grâce à la voie rapide, tout en portant la solidité des contrôles à 4 sur 5.</p>
-${fg('Scénarios d\'arbitrage (notes qualitatives, hypothèse H12)', scenarioChart().replace(/<p class="small muted".*<\/p>/, ''), 'Source : appréciation du groupe.')}
+${fg('Scénarios d\'arbitrage (notes qualitatives, hypothèse H12)', scenarioChart(false), 'Source : appréciation du groupe.')}
 ${tb('Appétence qualitative au risque proposée', ['Domaine', 'Appétence', 'Règle'], D.appetence.map(a => [a.domaine, `<b>${a.niveau}</b>`, a.regle]), 'Source : proposition du groupe.')}
 <h2>5.2 Effet attendu et risque résiduel</h2>
 ${tb('Cotation actuelle et cible (hypothèse H12)', ['ID', 'Risque', 'Actuel', 'Cible', 'Réduction'], rk.map(r => { const b = base(r), t = r.target.p * r.target.g; return [r.id, r.titre, `${b.p}×${b.g} = ${b.s}`, `${r.target.p}×${r.target.g} = ${t}`, b.s - t]; }), 'Source : appréciation du groupe. Cibles à confirmer après six mois d\'application.')}

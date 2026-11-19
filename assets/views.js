@@ -34,9 +34,9 @@ V.dash = () => {
   </div>
   <div class="card"><h3>Compromis rapidité commerciale / risque acceptable / solidité des contrôles</h3>${scenarioChart()}</div>`;
 };
-function scenarioChart() {
+function scenarioChart(note = true) {
   const dims = [['rap', 'Rapidité commerciale', 'var(--accent)'], ['risque', 'Risque résiduel', 'var(--hi)'], ['ctrl', 'Solidité des contrôles', 'var(--brand)']];
-  return `<div class="grid g3">${D.scenarios.map(s => `<div class="card ${s.id === 'C' ? '' : ''}" style="${s.id === 'C' ? 'border:2px solid var(--brand)' : ''}"><h4>${s.id === 'C' ? '★ ' : ''}${esc(s.nom)}</h4>${dims.map(([k, l, c]) => `<div style="margin:6px 0"><div class="row small"><span>${l}</span><span class="sp"></span><b>${s[k]}/5</b></div><div style="height:9px;background:var(--surface2);border-radius:5px"><div style="height:100%;width:${s[k] * 20}%;background:${c};border-radius:5px"></div></div></div>`).join('')}<p class="small muted" style="margin:8px 0 0">${esc(s.txt)}</p></div>`).join('')}</div><p class="small muted" style="margin:8px 0 0">Notes qualitatives sur 5 attribuées par le groupe ${hyp('H12')} — elles illustrent l'arbitrage, elles ne mesurent rien.</p>`;
+  return `<div class="grid g3">${D.scenarios.map(s => `<div class="card ${s.id === 'C' ? '' : ''}" style="${s.id === 'C' ? 'border:2px solid var(--brand)' : ''}"><h4>${s.id === 'C' ? '★ ' : ''}${esc(s.nom)}</h4>${dims.map(([k, l, c]) => `<div style="margin:6px 0"><div class="row small"><span>${l}</span><span class="sp"></span><b>${s[k]}/5</b></div><div style="height:9px;background:var(--surface2);border-radius:5px"><div style="height:100%;width:${s[k] * 20}%;background:${c};border-radius:5px"></div></div></div>`).join('')}<p class="small muted" style="margin:8px 0 0">${esc(s.txt)}</p></div>`).join('')}</div>${note ? `<p class="small muted" style="margin:8px 0 0">Notes qualitatives sur 5 attribuées par le groupe ${hyp('H12')} — elles illustrent l'arbitrage, elles ne mesurent rien.</p>` : ''}`;
 }
 
 V.cadrage = () => hd('Cadrage du scénario', 'Faits du cas, hypothèses, périmètre méthodologique') + `

@@ -12,7 +12,7 @@ function render() {
   const keepMode = S.mode, doc = ['rapport', 'note'].includes(cur);
   if (doc) S.mode = 'now';
   let h;
-  if (cur === 'rapport') h = `<div class="pbtn"><button class="btn pri" data-print="report">🖨 Imprimer / PDF</button><button class="btn" id="pages">Estimer les pages</button><span id="pg" class="small muted" style="align-self:center"></span></div>${REPORT()}`;
+  if (cur === 'rapport') h = `<div class="pbtn"><button class="btn pri" data-print="report">🖨 Imprimer / PDF</button><a class="btn" href="downloads/Livrable1_Rapport_PayMaroc_G5.docx" download>⬇ Word (.docx)</a><button class="btn" id="pages">Estimer les pages</button><span id="pg" class="small muted" style="align-self:center"></span></div>${REPORT()}`;
   else if (cur === 'note') h = `<div class="pbtn"><button class="btn pri" data-print="note">🖨 Imprimer / PDF (1 page A4)</button></div>${NOTE()}`;
   else h = V[cur]();
   $('#view').innerHTML = h; S.mode = keepMode;

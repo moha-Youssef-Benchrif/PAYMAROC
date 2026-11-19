@@ -6,7 +6,7 @@ Site interactif et tableau de bord (Sujet 04, Groupe G5, 5GF, EMSI Tanger). Cas 
 Ouvrir `index.html` dans un navigateur (aucun serveur ni dépendance). Pages : tableau de bord, cadrage, registre, cartographie P × G (simulateur de notes), acteurs–risques, gouvernance et RACI, COSO, incidents (simulateur de criticité + tableau de suivi), recommandations, rapport (L1, imprimable en PDF), note de décision (L4, 1 page A4), soutenance (L5, 12 diapositives + chrono 12 min), contrôle qualité.
 
 ## Livrables
-- L1 Rapport : page `#/rapport` → Imprimer / PDF
+- L1 Rapport : page `#/rapport` → Imprimer / PDF, ou Word : `downloads/Livrable1_Rapport_PayMaroc_G5.docx` (régénéré par `node tools/export_docx.js /tmp/docx_build && python3 tools/make_docx.py /tmp/docx_build`, nécessite Playwright et python-docx)
 - L2 Classeur Excel : `downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx`
 - L3 Matrice des responsabilités : page `#/gouv` (RACI, schémas actuel/cible), `#/acteurs` (carte acteurs–risques)
 - L4 Note de décision : `#/note`
