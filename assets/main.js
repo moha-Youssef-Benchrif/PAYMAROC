@@ -1,9 +1,30 @@
+/* Icônes de navigation (trait, 24 px) */
+const NAVICON = {
+  dash: '<rect x="3" y="3" width="7" height="9" rx="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/>',
+  cadrage: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  registre: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+  carto: '<rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="9.25" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="15.5" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="9.25" width="5.5" height="5.5" rx="1.2"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1.2"/><rect x="15.5" y="9.25" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="15.5" width="5.5" height="5.5" rx="1.2"/><rect x="9.25" y="15.5" width="5.5" height="5.5" rx="1.2"/><rect x="15.5" y="15.5" width="5.5" height="5.5" rx="1.2"/>',
+  acteurs: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5 2 5 5"/>',
+  gouv: '<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/>',
+  coso: '<path d="M12 3l8.6 6.2-3.3 10.1H6.7L3.4 9.2z"/><path d="M12 8.5l3.6 2.6-1.4 4.2H9.8l-1.4-4.2z"/>',
+  incidents: '<path d="M5 21V4M5 4h11.5l-2 4 2 4H5"/>',
+  recos: '<circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.9 2.9 5.5-5.8"/>',
+  transparence: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  entrainement: '<path d="M4 20l1-4.2L16.6 4.2a2.1 2.1 0 013 3L8 18.9z"/><path d="M14 6.8l3.2 3.2"/>',
+  excel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9.5 4v16"/>',
+  rapport: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
+  note: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  soutenance: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 8l4 2-4 2z"/>',
+  grille: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l1.4 1.4L12 8M8 15l1.4 1.4L12 14M14.5 9.5H17M14.5 15.5H17"/>',
+  qualite: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 5-5"/>'
+};
+const navIcon = k => NAVICON[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${NAVICON[k]}</svg>` : '';
 const NAV = [['grp', 'Pilotage'], ['dash', '◧', 'Tableau de bord'], ['grp', 'Analyse'], ['cadrage', '◎', 'Cadrage et hypothèses'], ['registre', '☰', 'Registre des risques'], ['carto', '▦', 'Cartographie P × G'], ['acteurs', '⚇', 'Acteurs et conflits'], ['gouv', '⛓', 'Gouvernance et RACI'], ['coso', '⬠', 'Diagnostic COSO'], ['incidents', '⚑', 'Incidents'], ['recos', '✔', 'Recommandations'], ['grp', 'Méthode'], ['transparence', '◌', 'Transparence'], ['entrainement', '✎', 'Entraînement'], ['grp', 'Livrables'], ['excel', '▤', 'Classeur Excel (L2)'], ['rapport', '❡', 'Rapport (L1)'], ['note', '✉', 'Note de décision (L4)'], ['soutenance', '▶', 'Soutenance (L5)'], ['grille', '☑', 'Grille de notation'], ['qualite', '✓', 'Contrôle qualité']];
 const TITLES = { dash: 'Tableau de bord', cadrage: 'Cadrage', registre: 'Registre', carto: 'Cartographie', acteurs: 'Acteurs', gouv: 'Gouvernance', coso: 'COSO', incidents: 'Incidents', recos: 'Recommandations', rapport: 'Rapport', note: 'Note de décision', soutenance: 'Soutenance', qualite: 'Qualité', transparence: 'Transparence', entrainement: 'Entraînement', grille: 'Grille de notation', excel: 'Classeur Excel' };
 let cur = 'dash', KEEP = false;
 function shell() {
   $('#app').innerHTML = `<aside class="side" id="side"><a class="brand" href="#/dash" aria-label="PayMaroc, retour au tableau de bord"><svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="Logo PayMaroc"><rect width="48" height="48" rx="12" fill="var(--brand)"/><g fill="none" stroke="var(--surface)" stroke-opacity=".4"><rect x="8" y="8" width="8" height="8" rx="2"/><rect x="8" y="20" width="8" height="8" rx="2"/><rect x="20" y="8" width="8" height="8" rx="2"/></g><g fill="var(--surface)"><rect x="7.5" y="31.5" width="9" height="9" rx="2.2"/><rect x="19.5" y="31.5" width="9" height="9" rx="2.2"/><rect x="19.5" y="19.5" width="9" height="9" rx="2.2"/><rect x="31.5" y="31.5" width="9" height="9" rx="2.2"/><rect x="31.5" y="19.5" width="9" height="9" rx="2.2"/></g><rect x="31.5" y="7.5" width="9" height="9" rx="2.2" fill="#F0B656"/></svg><div><b class="wm">Pay<span>Maroc</span></b><small>Maîtrise des risques · G5 · 5GF</small></div></a>
-  <nav class="nav" id="nav">${NAV.map(n => n[0] === 'grp' ? `<div class="grp">${n[1]}</div>` : `<a href="#/${n[0]}" data-n="${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join('')}</nav>
+  <nav class="nav" id="nav">${NAV.map(n => n[0] === 'grp' ? `<div class="grp">${n[1]}</div>` : `<a href="#/${n[0]}" data-n="${n[0]}"><span class="ic">${navIcon(n[0]) || n[1]}</span>${n[2]}</a>`).join('')}</nav>
   <div><div class="grp" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 8px">Cotation affichée</div><div class="seg" style="margin:4px 8px;display:flex"><button id="m-now" style="flex:1">Actuelle</button><button id="m-tgt" style="flex:1">Cible</button><button id="m-plan" style="flex:1">Plan</button></div><div id="ovflag" class="small" style="margin:6px 8px;color:var(--mid)"></div><div class="row" style="margin:6px 8px"><button class="btn" id="tr-toggle" aria-pressed="false" title="Affiche la provenance de chaque chiffre">◌ Transparence</button><button class="btn" id="theme">◐ Thème</button></div><div style="margin:6px 8px"><button class="btn" id="srch" style="width:100%;text-align:left">⌕ Rechercher <span class="muted small" style="float:right">Ctrl K</span></button></div></div>
   <div class="foot">${D.meta.ecole} · ${D.meta.professeur}<br>Cas fictif — hypothèses signalées.<br>P × G : règle pédagogique.</div></aside>
   <main class="main" id="view" tabindex="-1"></main>`;

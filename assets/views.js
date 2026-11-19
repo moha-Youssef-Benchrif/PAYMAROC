@@ -1,7 +1,7 @@
 /* Vues du site */
 const V = {};
 const hd = (t, sub, extra = '') => `<div class="top"><div><h1>${t}</h1><p class="sub">${sub}</p></div><div class="tools">${extra}</div></div>`;
-const kpi = (v, l, n, col) => `<div class="card kpi"><div class="v" ${col ? `style="color:var(--${col})"` : ''}>${v}</div><div class="l">${l}</div>${n ? `<div class="n">${n}</div>` : ''}</div>`;
+const kpi = (v, l, n, col, viz) => `<div class="card kpi"><div class="kpi-t"><div class="v" ${col ? `style="color:var(--${col})"` : ''}>${v}</div><div class="l">${l}</div>${n ? `<div class="n">${n}</div>` : ''}</div>${viz ? `<div class="kpi-viz">${viz}</div>` : ''}</div>`;
 const incState = () => { try { const s = JSON.parse(localStorage.getItem('pm_inc') || 'null'); if (s) return s; } catch (e) { } return JSON.parse(JSON.stringify(D.incidents)); };
 const incSave = l => { try { localStorage.setItem('pm_inc', JSON.stringify(l)); } catch (e) { } };
 let INC = incState();
@@ -16,10 +16,10 @@ V.dash = () => {
   ${heroBlock()}
   <div class="note" style="margin-bottom:14px"><b>Lecture :</b> ${S.mode === 'now' ? 'cotation actuelle' : 'cotation cible après actions (hypothèse)'} · ${D.meta.regleCotation}</div>
   <div class="grid g4" style="margin-bottom:14px">
-    ${kpi(rk.length, S.cat ? 'risques ' + D.cats[S.cat].toLowerCase() + 's' : 'risques au registre', '3 catégories · ' + D.risks.filter(r => r.basis === 'Fait du cas').length + ' faits du cas, ' + D.risks.filter(r => r.basis !== 'Fait du cas').length + ' inférences')}
-    ${kpi(cnt('hi'), 'risques élevés (15–25)', cnt('mid') + ' modérés · ' + cnt('lo') + ' faibles', 'hi')}
-    ${kpi(avg, 'score P × G moyen', 'indicateur de lecture, pas une perte attendue')}
-    ${kpi(mat + ' / 4', 'maturité COSO moyenne', 'cible ' + (D.coso.reduce((a, c) => a + c.cible, 0) / 5).toFixed(1) + ' (hypothèse)', 'mid')}
+    ${kpi(rk.length, S.cat ? 'risques ' + D.cats[S.cat].toLowerCase() + 's' : 'risques au registre', '3 catégories · ' + D.risks.filter(r => r.basis === 'Fait du cas').length + ' faits du cas, ' + D.risks.filter(r => r.basis !== 'Fait du cas').length + ' inférences', '', ringZones(rk))}
+    ${kpi(cnt('hi'), 'risques élevés (15–25)', cnt('mid') + ' modérés · ' + cnt('lo') + ' faibles', 'hi', ringPct(cnt('hi') / Math.max(rk.length, 1), 'hi'))}
+    ${kpi(avg, 'score P × G moyen', 'indicateur de lecture, pas une perte attendue', '', ringPct(+avg / 25, zone(+avg)))}
+    ${kpi(mat + ' / 4', 'maturité COSO moyenne', 'cible ' + (D.coso.reduce((a, c) => a + c.cible, 0) / 5).toFixed(1) + ' (hypothèse)', 'mid', ringPct(+mat / 4, 'mid', D.coso.reduce((a, c) => a + c.cible, 0) / 5 / 4))}
   </div>
   <div class="grid g21" style="margin-bottom:14px">
     <div class="card"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">Cartographie qualitative P × G</h3><span class="sp"></span><div class="seg" role="group" aria-label="Filtrer par catégorie"><button data-cat="" aria-pressed="${!S.cat}">Toutes</button>${Object.keys(D.cats).map(k => `<button data-cat="${k}" aria-pressed="${S.cat === k}">${D.cats[k]}</button>`).join('')}</div></div>${heatmap(r => !S.cat || r.cat === S.cat)}<p class="small muted" style="margin:8px 0 0">Cliquer un risque pour afficher cause → événement → conséquences. Les cases portent aussi le score et le niveau (couleur + libellé).</p></div>

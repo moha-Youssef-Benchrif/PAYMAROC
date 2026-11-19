@@ -324,3 +324,50 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 .lm-anim rect{transform-box:fill-box;transform-origin:center}
 #view.anim .lm-anim g:last-of-type rect,#view.anim .lm-anim>rect:last-child{animation:pop .5s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:calc(var(--k,0)*90ms + 150ms)}
 @media (max-width:980px){.hero-brand .logo-mark{width:48px;height:48px;border-radius:12px}.wm.xl{font-size:1.6rem}.hero-brand{gap:12px}}
+
+/* ---- visual_refresh : navigation, tuiles, héros, heatmap, papier millimétré ---- */
+.nav a{position:relative;transition:background .15s,transform .15s,color .15s}
+.nav a:hover{transform:translateX(2px)}
+.nav a.on{box-shadow:inset 3px 0 0 var(--brand)}
+.nav .ic{width:20px;height:20px;display:grid;place-items:center;flex:none}
+.nav .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.nav a.on .ic svg{opacity:1;stroke-width:2}
+.nav .grp{display:flex;align-items:center;gap:8px}.nav .grp::after{content:"";flex:1;height:1px;background:var(--line)}
+/* tuiles KPI */
+.kpi{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,40,30,.06),0 10px 24px rgba(20,40,30,.1)}
+.kpi::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--brand),color-mix(in srgb,var(--brand) 20%,transparent))}
+.kpi-t{min-width:0}.kpi-viz{flex:none}.kpi-viz svg{display:block}
+.ring-g{transform-origin:28px 28px}
+#view.anim .ring-g{animation:ringIn .9s cubic-bezier(.2,.7,.2,1) both .15s}
+@keyframes ringIn{from{opacity:0;transform:rotate(-80deg) scale(.88)}to{opacity:1;transform:none}}
+/* héros : maillage de lumière et filigrane de matrice */
+.hero{position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(520px 240px at 0% 0%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),radial-gradient(460px 260px at 100% 100%,color-mix(in srgb,var(--mid) 15%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--brand-tint) 70%,var(--surface)),var(--surface) 62%)}
+.hero::before{content:"";position:absolute;right:-18px;bottom:-22px;width:300px;height:300px;z-index:-1;opacity:.9;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Crect x='2' y='2' width='17' height='17' rx='3' fill='%232d7d4f' fill-opacity='.10'/%3E%3Crect x='21' y='2' width='17' height='17' rx='3' fill='%232d7d4f' fill-opacity='.08'/%3E%3Crect x='40' y='2' width='17' height='17' rx='3' fill='%23b9770e' fill-opacity='.10'/%3E%3Crect x='59' y='2' width='17' height='17' rx='3' fill='%23b9770e' fill-opacity='.12'/%3E%3Crect x='78' y='2' width='17' height='17' rx='3' fill='%23c2392b' fill-opacity='.12'/%3E%3Crect x='2' y='21' width='17' height='17' rx='3' fill='%232d7d4f' fill-opacity='.08'/%3E%3Crect x='21' y='21' width='17' height='17' rx='3' fill='%23b9770e' fill-opacity='.08'/%3E%3Crect x='40' y='21' width='17' height='17' rx='3' fill='%23b9770e' fill-opacity='.10'/%3E%3Crect x='59' y='21' width='17' height='17' rx='3' fill='%23c2392b' fill-opacity='.10'/%3E%3Crect x='78' y='21' width='17' height='17' rx='3' fill='%23c2392b' fill-opacity='.14'/%3E%3Crect x='2' y='40' width='17' height='17' rx='3' fill='%232d7d4f' fill-opacity='.06'/%3E%3Crect x='21' y='40' width='17' height='17' rx='3' fill='%23b9770e' fill-opacity='.08'/%3E%3Crect x='40' y='40' width='17' height='17' rx='3' fill='%23b9770e' fill-opacity='.12'/%3E%3Crect x='59' y='40' width='17' height='17' rx='3' fill='%23c2392b' fill-opacity='.12'/%3E%3Crect x='78' y='40' width='17' height='17' rx='3' fill='%23c2392b' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+.hero-r{position:relative}
+/* heatmap tactile */
+.hm .cell{transition:transform .15s,box-shadow .15s}
+.hm .cell:hover{transform:scale(1.04);z-index:2;box-shadow:0 6px 16px rgba(20,40,30,.18)}
+.hm .cell.z-hi{background:linear-gradient(150deg,var(--hi-bg),color-mix(in srgb,var(--hi-bg) 82%,var(--hi)))}
+.hm .cell.z-mid{background:linear-gradient(150deg,var(--mid-bg),color-mix(in srgb,var(--mid-bg) 84%,var(--mid)))}
+.hm .cell.z-lo{background:linear-gradient(150deg,var(--lo-bg),color-mix(in srgb,var(--lo-bg) 86%,var(--lo)))}
+.hm .chip{box-shadow:0 1px 2px rgba(0,0,0,.14),inset 0 0 0 1px color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,var(--surface) 78%,transparent)}
+.bar{border-radius:8px;padding:2px 6px;margin:0 -6px;transition:background .15s}.bar:hover{background:var(--surface2)}
+.bar .tr{box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}.bar .fl{background-image:linear-gradient(180deg,rgba(255,255,255,.28),transparent)}
+/* papier millimétré discret en tête de page */
+.main{position:relative}
+.main::before{content:"";position:absolute;left:0;right:0;top:0;height:380px;pointer-events:none;z-index:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 11%,transparent) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,transparent 100%)}
+.main>*{position:relative;z-index:1}
+/* titres de page */
+.top h1{letter-spacing:-.03em}
+.top h1::after{content:"";display:block;width:44px;height:4px;border-radius:2px;margin-top:8px;background:linear-gradient(90deg,var(--brand),#F0B656)}
+/* cartes : arêtes plus nettes */
+.card{border-color:color-mix(in srgb,var(--line) 85%,var(--brand) 6%)}
+/* mode sombre approfondi */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a110e;--surface:#131d18;--surface2:#1a2820;--line:#25362c;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--bg:#0a110e;--surface:#131d18;--surface2:#1a2820;--line:#25362c;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.25)}
+@media (max-width:980px){.kpi-viz svg{width:44px;height:44px}.hero::before{width:210px;height:210px}.top h1::after{width:36px}}
+@media (prefers-reduced-motion:reduce){.nav a:hover,.kpi:hover,.hm .cell:hover{transform:none}}
+@media print{.main::before,.hero::before{display:none}}

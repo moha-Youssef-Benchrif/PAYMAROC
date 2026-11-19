@@ -115,3 +115,13 @@ function planSummary(ids) {
   const b = D.risks.map(r => { const o = S.ov[r.id] || r; return o.p * o.g; }), hi = x => x.filter(v => v >= 15).length, av = x => (x.reduce((t, v) => t + v, 0) / x.length).toFixed(1).replace('.', ',');
   return { hb: hi(b), ha: hi(a), ab: av(b), aa: av(a) };
 }
+
+/* ---------- Anneaux des tuiles KPI ---------- */
+function ringSvg(segs, tick) {
+  const R = 21, C = 2 * Math.PI * R; let off = 0;
+  const arcs = segs.filter(s => s.v > 0).map(s => { const len = s.v * C, gap = segs.length > 1 ? 1.6 : 0; const el = `<circle r="${R}" cx="28" cy="28" fill="none" stroke="${s.c}" stroke-width="7" stroke-dasharray="${Math.max(len - gap, 0.01)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 28 28)"/>`; off += len; return el; }).join('');
+  let t = ''; if (tick != null) { const a = tick * 2 * Math.PI - Math.PI / 2, x1 = 28 + Math.cos(a) * 16.5, y1 = 28 + Math.sin(a) * 16.5, x2 = 28 + Math.cos(a) * 26, y2 = 28 + Math.sin(a) * 26; t = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"><title>Cible</title></line>`; }
+  return `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle r="${R}" cx="28" cy="28" fill="none" stroke="var(--surface2)" stroke-width="7"/><g class="ring-g">${arcs}</g>${t}</svg>`;
+}
+const ringPct = (p, z, tick) => ringSvg([{ v: Math.min(Math.max(p, 0), 1), c: `var(--${z})` }], tick);
+const ringZones = rk => ringSvg(['hi', 'mid', 'lo'].map(z => ({ v: rk.filter(r => zone(sc(r).s) === z).length / Math.max(rk.length, 1), c: `var(--${z})` })));
