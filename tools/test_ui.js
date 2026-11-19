@@ -15,7 +15,7 @@ const { chromium } = require('playwright'); const errs = []; const ok = (c, m) =
   await p.mouse.move(5, 5);
   await p.screenshot({ path: '/tmp/shots/u_dash.png' });
   // excel page
-  await p.goto(url + hs + 'excel'); await p.waitForTimeout(300);
+  await p.goto(url + hs + 'excel'); await p.waitForSelector('.sheet-tab', { timeout: 20000 }); await p.waitForTimeout(200);
   ok(await p.locator('.sheet-tab').count() === 15, '15 sheet tabs'); ok(await p.locator('.xl-wrap table.xl').count() === 1, 'sheet table');
   const cons = await p.$$eval('table.xl2 tr b', e => e.map(x => x.textContent)); ok(cons.length === 6 && cons.every(x => x.includes('identique')), 'consistency: ' + cons.join('|'));
   await p.click('[data-xs="Registre"]'); await p.waitForSelector('.xl-in'); await p.fill('[data-xl="R04:p"]', '2'); await p.dispatchEvent('[data-xl="R04:p"]', 'change'); await p.waitForTimeout(150);
