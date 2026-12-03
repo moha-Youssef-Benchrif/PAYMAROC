@@ -79,6 +79,7 @@ tr:hover td{background:var(--surface2)}
 .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:.78rem;font-weight:700;cursor:pointer;border:1px solid transparent;font-variant-numeric:tabular-nums}
 button.chip{font-family:inherit}
 .chip:hover{filter:brightness(.95);outline:2px solid var(--brand)}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--brand);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:8px;outline:3px solid var(--ink);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tw:focus-visible,.xlbox:focus-visible,pre.raw:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* écrans tactiles : cible de toucher plus grande pour les puces de risque (boutons) */
@@ -246,7 +247,7 @@ body{background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(-
 .bar.plan .tr{position:relative}.bar.plan .fl{position:absolute;left:0;top:0}.bar.plan .fl.ghost{background:var(--line);opacity:.9}
 .tn rect{fill:var(--surface);stroke:var(--line);stroke-width:1.3}.tn rect.n-c{fill:var(--brand-tint)}
 .tn rect.z-hi{fill:var(--hi-bg)}.tn rect.z-mid{fill:var(--mid-bg)}.tn rect.z-lo{fill:var(--lo-bg)}
-.tn.sel rect,.tn:focus rect,.tn:hover rect{stroke:var(--brand);stroke-width:2.4}.tn:focus{outline:none}
+.tn.sel rect,.tn:focus rect,.tn:hover rect{stroke:var(--brand);stroke-width:2.4}.tn:focus{outline:none}.tn:focus-visible{outline:3px solid var(--brand);outline-offset:3px}.tn:focus-visible rect{stroke-width:3}
 .tn{transition:opacity .2s}
 .raw{max-height:320px;overflow:auto;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.76rem;white-space:pre-wrap}
 code{background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:.85em}
