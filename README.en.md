@@ -243,7 +243,7 @@ node tools/test_features.js
 ```
 
 > [!WARNING]
-> The private repository `paymaroc-source` holds the sources and working documents. The public repository `paymaroc` only holds the optimised build. If the repository address changes, update your remote: `git remote set-url origin <new-url>`.
+> This single repository holds everything: sources, build tools, deliverables and site. GitHub Pages serves the site straight from the root (`index.html`, `en/index.html`). `site-publiable/` (minified build) can be regenerated with `tools/build_pages.py` and is not versioned.
 
 **Deliverables and how to regenerate them**
 
@@ -283,7 +283,7 @@ node tools/test_features.js
 ├── en/                     # GENERATED: English version of the site (tools/i18n/build_en.js)
 ├── downloads/              # deliverables (Word, Excel, PowerPoint, PDF)
 ├── tools/                  # build, export, tests
-├── site-publiable/         # optimised output for GitHub Pages
+├── site-publiable/         # (not versioned) regenerable minified output
 └── README.md · README.en.md
 ```
 

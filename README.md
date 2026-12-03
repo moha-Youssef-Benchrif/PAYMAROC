@@ -240,7 +240,7 @@ node tools/test_features.js
 ```
 
 > [!WARNING]
-> Le dépôt privé `paymaroc-source` contient les sources et les documents de travail. Le dépôt public `paymaroc` ne contient que la version optimisée. Si l'adresse du dépôt change, mettez à jour votre remote : `git remote set-url origin <nouvelle-url>`.
+> Ce dépôt unique contient tout : sources, outils de fabrication, livrables et site. GitHub Pages sert le site directement depuis la racine (`index.html`, `en/index.html`). `site-publiable/` (version minifiée) est régénérable avec `tools/build_pages.py` et n'est pas versionné.
 
 **Livrables et leur régénération**
 
@@ -280,7 +280,7 @@ node tools/test_features.js
 ├── en/                     # GÉNÉRÉ : version anglaise du site (tools/i18n/build_en.js)
 ├── downloads/              # livrables (Word, Excel, PowerPoint, PDF)
 ├── tools/                  # fabrication, export, tests
-├── site-publiable/         # sortie optimisée pour GitHub Pages
+├── site-publiable/         # (non versionné) sortie minifiée régénérable
 └── README.md
 ```
 
