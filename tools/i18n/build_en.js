@@ -46,7 +46,7 @@ for (const f of FILES) {
   // formats numériques : virgule décimale → point
   s = s.split(".replace('.', ',')").join('');
   s = s.split('href="downloads/').join('href="../downloads/');
-  for (const [a, b] of [['Livrable1_Rapport_PayMaroc_G5.docx', 'Livrable1_Report_PayMaroc_G5_EN.docx'], ['Livrable4_Note_de_decision_PayMaroc_G5', 'Livrable4_Decision_Note_PayMaroc_G5_EN'], ['Livrable5_Presentation_PayMaroc_G5.pptx', 'Livrable5_Presentation_PayMaroc_G5_EN.pptx'], ['Livrable2_Registre_Risques_PayMaroc_G5.xlsx', 'Livrable2_Risk_Register_PayMaroc_G5_EN.xlsx']]) s = s.split(a).join(b);   // livrables anglais   // les livrables téléchargeables sont à la racine du site
+  for (const [a, b] of [['Livrable1_Rapport_PayMaroc_G5.docx', 'Livrable1_Report_PayMaroc_G5_EN.docx'], ['Livrable4_Note_de_decision_PayMaroc_G5', 'Livrable4_Decision_Note_PayMaroc_G5_EN'], ['Livrable5_Presentation_PayMaroc_G5.pptx', 'Livrable5_Presentation_PayMaroc_G5_EN.pptx'], ['Livrable2_Registre_Risques_PayMaroc_G5.xlsx', 'Livrable2_Risk_Register_PayMaroc_G5_EN.xlsx'], ['Guide_Visuel_Site_PayMaroc_G5_Court.pdf', 'Guide_Visual_Site_PayMaroc_G5_Short_EN.pdf'], ['Guide_Visuel_Site_PayMaroc_G5.pdf', 'Guide_Visual_Site_PayMaroc_G5_EN.pdf'], ['Diaporama_PayMaroc_G5_Court.pptx', 'Slideshow_PayMaroc_G5_Short_EN.pptx'], ['Diaporama_PayMaroc_G5.pptx', 'Slideshow_PayMaroc_G5_EN.pptx']]) s = s.split(a).join(b);   // livrables anglais   // les livrables téléchargeables sont à la racine du site
   // sélecteur de langue : le lien devient « FR » et pointe vers le site français
   s = s.split('href="en/" lang="en" hreflang="en" title="Read this site in English">EN<').join('href="../" lang="fr" hreflang="fr" title="Lire ce site en français">FR<');
   fs.writeFileSync(`${out}/${f}.js`, s);
