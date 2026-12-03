@@ -162,19 +162,19 @@ flowchart TD
 
 **Principe directeur : zéro dépendance au runtime.** Le site est un ensemble de fichiers statiques : il s'ouvre dans un navigateur, sans serveur ni installation, et s'héberge tel quel sur GitHub Pages.
 
-| Technologie | Statut dans ce projet | Rôle | Pourquoi ce choix |
-|---|---|---|---|
-| **SVG natif** | ✅ Utilisé | Matrice P × G, radar COSO, carte acteurs–risques, schémas de gouvernance | Vectoriel net à toute taille, thémable en CSS (clair/sombre), accessible, aucune bibliothèque à charger |
-| **HTML / CSS** (variables CSS) | ✅ Utilisé | Interface, thèmes clair et sombre, responsive, barres et tuiles | Léger, lisible, thème piloté par des variables |
-| **JavaScript** (sans framework) | ✅ Utilisé | Routage par ancres, calculs de score, simulateurs, filtres | Démarrage rapide ; pas d'étape de build côté client |
-| **Mermaid.js** | ✅ Dans ce README | Diagrammes de processus et de flux, rendus nativement par GitHub | Diagrammes versionnés avec le code, sans image externe |
-| **Python** (`openpyxl`, `python-docx`, `python-pptx`) | ✅ Utilisé | Fabrication d'Excel (formules, graphiques), Word, PowerPoint | Génération reproductible depuis la source unique |
-| **Node + Playwright** | ✅ Utilisé | Captures, export des pages en PDF et Word, tests de fumée | Rendu réel d'un navigateur |
-| **esbuild** | ✅ Utilisé | Regroupement et minification des scripts et styles pour la publication | Très rapide, sortie compacte |
-| **D3.js** | ⚪ Non utilisé | — | Pertinent pour des graphiques sur mesure à grande échelle ; ici le SVG généré directement suffit |
-| **ECharts** | ⚪ Non utilisé | — | Idéal pour de gros volumes de données ; le jeu de données est petit (11 risques) |
-| **Recharts** | ⚪ Non utilisé | — | Exige React ; le projet n'en utilise pas |
-| **Tailwind CSS** | ⚪ Non utilisé | — | Les styles sont écrits en CSS avec variables ; Tailwind est une option si le projet adopte un framework |
+| Technologie — statut · rôle · pourquoi ce choix |
+|---|
+| **SVG natif**<br>✅ Utilisé<br>🧩 Rôle : Matrice P × G, radar COSO, carte acteurs–risques, schémas de gouvernance<br>💡 Pourquoi : Vectoriel net à toute taille, thémable en CSS (clair/sombre), accessible, aucune bibliothèque à charger |
+| **HTML / CSS** (variables CSS)<br>✅ Utilisé<br>🧩 Rôle : Interface, thèmes clair et sombre, responsive, barres et tuiles<br>💡 Pourquoi : Léger, lisible, thème piloté par des variables |
+| **JavaScript** (sans framework)<br>✅ Utilisé<br>🧩 Rôle : Routage par ancres, calculs de score, simulateurs, filtres<br>💡 Pourquoi : Démarrage rapide ; pas d'étape de build côté client |
+| **Mermaid.js**<br>✅ Dans ce README<br>🧩 Rôle : Diagrammes de processus et de flux, rendus nativement par GitHub<br>💡 Pourquoi : Diagrammes versionnés avec le code, sans image externe |
+| **Python** (`openpyxl`, `python-docx`, `python-pptx`)<br>✅ Utilisé<br>🧩 Rôle : Fabrication d'Excel (formules, graphiques), Word, PowerPoint<br>💡 Pourquoi : Génération reproductible depuis la source unique |
+| **Node + Playwright**<br>✅ Utilisé<br>🧩 Rôle : Captures, export des pages en PDF et Word, tests de fumée<br>💡 Pourquoi : Rendu réel d'un navigateur |
+| **esbuild**<br>✅ Utilisé<br>🧩 Rôle : Regroupement et minification des scripts et styles pour la publication<br>💡 Pourquoi : Très rapide, sortie compacte |
+| **D3.js**<br>⚪ Non utilisé<br>💡 Pourquoi : Pertinent pour des graphiques sur mesure à grande échelle ; ici le SVG généré directement suffit |
+| **ECharts**<br>⚪ Non utilisé<br>💡 Pourquoi : Idéal pour de gros volumes de données ; le jeu de données est petit (11 risques) |
+| **Recharts**<br>⚪ Non utilisé<br>💡 Pourquoi : Exige React ; le projet n'en utilise pas |
+| **Tailwind CSS**<br>⚪ Non utilisé<br>💡 Pourquoi : Les styles sont écrits en CSS avec variables ; Tailwind est une option si le projet adopte un framework |
 
 > [!NOTE]
 > Les quatre dernières lignes (D3, ECharts, Recharts, Tailwind) sont listées comme **options évaluées**, pas comme dépendances : le projet ne les utilise pas. Les afficher comme utilisées serait inexact.
@@ -244,13 +244,13 @@ node tools/test_features.js
 
 **Livrables et leur régénération**
 
-| Livrable | Emplacement | Régénération |
-|---|---|---|
-| L1 Rapport | `#/rapport` · Word dans `downloads/` | `node tools/export_docx.js` puis `python3 tools/make_docx.py` |
-| L2 Classeur Excel | `downloads/Livrable2_…xlsx` | `python3 tools/build.py` |
-| L3 Responsabilités | `#/gouv`, `#/acteurs` | page du site |
-| L4 Note de décision | `#/note` · Word et PDF | `node tools/export_note.js` puis `python3 tools/make_note_docx.py` |
-| L5 Présentation | `#/soutenance` · PowerPoint | `node tools/export_pptx.js` puis `python3 tools/make_pptx.py` |
+| Livrable — emplacement · régénération |
+|---|
+| **L1 Rapport**<br>📍 `#/rapport` · Word dans `downloads/`<br>🔁 `node tools/export_docx.js` puis `python3 tools/make_docx.py` |
+| **L2 Classeur Excel**<br>📍 `downloads/Livrable2_…xlsx`<br>🔁 `python3 tools/build.py` |
+| **L3 Responsabilités**<br>📍 `#/gouv`, `#/acteurs`<br>🔁 page du site |
+| **L4 Note de décision**<br>📍 `#/note` · Word et PDF<br>🔁 `node tools/export_note.js` puis `python3 tools/make_note_docx.py` |
+| **L5 Présentation**<br>📍 `#/soutenance` · PowerPoint<br>🔁 `node tools/export_pptx.js` puis `python3 tools/make_pptx.py` |
 
 ---
 
