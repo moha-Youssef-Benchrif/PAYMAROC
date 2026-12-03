@@ -13,13 +13,13 @@
 </p>
 
 <p align="center">
-  <a href="https://yussefnegotiumx-stack.github.io/PAYMAROC/"><img alt="Démo" src="https://img.shields.io/badge/d%C3%A9mo-GitHub%20Pages-111111?style=flat-square&labelColor=F4F2EC&color=111111"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-%C3%A0%20d%C3%A9finir-111111?style=flat-square&labelColor=F4F2EC">
-  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-111111?style=flat-square&labelColor=F4F2EC"></a>
-  <img alt="Runtime" src="https://img.shields.io/badge/runtime-0%20d%C3%A9pendance-111111?style=flat-square&labelColor=F4F2EC">
-  <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS%20%C2%B7%20SVG-111111?style=flat-square&labelColor=F4F2EC">
-  <img alt="Outillage" src="https://img.shields.io/badge/outillage-Python%20%C2%B7%20Node%20%C2%B7%20Playwright-111111?style=flat-square&labelColor=F4F2EC">
-  <img alt="Cas" src="https://img.shields.io/badge/cas-fictif-111111?style=flat-square&labelColor=F4F2EC">
+  <a href="https://yussefnegotiumx-stack.github.io/PAYMAROC/"><img alt="Démo" src="https://img.shields.io/badge/d%C3%A9mo-GitHub%20Pages-636c76?style=flat-square&labelColor=F4F2EC&color=636c76"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-%C3%A0%20d%C3%A9finir-636c76?style=flat-square&labelColor=F4F2EC">
+  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-636c76?style=flat-square&labelColor=F4F2EC"></a>
+  <img alt="Runtime" src="https://img.shields.io/badge/runtime-0%20d%C3%A9pendance-636c76?style=flat-square&labelColor=F4F2EC">
+  <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS%20%C2%B7%20SVG-636c76?style=flat-square&labelColor=F4F2EC">
+  <img alt="Outillage" src="https://img.shields.io/badge/outillage-Python%20%C2%B7%20Node%20%C2%B7%20Playwright-636c76?style=flat-square&labelColor=F4F2EC">
+  <img alt="Cas" src="https://img.shields.io/badge/cas-fictif-636c76?style=flat-square&labelColor=F4F2EC">
 </p>
 
 > [!NOTE]
