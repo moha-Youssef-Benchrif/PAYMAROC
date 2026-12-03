@@ -1,7 +1,7 @@
 :root{
-  --bg:#f5f7f6; --surface:#ffffff; --surface2:#eef3f0; --ink:#17231d; --ink2:#4a5a51; --muted:#7a8a81; --line:#d8e2dc;
+  --bg:#f5f7f6; --surface:#ffffff; --surface2:#eef3f0; --ink:#17231d; --ink2:#4a5a51; --muted:#5d6e64; --line:#d8e2dc;
   --brand:#1f6b45; --brand2:#2a8a5a; --brand-tint:#e4f1e9; --accent:#1c2f4a;
-  --hi:#c2392b; --hi-bg:#f9dcd8; --mid:#b9770e; --mid-bg:#fbebc8; --lo:#2d7d4f; --lo-bg:#d7eddf;
+  --hi:#c2392b; --hi-bg:#f9dcd8; --mid:#8f5a05; --mid-bg:#fbebc8; --lo:#2d7d4f; --lo-bg:#d7eddf;
   --cur:#1f6b45; --tgt:#3b6ea5;
   --shadow:0 1px 2px rgba(20,40,30,.06),0 4px 14px rgba(20,40,30,.06);
   --radius:12px; --side:248px; --on-brand:#fff;
@@ -154,7 +154,7 @@ summary{cursor:pointer;font-weight:600}
 .deck .bar2 .btn{background:#1f2e26;color:#eaf2ed;border-color:#34493c}
 .stage{flex:1;display:grid;place-items:center;padding:16px;overflow:auto}
 .slide{width:min(1180px,100%);aspect-ratio:16/9;background:#fff;color:#17231d;border-radius:10px;padding:34px 44px;overflow:hidden;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column}
-.slide{--ink:#17231d;--ink2:#4a5a51;--surface:#fff;--surface2:#eef3f0;--line:#d8e2dc;--brand:#1f6b45;--brand-tint:#e4f1e9;--hi:#c2392b;--hi-bg:#f9dcd8;--mid:#b9770e;--mid-bg:#fbebc8;--lo:#2d7d4f;--lo-bg:#d7eddf;--muted:#7a8a81;--tgt:#3b6ea5;--cur:#1f6b45}
+.slide{--ink:#17231d;--ink2:#4a5a51;--surface:#fff;--surface2:#eef3f0;--line:#d8e2dc;--brand:#1f6b45;--brand-tint:#e4f1e9;--hi:#c2392b;--hi-bg:#f9dcd8;--mid:#8f5a05;--mid-bg:#fbebc8;--lo:#2d7d4f;--lo-bg:#d7eddf;--muted:#5d6e64;--tgt:#3b6ea5;--cur:#1f6b45}
 .slide h2{font-size:1.7rem;color:var(--brand);margin-bottom:.35em}
 .slide .kick{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .slide .body{flex:1;min-height:0;font-size:1rem}
