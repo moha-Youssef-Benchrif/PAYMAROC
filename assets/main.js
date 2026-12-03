@@ -48,7 +48,7 @@ function render() {
   if (doc) S.mode = 'now';
   let h;
   if (cur === 'rapport') h = `<div class="pbtn"><button class="btn pri" data-print="report">🖨 Imprimer / PDF</button><a class="btn" href="downloads/Livrable1_Rapport_PayMaroc_G5.docx" download>⬇ Word (.docx)</a><button class="btn" id="pages">Estimer les pages</button><span id="pg" class="small muted" style="align-self:center"></span></div>${REPORT()}`;
-  else if (cur === 'note') h = `<div class="pbtn"><button class="btn pri" data-print="note">🖨 Imprimer / PDF (1 page A4)</button><a class="btn" href="downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx" download>⬇ Word (.docx)</a></div>${NOTE()}`;
+  else if (cur === 'note') h = `<div class="pbtn"><button class="btn pri" data-print="note">🖨 Imprimer / PDF (1 page A4)</button><a class="btn" href="downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx" download>⬇ Word (.docx)</a><a class="btn" href="downloads/Livrable4_Note_de_decision_PayMaroc_G5.pdf" download>⬇ PDF</a></div>${NOTE()}`;
   else h = V[cur]();
   if (!doc) h = thread(cur) + h;
   $('#view').innerHTML = h; S.mode = keepMode;
