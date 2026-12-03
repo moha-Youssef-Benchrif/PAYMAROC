@@ -86,14 +86,14 @@ notes(s, "Le problème n’est pas la croissance, c’est qu’elle avance sans 
 s = prs.slides.add_slide(blank); bg(s, LIGHT); head(s, '2 · Problème · cartographie', 'Quatre risques élevés sur onze', 4)
 cells = {}
 for r in d['risks']: cells.setdefault((r['p'], r['g']), []).append(r['id'])
-for p in range(5, 0, -1):
-    tx(s, 0.8, 2.15 + (5 - p) * 0.85, 0.4, 0.8, str(p), 14, False, MUTED, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    for g in range(1, 6):
+for g in range(5, 0, -1):
+    tx(s, 0.8, 2.15 + (5 - g) * 0.85, 0.4, 0.8, f'G{g}', 13, False, MUTED, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    for p in range(1, 6):
         sc = p * g; f, c = (HIT, HI) if sc >= 15 else (MIDT, MID) if sc >= 6 else (LOT, BRAND)
-        x, y = 1.25 + (g - 1) * 0.95, 2.15 + (5 - p) * 0.85
+        x, y = 1.25 + (p - 1) * 0.95, 2.15 + (5 - g) * 0.85
         box(s, x, y, 0.88, 0.8, f, None, adj=0.1); tx(s, x, y, 0.88, 0.8, ' '.join(cells.get((p, g), [])), 12, True, c, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-for g in range(1, 6): tx(s, 1.25 + (g - 1) * 0.95, 6.4, 0.88, 0.3, str(g), 14, False, MUTED, PP_ALIGN.CENTER)
-tx(s, 0.8, 6.65, 6, 0.3, 'Lignes : probabilité (1–5) · Colonnes : gravité (1–5)', 11, False, MUTED)
+for p in range(1, 6): tx(s, 1.25 + (p - 1) * 0.95, 6.4, 0.88, 0.3, f'P{p}', 13, False, MUTED, PP_ALIGN.CENTER)
+tx(s, 0.8, 6.65, 6, 0.3, 'Colonnes : probabilité (P, 1–5) · Lignes : gravité (G, 1–5)', 11, False, MUTED)
 top = sorted(d['risks'], key=lambda r: (-r['p'] * r['g'], -r['g'], -r['p'], r['id']))[:4]
 for i, r in enumerate(top):
     y = 2.15 + i * 0.95; box(s, 6.6, y, 6.0, 0.85)
@@ -101,7 +101,7 @@ for i, r in enumerate(top):
     tx(s, 7.6, y, 3.9, 0.85, r['titre'], 14, anchor=MSO_ANCHOR.MIDDLE)
     box(s, 11.7, y + 0.2, 0.7, 0.45, HIT, None, adj=0.25); tx(s, 11.7, y + 0.2, 0.7, 0.45, str(r['p'] * r['g']), 16, True, HI, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 tx(s, 6.6, 6.0, 6.0, 0.9, 'Seuils : 1–5 faible · 6–12 modéré · 15–25 élevé. P × G est une règle de classement pédagogique, pas une probabilité ni une perte attendue.', 12, False, MUTED)
-notes(s, "Axe vertical : probabilité ; axe horizontal : gravité. Quatre risques dépassent 15 : R01 prestataire unique (20), R04 incident critique traité comme ordinaire (20), R02 mise en production défectueuse (16), R03 écarts sur opérations annulées (16). Le score sert à classer, pas à mesurer une perte. Départage : score, gravité, probabilité, identifiant.")
+notes(s, "Colonnes : probabilité ; lignes : gravité (comme sur le site). Quatre risques dépassent 15 : R01 prestataire unique (20), R04 incident critique traité comme ordinaire (20), R02 mise en production défectueuse (16), R03 écarts sur opérations annulées (16). Le score sert à classer, pas à mesurer une perte. Départage : score, gravité, probabilité, identifiant.")
 
 # 5 solution
 short = {'REC1': 'Grille de criticité et escalade', 'REC2': 'Registre unique des incidents', 'REC3': 'Gate de mise en production', 'REC4': 'Gouvernance du prestataire', 'REC5': 'RACI et séparation des tâches', 'REC6': 'Rapprochement quotidien', 'REC7': 'Comité mensuel Risques'}
