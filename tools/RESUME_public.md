@@ -28,7 +28,7 @@ Résultat : 4 risques élevés sur 11 (R01 et R04 en tête, score 20) ; avec le 
 | Diaporamas (8 et 5 diapos) | PowerPoint | ✔ | ✔ |
 | Guides visuels (25 et 8 pages) | PDF | ✔ | ✔ |
 
-Démo : <https://yussefnegotiumx-stack.github.io/paymaroc/> · boutons de téléchargement sur le tableau de bord (guides) et la page Soutenance (diaporamas).
+Démo : <https://yussefnegotiumx-stack.github.io/PAYMAROC/> · boutons de téléchargement sur le tableau de bord (guides) et la page Soutenance (diaporamas).
 
 ## Code source
 Le dépôt public ne contient que le site publié et ses téléchargements ; les outils de fabrication (génération des fichiers, traduction, guides) restent dans le dépôt de travail de l'équipe.

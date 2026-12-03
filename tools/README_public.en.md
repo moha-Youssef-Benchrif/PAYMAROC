@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://yussefnegotiumx-stack.github.io/paymaroc/"><img alt="Demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-111111?style=flat-square&labelColor=F4F2EC&color=111111"></a>
+  <a href="https://yussefnegotiumx-stack.github.io/PAYMAROC/"><img alt="Demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-111111?style=flat-square&labelColor=F4F2EC&color=111111"></a>
   <img alt="Version" src="https://img.shields.io/badge/version-tbd-111111?style=flat-square&labelColor=F4F2EC">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square&labelColor=F4F2EC"></a>
   <img alt="Runtime" src="https://img.shields.io/badge/runtime-0%20dependencies-111111?style=flat-square&labelColor=F4F2EC">
@@ -214,12 +214,12 @@ flowchart TD
 
 ## ◼ Use the site
 
-**Online**: <https://yussefnegotiumx-stack.github.io/paymaroc/> · **English version**: <https://yussefnegotiumx-stack.github.io/paymaroc/en/> (FR / EN button in the menu; the five deliverables are also available in English)
+**Online**: <https://yussefnegotiumx-stack.github.io/PAYMAROC/> · **English version**: <https://yussefnegotiumx-stack.github.io/PAYMAROC/en/> (FR / EN button in the menu; the five deliverables are also available in English)
 
 **Locally, no server**: download or clone the repository, then open `index.html` in a modern browser.
 
 ```bash
-git clone https://github.com/yussefnegotiumx-stack/paymaroc.git
+git clone https://github.com/yussefnegotiumx-stack/PAYMAROC.git
 cd paymaroc
 open index.html            # macOS · Linux: xdg-open index.html · Windows: start index.html
 
