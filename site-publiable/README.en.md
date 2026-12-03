@@ -244,6 +244,8 @@ python3 -m http.server 8080  # then http://localhost:8080
 | L3 Responsibilities | site pages | `#/gouv`, `#/acteurs` |
 | L4 Decision note | [`.docx`](downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx) · [`.pdf`](downloads/Livrable4_Note_de_decision_PayMaroc_G5.pdf) | `#/note` |
 | L5 Presentation | [`Livrable5_Presentation_PayMaroc_G5.pptx`](downloads/Livrable5_Presentation_PayMaroc_G5.pptx) | `#/soutenance` |
+| Slideshow (8 / 5 slides) | [`FR 8`](downloads/Diaporama_PayMaroc_G5.pptx) · [`FR 5`](downloads/Diaporama_PayMaroc_G5_Court.pptx) · [`EN 8`](downloads/Slideshow_PayMaroc_G5_EN.pptx) · [`EN 5`](downloads/Slideshow_PayMaroc_G5_Short_EN.pptx) | — |
+| Visual guide (25 / 8 pp.) | [`FR 25`](downloads/Guide_Visuel_Site_PayMaroc_G5.pdf) · [`FR 8`](downloads/Guide_Visuel_Site_PayMaroc_G5_Court.pdf) · [`EN 25`](downloads/Guide_Visual_Site_PayMaroc_G5_EN.pdf) · [`EN 8`](downloads/Guide_Visual_Site_PayMaroc_G5_Short_EN.pdf) | — |
 
 > [!NOTE]
 > The deliverables are written in French.
