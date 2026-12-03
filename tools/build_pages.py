@@ -26,7 +26,7 @@ html = html.replace('<link rel="stylesheet" href="assets/styles.css">', f'<style
 html = html.replace('<div class="app" id="app"></div>', '<div class="app" id="app"><div class="boot" role="status"><i></i><span>Chargement…</span></div></div>')
 assert 'assets/styles.css' not in html and 'app.min.js' in html and 'class="boot"' in html
 open(f'{out}/index.html', 'w', encoding='utf-8').write(html); open(f'{out}/.nojekyll', 'w').close()
-shutil.copy(f'{root}/tools/README_public.md', f'{out}/README.md')  # README du dépôt public
+shutil.copy(f'{root}/LICENSE', f'{out}/LICENSE'); shutil.copy(f'{root}/tools/README_public.md', f'{out}/README.md')  # README du dépôt public
 zp = f'{root}/site-publiable.zip'
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for d, _, fs in os.walk(out):

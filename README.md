@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://yussefnegotiumx-stack.github.io/paymaroc/"><img alt="Démo" src="https://img.shields.io/badge/d%C3%A9mo-GitHub%20Pages-111111?style=flat-square&labelColor=F4F2EC&color=111111"></a>
   <img alt="Version" src="https://img.shields.io/badge/version-%C3%A0%20d%C3%A9finir-111111?style=flat-square&labelColor=F4F2EC">
-  <img alt="Licence" src="https://img.shields.io/badge/licence-%C3%A0%20d%C3%A9finir-111111?style=flat-square&labelColor=F4F2EC">
+  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-111111?style=flat-square&labelColor=F4F2EC"></a>
   <img alt="Runtime" src="https://img.shields.io/badge/runtime-0%20d%C3%A9pendance-111111?style=flat-square&labelColor=F4F2EC">
   <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS%20%C2%B7%20SVG-111111?style=flat-square&labelColor=F4F2EC">
   <img alt="Outillage" src="https://img.shields.io/badge/outillage-Python%20%C2%B7%20Node%20%C2%B7%20Playwright-111111?style=flat-square&labelColor=F4F2EC">
@@ -22,7 +22,7 @@
 </p>
 
 > [!NOTE]
-> **Pas de badge « build » volontairement.** Le dépôt n'a pas de pipeline d'intégration continue : afficher un badge de build serait trompeur. Les contrôles sont exécutés localement (voir [Qualité](#-qualité-et-tests)). Les badges *version* et *licence* sont à renseigner par l'équipe.
+> **Pas de badge « build » volontairement.** Le dépôt n'a pas de pipeline d'intégration continue : afficher un badge de build serait trompeur. Les contrôles sont exécutés localement (voir [Qualité](#-qualité-et-tests)). Le badge *version* est à renseigner par l'équipe.
 
 ---
 
@@ -298,12 +298,12 @@ node tools/test_features.js
 - [ ] valider les hypothèses H01 à H13 avec la professeure
 - [ ] ajouter une intégration continue (build + tests de fumée) et un vrai badge de build
 - [ ] mesurer et documenter les performances
-- [ ] choisir et ajouter une licence
+- [x] licence MIT ajoutée (voir [LICENSE](LICENSE))
 - [ ] test d'utilisabilité avec 3 à 5 personnes
 
 ---
 
 <p align="center">
-  <sub>Groupe G5 · BENCHRIF Mohamed Youssef · ABERCHAN Youssef<br>
+  <sub>Licence MIT · Groupe G5 · BENCHRIF Mohamed Youssef · ABERCHAN Youssef<br>
   Génie Financier 5GF · EMSI Tanger · Prof. Zenab Elmenzhi</sub>
 </p>
