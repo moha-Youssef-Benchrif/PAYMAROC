@@ -209,7 +209,7 @@ flowchart TD
 
 ## ◼ Utiliser le site
 
-**En ligne** : <https://yussefnegotiumx-stack.github.io/paymaroc/> · **Version anglaise** : <https://yussefnegotiumx-stack.github.io/paymaroc/en/> (bouton FR / EN dans le menu ; les livrables téléchargeables restent en français)
+**En ligne** : <https://yussefnegotiumx-stack.github.io/paymaroc/> · **Version anglaise** : <https://yussefnegotiumx-stack.github.io/paymaroc/en/> (bouton FR / EN dans le menu ; les livrables sont aussi disponibles en anglais)
 
 **En local, sans serveur** : téléchargez ou clonez le dépôt, puis ouvrez `index.html` dans un navigateur moderne.
 
