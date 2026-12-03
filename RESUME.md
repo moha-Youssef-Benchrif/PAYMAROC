@@ -18,15 +18,15 @@ Résultat : 4 risques élevés sur 11 (R01 et R04 en tête, score 20) ; avec le 
 - Étiquettes partout : **fait du cas / inférence / hypothèse**.
 
 ## Ce qui est livré
-| Élément | Formats | FR | EN |
-|---|---|:-:|:-:|
-| Site interactif | GitHub Pages | ✔ | ✔ (`/en/`) |
-| L1 Rapport | Word | ✔ | ✔ |
-| L2 Registre des risques | Excel (feuilles liées, formules) | ✔ | ✔ |
-| L4 Note de décision | Word + PDF | ✔ | ✔ |
-| L5 Présentation | PowerPoint | ✔ | ✔ |
-| Diaporamas (8 et 5 diapos) | PowerPoint | ✔ | ✔ |
-| Guides visuels (25 et 8 pages) | PDF | ✔ | ✔ |
+| Élément — formats · FR · EN |
+|---|
+| **Site interactif**<br>📄 GitHub Pages<br>FR ✔ · EN ✔ (`/en/`) |
+| **L1 Rapport**<br>📄 Word<br>FR ✔ · EN ✔ |
+| **L2 Registre des risques**<br>📄 Excel (feuilles liées, formules)<br>FR ✔ · EN ✔ |
+| **L4 Note de décision**<br>📄 Word + PDF<br>FR ✔ · EN ✔ |
+| **L5 Présentation**<br>📄 PowerPoint<br>FR ✔ · EN ✔ |
+| **Diaporamas (8 et 5 diapos)**<br>📄 PowerPoint<br>FR ✔ · EN ✔ |
+| **Guides visuels (25 et 8 pages)**<br>📄 PDF<br>FR ✔ · EN ✔ |
 
 Dépôt unique (sources + site) · Démo : <https://yussefnegotiumx-stack.github.io/PAYMAROC/> · boutons de téléchargement sur le tableau de bord (guides) et la page Soutenance (diaporamas).
 

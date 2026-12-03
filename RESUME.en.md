@@ -18,15 +18,15 @@ Result: 4 high risks out of 11 (R01 and R04 on top, score 20); with the full pla
 - Labels everywhere: **case fact / inference / assumption**.
 
 ## What is delivered
-| Item | Formats | FR | EN |
-|---|---|:-:|:-:|
-| Interactive site | GitHub Pages | ✔ | ✔ (`/en/`) |
-| L1 Report | Word | ✔ | ✔ |
-| L2 Risk register | Excel (linked sheets, formulas) | ✔ | ✔ |
-| L4 Decision memo | Word + PDF | ✔ | ✔ |
-| L5 Presentation | PowerPoint | ✔ | ✔ |
-| Slideshows (8 and 5 slides) | PowerPoint | ✔ | ✔ |
-| Visual guides (25 and 8 pages) | PDF | ✔ | ✔ |
+| Item — formats · FR · EN |
+|---|
+| **Interactive site**<br>📄 GitHub Pages<br>FR ✔ · EN ✔ (`/en/`) |
+| **L1 Report**<br>📄 Word<br>FR ✔ · EN ✔ |
+| **L2 Risk register**<br>📄 Excel (linked sheets, formulas)<br>FR ✔ · EN ✔ |
+| **L4 Decision memo**<br>📄 Word + PDF<br>FR ✔ · EN ✔ |
+| **L5 Presentation**<br>📄 PowerPoint<br>FR ✔ · EN ✔ |
+| **Slideshows (8 and 5 slides)**<br>📄 PowerPoint<br>FR ✔ · EN ✔ |
+| **Visual guides (25 and 8 pages)**<br>📄 PDF<br>FR ✔ · EN ✔ |
 
 Single repository (sources + site) · Demo: <https://yussefnegotiumx-stack.github.io/PAYMAROC/en/> · download buttons on the dashboard (guides) and the Defense page (slideshows).
 
