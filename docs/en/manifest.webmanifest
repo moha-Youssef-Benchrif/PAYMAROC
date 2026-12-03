@@ -1,0 +1,37 @@
+{
+  "name": "PayMaroc — Risk management",
+  "short_name": "PayMaroc",
+  "description": "Interactive site: risk management for a fintech in its growth phase (fictional case).",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1f6b45",
+  "background_color": "#f5f7f6",
+  "categories": [
+    "education",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "../assets/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/logo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

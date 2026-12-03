@@ -240,7 +240,7 @@ node tools/test_features.js
 ```
 
 > [!WARNING]
-> Ce dépôt unique contient tout : sources, outils de fabrication, livrables et site. GitHub Pages sert le dossier `docs/` (version minifiée, avec écran de démarrage), généré par `python3 tools/build_pages.py` ; il faut le régénérer et le commiter après toute modification du site. La racine (`index.html`) reste la version lisible, pour le développement. Le site s'installe en cache au premier chargement (`docs/sw.js`, généré par `build_pages.py`, sans les téléchargements) et fonctionne ensuite sans connexion.
+> Ce dépôt unique contient tout : sources, outils de fabrication, livrables et site. GitHub Pages sert le dossier `docs/` (version minifiée, avec écran de démarrage), généré par `python3 tools/build_pages.py` ; il faut le régénérer et le commiter après toute modification du site. La racine (`index.html`) reste la version lisible, pour le développement. Le site s'installe en cache au premier chargement (`docs/sw.js`, généré par `build_pages.py`, sans les téléchargements) et fonctionne ensuite sans connexion. Il est aussi installable comme application (manifeste `manifest.webmanifest` en français et `en/manifest.webmanifest` en anglais).
 
 **Livrables et leur régénération**
 
