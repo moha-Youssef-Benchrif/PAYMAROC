@@ -53,7 +53,7 @@
 | Sans le projet | Avec le projet |
 |---|---|
 | Scores figés dans un tableau | Scores recalculés à chaque changement de P ou G |
-| Origine des chiffres floue | Traçabilité indice → risque → recommandation |
+| Origine des chiffres floue | Traçabilité indice → risque → recom&shy;mandation |
 | Documents désynchronisés | Une source, cinq formats |
 | Hypothèses mélangées aux faits | Étiquettes **fait du cas / inférence / hypothèse** |
 

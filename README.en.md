@@ -72,7 +72,7 @@
 | Family | Pages |
 |---|---|
 | **Steering** | Dashboard |
-| **Analysis** | Framing and hypotheses · Risk register · P × G map · Actors and conflicts · Governance and RACI · COSO diagnosis · Incidents · Recommendations |
+| **Analysis** | Framing and hypotheses · Risk register · P × G map · Actors and conflicts · Governance and RACI · COSO diagnosis · Incidents · Recommen&shy;dations |
 | **Method** | Transparency · Training |
 | **Deliverables** | Excel workbook · Report · Decision note · Defense (soutenance) · Grading grid · Quality check |
 
