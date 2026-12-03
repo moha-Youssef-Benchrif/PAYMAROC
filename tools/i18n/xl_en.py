@@ -15,13 +15,13 @@ def load_pairs(frfile, pattern):
     return d
 DICT = {}
 for f in ('en_ui.json', 'en_extra.json'): DICT.update(json.load(open(f'{H}/{f}', encoding='utf8')))
-DICT.update(load_pairs('fr_json.json', '05.txt')); DICT.update(load_pairs('fr_xlsx.json', 'xl.txt')); DICT.update(load_pairs('fr_dl.json', 'xl_dl.txt'))
+DICT.update(load_pairs('fr_json.json', '05.txt')); DICT.update(load_pairs('fr_xlsx.json', 'xl.txt')); DICT.update(load_pairs('fr_dl.json', 'xl_dl.txt')); DICT.update(load_pairs('fr_ds.json', 'xl_ds.txt'))
 SHEETS = {'Lisez-moi': 'Read me', 'Synthèse': 'Summary', 'Registre': 'Register', 'Cartographie': 'Mapping', 'Justificatifs': 'Justifications', 'Cible': 'Target', 'Plan': 'Plan',
           'Recommandations': 'Recommendations', 'COSO': 'COSO', 'Acteurs-Risques': 'Actors-Risks', 'RACI': 'RACI', 'Suivi incidents': 'Incident tracking', 'Hypothèses': 'Hypotheses', 'Traçabilité': 'Traceability', 'Contrôles': 'Controls'}
 DICT.update(SHEETS)
 QUOTED = {'Élevé': 'High', 'Modéré': 'Moderate', 'Faible': 'Low', 'Opérationnel': 'Operational', 'Financier': 'Financial', 'Conformité': 'Compliance', 'Interne': 'Internal',
           'Fait du cas': 'Case fact', 'Inférence': 'Inference', 'Clôturé': 'Closed', 'Ouvert,En cours,Escaladé,Clôturé': 'Open,In progress,Escalated,Closed'}
-PATHS = {'Livrable2_Registre_Risques_PayMaroc_G5.xlsx': EN_FILE, 'assets/excel.js': 'en/assets/excel.js', 'assets/data.js': '/tmp/_en_unused_data.js', 'data/paymaroc.json': '/tmp/_paymaroc_en.json'}
+PATHS = {'Diaporama_PayMaroc_G5_Court.pptx': 'Slideshow_PayMaroc_G5_Short_EN.pptx', 'Diaporama_PayMaroc_G5.pptx': 'Slideshow_PayMaroc_G5_EN.pptx', 'Livrable2_Registre_Risques_PayMaroc_G5.xlsx': EN_FILE, 'assets/excel.js': 'en/assets/excel.js', 'assets/data.js': '../../../tmp/_en_unused_data.js', 'data/paymaroc.json': '../../../tmp/_paymaroc_en.json'}
 MISSING = {}
 
 def tr(s):
