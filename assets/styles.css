@@ -70,7 +70,8 @@ table{border-collapse:collapse;width:100%;font-size:.86rem}
 th{background:var(--brand);color:#fff;text-align:left;padding:8px 10px;font-weight:600;position:sticky;top:0}
 td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:hover td{background:var(--surface2)}
-.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);position:relative;background:linear-gradient(to right,var(--surface) 30%,transparent) left center/40px 100% no-repeat local,linear-gradient(to left,var(--surface) 30%,transparent) right center/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left center/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right center/12px 100% no-repeat scroll,var(--surface)}
+.tw.more:not(.moved)::before{content:attr(data-hint);position:sticky;left:0;display:block;width:max-content;max-width:100%;padding:6px 10px;font-size:.74rem;font-weight:600;color:var(--brand);background:var(--surface)}
 .score{font-weight:700;font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)} .small{font-size:.8rem}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -382,3 +383,4 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 .nav-pill{position:absolute;left:0;right:0;top:0;border-radius:8px;background:var(--brand-tint);box-shadow:inset 3px 0 0 var(--brand);transition:transform .34s cubic-bezier(.2,.85,.25,1),height .25s;z-index:0;pointer-events:none}
 .nav a{z-index:1}.nav a.on{background:transparent;box-shadow:none}
 @media (prefers-reduced-motion:reduce){#view,.nav-pill{transition:none!important}#view.enter{animation:none}}
+@media print{.tw::before{display:none!important}}

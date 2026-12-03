@@ -53,6 +53,7 @@ function render() {
   else h = V[cur]();
   if (!doc) h = thread(cur) + h;
   $('#view').innerHTML = h; S.mode = keepMode;
+  markWide();
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === cur)); movePill();
   $('#m-now').setAttribute('aria-pressed', S.mode === 'now'); $('#m-tgt').setAttribute('aria-pressed', S.mode === 'target'); $('#m-plan').setAttribute('aria-pressed', S.mode === 'plan'); $('#tr-toggle').setAttribute('aria-pressed', S.tr);
   $('#ovflag').textContent = hasOv() ? '⚠ Notes modifiées par simulation' : '';
@@ -162,3 +163,8 @@ window.addEventListener('DOMContentLoaded', () => {
   $('#view').insertAdjacentHTML('beforebegin', '');
   route(); setTimeout(loadFonts, 700);
 });
+
+// tables larges : ombre sur le bord + indication « faire défiler » tant qu'on n'a pas fait défiler
+function markWide() { document.querySelectorAll('.tw').forEach(w => { w.dataset.hint = 'Faire défiler →'; w.classList.toggle('more', w.scrollWidth > w.clientWidth + 2); if (w.scrollLeft < 8) w.classList.remove('moved'); }); }
+window.addEventListener('resize', markWide);
+document.addEventListener('scroll', e => { const w = e.target; if (w && w.classList && w.classList.contains('tw') && w.scrollLeft > 8) w.classList.add('moved'); }, true);
