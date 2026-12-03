@@ -12,7 +12,7 @@ function xlSheetTable(sh) {
   sh.rows.forEach((row, ri) => { if (row.every(c => !c)) { h += '<tr class="xl-gap"><td colspan="' + nc + '"></td></tr>'; return; } h += '<tr>';
     for (let ci = 0; ci < nc; ci++) { if (cover[ri + ',' + ci]) continue; const e = row[ci], sp = span[ri + ',' + ci]; if (!e) { h += '<td class="xl-e"></td>'; continue; }
       const hd = e.bg === '1F6B45', z = xlColor(sh, ci, e); let v = e.v; const pct = sh.name === 'Plan' && ci === 12 && ri >= 4 && typeof v === 'number' && ri < 15; if (pct) v = Math.round(v * 100) + "%";
-      const showF = EXV.f && e.f; const st = (!hd && !z && e.bg ? `background:#${e.bg};` : '') + (typeof v === 'number' || (e.f && !showF && v != null && String(v).length < 8) ? 'text-align:center;' : '');
+      const showF = EXV.f && e.f; const st = (!hd && !z && e.bg ? `background:#${e.bg};color:#17231d;` : '') + (typeof v === 'number' || (e.f && !showF && v != null && String(v).length < 8) ? 'text-align:center;' : '');
       h += `<td class="${hd ? 'xl-h' : ''} ${z} ${e.f ? 'xl-f' : ''} ${e.b ? 'xl-b' : ''}" style="${st}" ${sp ? `colspan="${sp[0]}" rowspan="${sp[1]}"` : ''} ${e.f ? `title="${esc(e.f)}"` : ''}>${showF ? `<code>${esc(e.f)}</code>` : esc(v ?? '')}</td>`; }
     h += '</tr>'; });
   return h + '</tbody></table>';
