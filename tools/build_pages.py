@@ -14,7 +14,7 @@ shutil.rmtree(out, ignore_errors=True); os.makedirs(f'{out}/assets'); os.makedir
 js = minify_js([rd(f'{root}/assets/{f}') for f in CORE]); extra = minify_js([rd(f'{root}/assets/{f}') for f in EXTRA]); css = minify_css(rd(f'{root}/assets/styles.css'))
 open(f'{out}/assets/app.min.js', 'w', encoding='utf-8').write(js); open(f'{out}/assets/extra.min.js', 'w', encoding='utf-8').write(extra)
 shutil.copy(f'{root}/assets/excel.js', f'{out}/assets/excel.js')
-for f in ('favicon.svg', 'logo.svg', 'logo-mark.svg', 'logo-192.png', 'logo-512.png', 'logo-horizontal.png', 'banner.png'): shutil.copy(f'{root}/assets/{f}', f'{out}/assets/{f}')
+for f in ('favicon.svg', 'logo.svg', 'logo-mark.svg', 'logo-192.png', 'logo-512.png', 'logo-horizontal.png', 'banner.png', 'banner-en.png'): shutil.copy(f'{root}/assets/{f}', f'{out}/assets/{f}')
 for f in sorted(x for x in os.listdir(f'{root}/downloads') if x.startswith('Livrable') and (not x.endswith('.pdf') or x.startswith('Livrable4_Note'))):  # publics : les 4 livrables + la note de décision en PDF (le rapport méthodologique reste privé)
     shutil.copy(f'{root}/downloads/{f}', f'{out}/downloads/{f}')
 
@@ -26,7 +26,7 @@ html = html.replace('<link rel="stylesheet" href="assets/styles.css">', f'<style
 html = html.replace('<div class="app" id="app"></div>', '<div class="app" id="app"><div class="boot" role="status"><i></i><span>Chargement…</span></div></div>')
 assert 'assets/styles.css' not in html and 'app.min.js' in html and 'class="boot"' in html
 open(f'{out}/index.html', 'w', encoding='utf-8').write(html); open(f'{out}/.nojekyll', 'w').close()
-shutil.copy(f'{root}/LICENSE', f'{out}/LICENSE'); shutil.copy(f'{root}/tools/README_public.md', f'{out}/README.md')  # README du dépôt public
+shutil.copy(f'{root}/LICENSE', f'{out}/LICENSE'); shutil.copy(f'{root}/tools/README_public.md', f'{out}/README.md'); shutil.copy(f'{root}/tools/README_public.en.md', f'{out}/README.en.md')  # README du dépôt public
 zp = f'{root}/site-publiable.zip'
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for d, _, fs in os.walk(out):

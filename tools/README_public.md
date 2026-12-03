@@ -2,6 +2,8 @@
   <img src="assets/banner.png" alt="PayMaroc · Risk Cockpit : maîtrise des risques d'une fintech en phase de croissance" width="100%">
 </p>
 
+<p align="center"><sub><b>🇫🇷 Français</b> · <a href="README.en.md">🇬🇧 English</a></sub></p>
+
 <h1 align="center">PayMaroc · Risk Cockpit</h1>
 
 <p align="center">
