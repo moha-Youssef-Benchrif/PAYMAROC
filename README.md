@@ -1,8 +1,5 @@
-<!-- BANNIÈRE : remplacer par une image 1280×320 (fond blanc cassé #F4F2EC, texte noir #111) -->
 <p align="center">
-  <img src="assets/logo-horizontal.png" alt="PayMaroc : logo" width="320">
-  <br><br>
-  <!-- <img src="docs/banner.png" alt="Bannière PayMaroc" width="100%"> -->
+  <img src="assets/banner.png" alt="PayMaroc · Risk Cockpit : maîtrise des risques d'une fintech en phase de croissance" width="100%">
 </p>
 
 <h1 align="center">PayMaroc · Risk Cockpit</h1>
