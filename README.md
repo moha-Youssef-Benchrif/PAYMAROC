@@ -121,24 +121,34 @@ flowchart TB
 
 ## ◼ Pipeline de données
 
+**1. Fabrication : contrôles puis génération**
+
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#F4F2EC','primaryTextColor':'#111111','primaryBorderColor':'#111111','lineColor':'#111111'}}}%%
 flowchart TD
     S[("data/paymaroc.json<br/>source unique de vérité")]:::src
     S --> V{"tools/build.py<br/>contrôles de cohérence"}:::gate
     V -- "règle violée" --> X(["Arrêt de la fabrication"]):::stop
-    V -- "OK" --> D["assets/data.js<br/>window.PM"]:::step
-    V -- "OK" --> OUT["Excel, rapport, note,<br/>PowerPoint, PDF<br/>openpyxl · python-docx<br/>python-pptx · Playwright"]:::out
-    D --> R["Rendu côté navigateur<br/>views.js · ui.js · transp.js"]:::step
-    R --> C["Matrice P × G<br/>Radar COSO<br/>Carte acteurs–risques<br/><i>SVG natif</i><br/>Barres de levier et de simulation<br/><i>HTML / CSS</i>"]:::viz
-    C --> I(["Graphiques interactifs<br/>simulateurs · filtres · transparence"]):::end_
+    V -- "OK" --> G["Génération<br/>assets/data.js (window.PM)<br/>Excel · rapport · note<br/>PowerPoint · PDF<br/>openpyxl · python-docx<br/>python-pptx · Playwright"]:::out
 
     classDef src fill:#111111,stroke:#111111,color:#F4F2EC,stroke-width:2px;
     classDef gate fill:#FFFFFF,stroke:#111111,color:#111111,stroke-width:2.5px;
     classDef stop fill:#FFFFFF,stroke:#111111,color:#111111,stroke-dasharray:4 3;
+    classDef out fill:#E6E3DA,stroke:#555555,color:#111111;
+```
+
+**2. Rendu dans le navigateur**
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#F4F2EC','primaryTextColor':'#111111','primaryBorderColor':'#111111','lineColor':'#111111'}}}%%
+flowchart TD
+    D["assets/data.js<br/>window.PM"]:::step
+    D --> R["Rendu côté navigateur<br/>views.js · ui.js · transp.js"]:::step
+    R --> C["Matrice P × G<br/>Radar COSO<br/>Carte acteurs–risques<br/><i>SVG natif</i><br/>Barres de levier et de simulation<br/><i>HTML / CSS</i>"]:::viz
+    C --> I(["Graphiques interactifs<br/>simulateurs · filtres · transparence"]):::end_
+
     classDef step fill:#F4F2EC,stroke:#111111,color:#111111,stroke-width:1.5px;
     classDef viz fill:#D9D6CC,stroke:#111111,color:#111111,stroke-width:1.5px;
-    classDef out fill:#E6E3DA,stroke:#555555,color:#111111;
     classDef end_ fill:#111111,stroke:#111111,color:#F4F2EC,stroke-width:2px;
 ```
 
