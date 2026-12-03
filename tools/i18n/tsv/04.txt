@@ -24,7 +24,7 @@
 663 ||| Appendix E. Traceability chain clue → risk → gap → recommendation
 664 ||| Appendix F. Marking grid and coverage of the file
 665 ||| This appendix matches the seven assessment criteria of the brief (20 points) with the content of the file. The checks are computed on the file's data: they verify presence, quantity and consistency, not the quality of the argument or the defence. They are not a grade forecast. The AMMC framework is reserved for topic 02 and is not used here.
-666 ||| Appendix G. Excel workbook (Deliverable 2, labels in French): structure, calculations and checks
+666 ||| Appendix G. Excel workbook (Deliverable 2): structure, calculations and checks
 667 ||| The workbook submitted with this report contains
 668 ||| sheets. Yellow cells are inputs (P, G, targets, activation of recommendations); green cells are formulas. All formulas were recalculated by an independent spreadsheet to check there are no errors.
 669 ||| Expected effect
@@ -266,8 +266,8 @@
 905 ||| dashboard
 906 ||| The matrix is drawn live in
 907 ||| , with a rating simulator.
-908 ||| The workbook given to the professor, sheet by sheet: values, formulas and calculations (the workbook itself — sheet names and labels — is in French)
-909 ||| ⬇ Download the workbook (.xlsx, in French)
+908 ||| The workbook given to the professor, sheet by sheet: values, formulas and calculations
+909 ||| ⬇ Download the workbook (.xlsx)
 910 ||| Calculations of this sheet
 911 ||| One formula per calculated column (the first row; the following ones are identical, row by row).
 912 ||| Column
@@ -276,7 +276,7 @@
 915 ||| with calculation formulas
 916 ||| recalculated and verified
 917 ||| consistency checks OK
-918 ||| Checks sheet
+918 ||| Controls sheet
 919 ||| in the Summary sheet
 920 ||| How to read this workbook.
 921 ||| Cells

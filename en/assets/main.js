@@ -48,8 +48,8 @@ function render() {
   const keepMode = S.mode, doc = ['rapport', 'note'].includes(cur);
   if (doc) S.mode = 'now';
   let h;
-  if (cur === 'rapport') h = `<div class="pbtn"><button class="btn pri" data-print="report">🖨 Print / PDF</button><a class="btn" href="../downloads/Livrable1_Rapport_PayMaroc_G5.docx" download>⬇ Word (.docx, French)</a><button class="btn" id="pages">Estimate the pages</button><span id="pg" class="small muted" style="align-self:center"></span></div>${REPORT()}`;
-  else if (cur === 'note') h = `<div class="pbtn"><button class="btn pri" data-print="note">🖨 Print / PDF (1 A4 page)</button><a class="btn" href="../downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx" download>⬇ Word (.docx, French)</a><a class="btn" href="../downloads/Livrable4_Note_de_decision_PayMaroc_G5.pdf" download>⬇ PDF (French)</a></div>${NOTE()}`;
+  if (cur === 'rapport') h = `<div class="pbtn"><button class="btn pri" data-print="report">🖨 Print / PDF</button><a class="btn" href="../downloads/Livrable1_Report_PayMaroc_G5_EN.docx" download>⬇ Word (.docx)</a><button class="btn" id="pages">Estimate the pages</button><span id="pg" class="small muted" style="align-self:center"></span></div>${REPORT()}`;
+  else if (cur === 'note') h = `<div class="pbtn"><button class="btn pri" data-print="note">🖨 Print / PDF (1 A4 page)</button><a class="btn" href="../downloads/Livrable4_Decision_Note_PayMaroc_G5_EN.docx" download>⬇ Word (.docx)</a><a class="btn" href="../downloads/Livrable4_Decision_Note_PayMaroc_G5_EN.pdf" download>⬇ PDF</a></div>${NOTE()}`;
   else h = V[cur]();
   if (!doc) h = thread(cur) + h;
   $('#view').innerHTML = h; S.mode = keepMode;

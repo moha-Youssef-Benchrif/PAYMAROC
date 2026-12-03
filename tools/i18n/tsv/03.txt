@@ -162,7 +162,7 @@
 581 ||| Source: Excel workbook; formulas in the spreadsheet's English notation.
 582 ||| Workbook consistency checks
 583 ||| Result
-584 ||| Source: Checks sheet of the workbook (OK / KO formulas).
+584 ||| Source: Controls sheet of the workbook (OK / KO formulas).
 585 ||| to check
 586 ||| The file and the interactive site compute the same results: the
 587 ||| values compared below are

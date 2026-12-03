@@ -4,7 +4,7 @@ const out = process.argv[2] || '/tmp/docx_build'; fs.mkdirSync(out, { recursive:
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' });
-  const p = await ctx.newPage(); await p.goto('file:///home/user/PROJET1/index.html#/rapport'); await p.waitForSelector('#report');
+  const p = await ctx.newPage(); await p.goto((process.env.SITE || 'file:///home/user/PROJET1/index.html') + '#/rapport'); await p.waitForSelector('#report');
   await (await p.$('#report .cover-logo svg')).screenshot({ path: `${out}/cover-logo.png`, omitBackground: true });
   await p.evaluate(() => { document.querySelector('#report .cover-logo').style.display = 'none'; });
   const figs = await p.$$('#report .fig'); let k = 0; const figFile = new Map();

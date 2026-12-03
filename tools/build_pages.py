@@ -15,7 +15,7 @@ js = minify_js([rd(f'{root}/assets/{f}') for f in CORE]); extra = minify_js([rd(
 open(f'{out}/assets/app.min.js', 'w', encoding='utf-8').write(js); open(f'{out}/assets/extra.min.js', 'w', encoding='utf-8').write(extra)
 shutil.copy(f'{root}/assets/excel.js', f'{out}/assets/excel.js')
 for f in ('favicon.svg', 'logo.svg', 'logo-mark.svg', 'logo-192.png', 'logo-512.png', 'logo-horizontal.png', 'banner.png', 'banner-en.png'): shutil.copy(f'{root}/assets/{f}', f'{out}/assets/{f}')
-for f in sorted(x for x in os.listdir(f'{root}/downloads') if x.startswith('Livrable') and (not x.endswith('.pdf') or x.startswith('Livrable4_Note'))):  # publics : les 4 livrables + la note de décision en PDF (le rapport méthodologique reste privé)
+for f in sorted(x for x in os.listdir(f'{root}/downloads') if x.startswith('Livrable') and (not x.endswith('.pdf') or x.startswith(('Livrable4_Note', 'Livrable4_Decision_Note')))):  # publics : les 4 livrables + la note de décision en PDF (le rapport méthodologique reste privé)
     shutil.copy(f'{root}/downloads/{f}', f'{out}/downloads/{f}')
 
 def page(src, dst, boot_label):

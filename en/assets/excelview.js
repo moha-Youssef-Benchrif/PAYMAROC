@@ -32,10 +32,10 @@ function xlCell(sheet, addr) { const s = PM_XL.sheets.find(x => x.name === sheet
 function xlChecks() {
   if (hasOv() || S.mode !== 'now') return null;
   const b = D.risks.map(r => ({ r, s: r.p * r.g })), hi = b.filter(x => x.s >= 15).length, avg = Math.round(b.reduce((t, x) => t + x.s, 0) / b.length * 10) / 10, top = [...b].sort((a, c) => c.s - a.s || c.r.g - a.r.g || c.r.p - a.r.p || a.r.id.localeCompare(c.r.id)).slice(0, 5).map(x => x.r.id).join(',');
-  const pl = PM_XL.sheets.find(s => s.name === 'Plan'), levRow = pl.rows.find(r => r[0] && typeof r[0].v === 'string' && r[0].v.startsWith('Levier')), idx = pl.rows.indexOf(levRow), xlLev = pl.rows[idx + 1].slice(3, 3 + D.recos.length).map(e => e.v).join(','), jsLev = recoLeverage().map(x => x.d).join(',');
-  const aft = planAll(), hiAfter = aft.filter(x => x.s >= 15).length, xlAfter = pl.rows.find(r => r[1] && r[1].v === 'Risques élevés (score ≥ 15)')[20].v;
-  const xlTop = PM_XL.sheets.find(s => s.name === 'Synthèse').rows.filter(r => r[0] && typeof r[0].v === 'number' && r[1] && /^R\d\d$/.test(r[1].v)).map(r => r[1].v).join(',');
-  return [["Number of risks", xlFind('Synthèse', 'Risques au registre', 1), D.risks.length], ["High risks", xlFind('Synthèse', 'Risques élevés (15–25)', 1), hi], ["Average P×G score", xlFind('Synthèse', 'Score P×G moyen', 1), avg], ["Top 5 of the ranking", xlTop, top], ["Leverage of recommendations (REC1 to REC7)", xlLev, jsLev], ["High risks after the full plan", xlAfter, hiAfter]];
+  const pl = PM_XL.sheets.find(s => s.name === 'Plan'), levRow = pl.rows.find(r => r[0] && typeof r[0].v === 'string' && r[0].v.startsWith("Leverage")), idx = pl.rows.indexOf(levRow), xlLev = pl.rows[idx + 1].slice(3, 3 + D.recos.length).map(e => e.v).join(','), jsLev = recoLeverage().map(x => x.d).join(',');
+  const aft = planAll(), hiAfter = aft.filter(x => x.s >= 15).length, xlAfter = pl.rows.find(r => r[1] && r[1].v === "High risks (score ≥ 15)")[20].v;
+  const xlTop = PM_XL.sheets.find(s => s.name === "Summary").rows.filter(r => r[0] && typeof r[0].v === 'number' && r[1] && /^R\d\d$/.test(r[1].v)).map(r => r[1].v).join(',');
+  return [["Number of risks", xlFind("Summary", "Risks in the register", 1), D.risks.length], ["High risks", xlFind("Summary", "High risks (15–25)", 1), hi], ["Average P×G score", xlFind("Summary", "Average P×G score", 1), avg], ["Top 5 of the ranking", xlTop, top], ["Leverage of recommendations (REC1 to REC7)", xlLev, jsLev], ["High risks after the full plan", xlAfter, hiAfter]];
 }
 function xlConsistency() {
   const chk = xlChecks();
@@ -44,14 +44,14 @@ function xlConsistency() {
 }
 V.excel = () => {
   const X = PM_XL, sh = X.sheets.find(s => s.name === EXV.sel) || X.sheets[1];
-  const ctl = X.sheets.find(s => s.name === 'Contrôles'), ok = ctl.rows.filter(r => r[2] && r[2].v === 'OK').length - 1, nCtl = ctl.rows.filter(r => r[0] && typeof r[0].v === 'number').length;
+  const ctl = X.sheets.find(s => s.name === "Controls"), ok = ctl.rows.filter(r => r[2] && r[2].v === 'OK').length - 1, nCtl = ctl.rows.filter(r => r[0] && typeof r[0].v === 'number').length;
   const gl = xlGlossary(sh);
   const live = { Registre: xlLiveRegistre(), Plan: `<div class="note" style="margin-bottom:14px">The plan simulator runs live in <a href="#/recos">Recommendations</a>: same formulas (rate k, rounding, leverage), same result.</div>`, Synthèse: `<div class="note" style="margin-bottom:14px">These indicators are shown live on the <a href="#/dash">dashboard</a>.</div>`, Cartographie: `<div class="note" style="margin-bottom:14px">The matrix is drawn live in <a href="#/carto">P × G map</a>, with a rating simulator.</div>` }[sh.name] || '';
-  return hd("Excel workbook (Deliverable 2)", `The workbook given to the professor, sheet by sheet: values, formulas and calculations (the workbook itself — sheet names and labels — is in French)`, `<a class="btn pri" href="../downloads/${X.file}" download>⬇ Download the workbook (.xlsx, in French)</a>`) + `
+  return hd("Excel workbook (Deliverable 2)", `The workbook given to the professor, sheet by sheet: values, formulas and calculations`, `<a class="btn pri" href="../downloads/${X.file}" download>⬇ Download the workbook (.xlsx)</a>`) + `
   <div class="grid g4" style="margin-bottom:14px">
    <div class="card kpi"><div class="v">${X.sheets.length}</div><div class="l">sheets</div><div class="n">${X.sheets.filter(s => /calcul/i.test(s.type)).length} with calculation formulas</div></div>
    <div class="card kpi"><div class="v">${X.sheets.reduce((t, s) => t + s.rows.reduce((u, r) => u + r.filter(c => c && c.f).length, 0), 0)}</div><div class="l">formulas</div><div class="n">recalculated and verified</div></div>
-   <div class="card kpi"><div class="v" style="color:var(--lo)">${ok}/${nCtl}</div><div class="l">consistency checks OK</div><div class="n">Checks sheet</div></div>
+   <div class="card kpi"><div class="v" style="color:var(--lo)">${ok}/${nCtl}</div><div class="l">consistency checks OK</div><div class="n">Controls sheet</div></div>
    <div class="card kpi"><div class="v">${X.sheets.reduce((t, s) => t + (s.charts || 0), 0)}</div><div class="l">charts</div><div class="n">in the Summary sheet</div></div></div>
   <div class="note" style="margin-bottom:14px"><b>How to read this workbook.</b> Cells <span class="xl-key" style="background:#FFF4CC">yellow</span>: input (P, G, targets, plan activation). Cells <span class="xl-key" style="background:#E8F3EC">green</span>: formulas. ${D.meta.regleCotation}</div>
   <div class="sheets" role="tablist" aria-label="Workbook sheets">${X.sheets.map(s => `<button role="tab" class="sheet-tab ${s.name === sh.name ? 'on' : ''}" aria-selected="${s.name === sh.name}" data-xs="${esc(s.name)}"><b>${esc(s.name)}</b><span>${esc(s.type)}</span></button>`).join('')}</div>

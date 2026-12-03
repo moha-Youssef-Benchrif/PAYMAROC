@@ -79,7 +79,7 @@ const GE = {
   ['SUP', 'OPS', "passed on without criticality", 'bad dash', null, [0, -26]], ['TEC', 'OPS', "blurred roles", 'bad dash', null, [0, 20]], ['CIN', 'DIR', "irregular escalation", 'dash', [30, 190], [-8, 70]], ['OPS', 'BAN', "reconciliation not formalised", 'bad dash']],
   target: [['DIR', 'COM', "appetite, arbitration", 'good'], ['COM', 'PRO', '', 'good dash'], ['COM', 'TEC', '', 'good dash'], ['COM', 'OPS', '', 'good dash'], ['COM', 'SUP', '', 'good dash'], ['CIN', 'COM', "follow-up, secretariat", 'good', [30, 200]],
   ['PRO', 'GATE', "requests", 'good', null, [0, -34]], ['GATE', 'TEC', "authorises", 'good'], ['CIN', 'GATE', "risk opinion", 'good dash'], ['CLI', 'SUP', "reports", ''], ['SUP', 'REGI', "reports", 'good', null, [4, -34]], ['REGI', 'OPS', "classifies C1–C4", 'good', null, [-6, -34]],
-  ['CIN', 'REGI', "owner", 'good dash', [430, 345]], ['TEC', 'PRE', 'SLA, revue trimestrielle', 'good'], ['OPS', 'BAN', 'rapprochement quotidien', 'good'], ['REGI', 'REG', 'notification C1', 'good dash']]
+  ['CIN', 'REGI', "owner", 'good dash', [430, 345]], ['TEC', 'PRE', "SLA, quarterly review", 'good'], ['OPS', 'BAN', "daily reconciliation", 'good'], ['REGI', 'REG', "C1 notification", 'good dash']]
 };
 function govSvg(mode) {
   const hw = n => (n[5] || 128) / 2, hh = 24;

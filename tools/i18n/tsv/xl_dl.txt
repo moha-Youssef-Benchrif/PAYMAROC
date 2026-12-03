@@ -1,0 +1,22 @@
+0 ||| Approach
+1 ||| Scale
+2 ||| Scope
+3 ||| Internal control (sessions 1–7) and financial risk management (sessions 1–4)
+4 ||| Tie-break: score, then G, then P. Score, rank and mapping: formulas of the Register sheet of the workbook.
+5 ||| R performs · A approves (one per row) · C consulted · I informed. The provider is never a decision-maker.
+6 ||| Maturity: qualitative group assessment (Hypothesis H12); solid line = current, dashed = target.
+7 ||| Leverage: cumulated score reduction if the action is the only one active (Plan sheet of the Excel workbook, hypothesis H12).
+8 ||| Decision requested from Management: approve REC1, REC3 and REC4, appoint their owners and launch REC6 in parallel, within 30 days.
+9 ||| Limits: qualitative ratings; fictional hypotheses; R01 stays at 15 after actions.
+14 ||| P × G, from 1 to 5 ·
+15 ||| fictional hypotheses declared (headcount, volumes, SLAs, deadlines), flagged “Hypothesis”.
+16 ||| risks “Case fact” ·
+17 ||| “Inference” (no direct clue, cautiously rated probability).
+18 ||| Calculations reproduced by formulas in the Excel workbook:
+19 ||| consistency checks OK.
+21 ||| Main gap
+22 ||| Target deadline (H11)
+23 ||| Expected effect (Excel workbook, Plan sheet, H12): REC1, REC3, REC4 and REC6 bring high risks down from
+24 ||| ; the full plan from
+26 ||| PayMaroc — Risk management · Group G5 · EMSI Tanger — page
+27 ||| Managing the risks of a fintech in its growth phase · Group G5

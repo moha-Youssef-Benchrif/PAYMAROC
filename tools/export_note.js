@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
 const out = process.argv[2] || '/tmp/note_build'; fs.mkdirSync(out, { recursive: true });
 (async () => {
   const b = await chromium.launch(); const p = await (await b.newContext({ colorScheme: 'light', deviceScaleFactor: 4 })).newPage();
-  await p.goto('file:///home/user/PROJET1/index.html#/note'); await p.waitForSelector('#note');
+  await p.goto((process.env.SITE || 'file:///home/user/PROJET1/index.html') + '#/note'); await p.waitForSelector('#note');
   await (await p.$('#note svg.note-logo')).screenshot({ path: `${out}/note-logo.png`, omitBackground: true });
   const blocks = await p.evaluate(() => {
     const runs = (node, st = {}) => { let r = []; node.childNodes.forEach(c => {
