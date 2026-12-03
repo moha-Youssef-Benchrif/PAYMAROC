@@ -23,7 +23,7 @@
 </p>
 
 > [!NOTE]
-> **Public repository = published version.** It contains the optimised site (minified scripts) and the deliverables to download. The readable source code, data and build scripts live in a private project repository. No "build" badge: there is no continuous-integration pipeline; the *version* badge is for the team to fill in.
+> **No "build" badge, on purpose.** The repository has no continuous-integration pipeline, so a build badge would be misleading. Checks run locally (see [Quality and tests](#-quality-and-tests)). The *version* badge is for the team to fill in.
 
 > [!NOTE]
 > **Language.** The site and its deliverables are written in French (EMSI Tanger coursework). This README is translated; page names below are given in English with the French label in parentheses where useful.
@@ -38,11 +38,10 @@
 4. [Data pipeline](#-data-pipeline)
 5. [Tech stack and dataviz](#-tech-stack-and-dataviz)
 6. [Methods at a glance](#-methods-at-a-glance)
-7. [Use the site](#-use-the-site)
-8. [Download the deliverables](#-download-the-deliverables)
-9. [Quality and tests](#-quality-and-tests)
-10. [Repository contents](#-repository-contents)
-11. [Limits and roadmap](#-limits-and-roadmap)
+7. [Quickstart](#-quickstart)
+8. [Quality and tests](#-quality-and-tests)
+9. [Repository structure](#-repository-structure)
+10. [Limits and roadmap](#-limits-and-roadmap)
 
 ---
 
@@ -150,15 +149,15 @@ flowchart TD
     classDef end_ fill:#111111,stroke:#111111,color:#F4F2EC,stroke-width:2px;
 ```
 
-**Checks run by `tools/build.py` (private repository) before any generation**
+**Checks run by `tools/build.py` before any generation**
 
 - [x] exactly one "A" and at least one "R" per row of the RACI matrix
 - [x] every recommendation targets existing risks
 - [x] every risk is covered by at least one recommendation
 - [x] at least 8 risks and 5 recommendations
 
-> [!NOTE]
-> `data/paymaroc.json` and `tools/build.py` live in the private repository. Here, the data is already embedded in the published site (`assets/app.min.js`).
+> [!TIP]
+> To change a rating, an owner or a hypothesis, edit **only** `data/paymaroc.json`, then rerun `python3 tools/build.py`. Never edit `assets/data.js` by hand: it is generated.
 
 ---
 
@@ -208,78 +207,83 @@ flowchart TD
 | Light / dark theme | Readability and comfort | CSS variables | Controlled contrast in both themes |
 | Performance | Fast loading, instant start-up | esbuild, on-demand loading | Lightweight site |
 | Tests | Catch errors and regressions | Playwright, built-in quality check | No console errors on the pages tested |
-| Release | Share without installing anything | GitHub Pages | Public demo, 4 deliverables + PDF note |
+| Release | Share without installing anything | `tools/build_pages.py`, GitHub Pages | Public demo, 4 deliverables + PDF note |
 
 ---
 
-## ◼ Use the site
+## ◼ Quickstart
 
-**Online**: <https://yussefnegotiumx-stack.github.io/paymaroc/> · **English version**: <https://yussefnegotiumx-stack.github.io/paymaroc/en/> (FR / EN button in the menu; the five deliverables are also available in English)
-
-**Locally, no server**: download or clone the repository, then open `index.html` in a modern browser.
+**Prerequisites.** A modern browser is enough to *use* the site. To *regenerate* data and deliverables: Python 3, Node.js and the packages below.
 
 ```bash
-git clone https://github.com/yussefnegotiumx-stack/paymaroc.git
-cd paymaroc
+# 1) Get the project
+git clone https://github.com/yussefnegotiumx-stack/paymaroc-source.git
+cd paymaroc-source
+
+# 2) Use the site (no server needed)
 open index.html            # macOS · Linux: xdg-open index.html · Windows: start index.html
 
-# or, with a small local server
+# 3) Or serve it locally
 python3 -m http.server 8080  # then http://localhost:8080
 ```
 
-**Host your own copy (GitHub Pages)**: *Settings → Pages → Deploy from a branch → `main` → `/ (root)`*. The `.nojekyll` file is already there.
+```bash
+# Regenerate after editing data/paymaroc.json
+pip install openpyxl python-docx python-pptx
+python3 tools/build.py        # checks + assets/data.js + Excel workbook
 
-> [!TIP]
-> Shortcuts: `Ctrl K` for search, theme button to switch light / dark. In *Recommendations*, try "Toutes" (all) to see the effect of the full plan.
+# Prepare the release build (minified scripts, 4 deliverables + PDF note)
+# English version of the site (en/): translates the interface and the data; re-run after any text change
+ACORN=/path/to/acorn node tools/i18n/build_en.js   # npm i acorn
+python3 tools/build_pages.py  # downloads esbuild if needed (npm); includes site-publiable/en/
+
+# Smoke tests (requires Playwright)
+npm i playwright && npx playwright install chromium
+node tools/test_features.js
+```
 
 > [!WARNING]
-> Scripts are **minified**: the code is intentionally unreadable in this repository. To modify the site, use the source repository (private).
+> This single repository holds everything: sources, build tools, deliverables and site. GitHub Pages serves the site straight from the root (`index.html`, `en/index.html`). `site-publiable/` (minified build) can be regenerated with `tools/build_pages.py` and is not versioned.
 
----
+**Deliverables and how to regenerate them**
 
-## ◼ Download the deliverables
-
-| Deliverable | File | Also in the site |
+| Deliverable | Location | Regeneration |
 |---|---|---|
-| L1 Report | [`Livrable1_Rapport_PayMaroc_G5.docx`](downloads/Livrable1_Rapport_PayMaroc_G5.docx) | `#/rapport` |
-| L2 Excel workbook | [`Livrable2_Registre_Risques_PayMaroc_G5.xlsx`](downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx) | `#/excel` |
-| L3 Responsibilities | site pages | `#/gouv`, `#/acteurs` |
-| L4 Decision note | [`.docx`](downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx) · [`.pdf`](downloads/Livrable4_Note_de_decision_PayMaroc_G5.pdf) | `#/note` |
-| L5 Presentation | [`Livrable5_Presentation_PayMaroc_G5.pptx`](downloads/Livrable5_Presentation_PayMaroc_G5.pptx) | `#/soutenance` |
-| Slideshow (8 / 5 slides) | [`FR 8`](downloads/Diaporama_PayMaroc_G5.pptx) · [`FR 5`](downloads/Diaporama_PayMaroc_G5_Court.pptx) · [`EN 8`](downloads/Slideshow_PayMaroc_G5_EN.pptx) · [`EN 5`](downloads/Slideshow_PayMaroc_G5_Short_EN.pptx) | — |
-| Visual guide (25 / 8 pp.) | [`FR 25`](downloads/Guide_Visuel_Site_PayMaroc_G5.pdf) · [`FR 8`](downloads/Guide_Visuel_Site_PayMaroc_G5_Court.pdf) · [`EN 25`](downloads/Guide_Visual_Site_PayMaroc_G5_EN.pdf) · [`EN 8`](downloads/Guide_Visual_Site_PayMaroc_G5_Short_EN.pdf) | — |
-
-> [!NOTE]
-> The deliverables are written in French.
+| L1 Report | `#/rapport` · Word in `downloads/` | `node tools/export_docx.js` then `python3 tools/make_docx.py` |
+| L2 Excel workbook | `downloads/Livrable2_…xlsx` | `python3 tools/build.py` |
+| L3 Responsibilities | `#/gouv`, `#/acteurs` | site pages |
+| L4 Decision note | `#/note` · Word and PDF | `node tools/export_note.js` then `python3 tools/make_note_docx.py` |
+| L5 Presentation | `#/soutenance` · PowerPoint | `node tools/export_pptx.js` then `python3 tools/make_pptx.py` |
 
 ---
 
 ## ◼ Quality and tests
 
-Checks are run in the source repository before release:
-
-- [x] **10 automatic checks** visible in the site's *Quality check* page
-- [x] data consistency checks (RACI, recommendations, risk coverage)
-- [x] Playwright scripts: console errors and screenshots
-- [x] site / Excel workbook comparison
-- [ ] continuous integration: **not in place**
+- [x] **10 automatic checks** shown in the *Quality check* page (computed on the data)
+- [x] build-time consistency checks (`tools/build.py`)
+- [x] Playwright scripts: page loading, console errors, screenshots
+- [x] site / Excel workbook comparison, result by result
+- [x] mobile overflow fixes
+- [ ] continuous integration (CI): **not in place**
 - [ ] usability tests with real users: **not done**
 - [ ] quantified performance measurements: **to be completed**
 
 ---
 
-## ◼ Repository contents
+## ◼ Repository structure
 
 ```text
 .
-├── index.html          # single page (hash navigation #/page), inlined styles
-├── assets/
-│   ├── app.min.js      # site core (minified): data, calculations, pages
-│   ├── extra.min.js    # on-demand pages (report, training, Excel preview)
-│   ├── excel.js        # workbook data, loaded on demand
-│   └── logo*, banner*  # visual identity
-├── downloads/          # deliverables to download
-├── .nojekyll
+├── index.html              # single page (hash navigation #/page)
+├── assets/                 # scripts, styles, logos
+│   ├── data.js             # GENERATED from data/paymaroc.json
+│   ├── lib.js · views.js · transp.js · ui.js · main.js   # core (loaded at start-up)
+│   └── report.js · train.js · excelview.js               # loaded on demand
+├── data/paymaroc.json      # single source of truth
+├── en/                     # GENERATED: English version of the site (tools/i18n/build_en.js)
+├── downloads/              # deliverables (Word, Excel, PowerPoint, PDF)
+├── tools/                  # build, export, tests
+├── site-publiable/         # (not versioned) regenerable minified output
 └── README.md · README.en.md
 ```
 
@@ -294,8 +298,7 @@ Checks are run in the source repository before release:
 
 - P × G rating is subjective and open to debate;
 - test coverage is not exhaustive;
-- **site** palette: green and amber (brand accent); the black / off-white palette applies to this README and its diagrams;
-- readable source code is only available in the private repository.
+- **site** palette: green and amber (brand accent); the black / off-white palette applies to this README and its diagrams.
 
 **Roadmap (suggestions)**
 

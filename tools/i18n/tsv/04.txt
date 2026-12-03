@@ -1,0 +1,288 @@
+640 ||| and from
+641 ||| ; R02, R03 and R09 from
+642 ||| Control activities
+643 ||| ; R01, R07 and R11 from
+644 ||| Risk assessment
+645 ||| Control environment
+646 ||| 5. Improvement plan
+647 ||| Seven recommendations follow the chain
+648 ||| identified risk → COSO gap → proposed action → owner → follow-up indicator
+649 ||| . They are ranked by priority and by implementation wave.
+650 ||| 5.1 Trade-off between speed, acceptable risk and controls
+651 ||| Three scenarios are compared (figure 5). The status quo (A) maximises speed but leaves residual risk and the fragility of controls at their maximum. Freezing launches (B) reduces risk but is incompatible with a growing fintech. Scenario C, recommended, keeps speed at 4 out of 5 thanks to the fast lane, while raising the strength of controls to 4 out of 5.
+652 ||| 5.2 Expected effect and residual risk
+653 ||| After actions, only one risk remains high: R01 (3 × 5 = 15), because no complete fallback solution can be guaranteed by contract alone. This is the main limit of the plan and it is acknowledged: Management will have to decide whether to invest in a second provider or a degraded mode.
+654 ||| 6. Conclusion, references and appendices
+655 ||| PayMaroc's growth is not the problem; the absence of a mechanism to steer it is. The priority risks — provider failure (R01), poorly handled critical incident (R04), faulty releases (R02) and losses on cancelled operations (R03) — stem from precise gaps: alerts that do not flow, missing controls before deployment and ungoverned dependency. Three decisions are enough to redirect the trajectory: classify and escalate incidents, validate releases through two lanes, and steer the provider by contract. The limits must be kept in mind: qualitative ratings, fictional hypotheses, risk R01 remaining high after actions.
+656 ||| 6.2 References
+657 ||| Appendices
+658 ||| Appendix A. Associated control measures
+659 ||| Appendix B. Likely jury questions
+660 ||| Appendix C. Incident tracking table (fictional examples, H13)
+661 ||| Appendix D. Traceability of hypotheses
+662 ||| Each hypothesis is linked to the elements of the file that depend on it. A hypothesis with no use supports no rating: it only sets the context.
+663 ||| Appendix E. Traceability chain clue → risk → gap → recommendation
+664 ||| Appendix F. Marking grid and coverage of the file
+665 ||| This appendix matches the seven assessment criteria of the brief (20 points) with the content of the file. The checks are computed on the file's data: they verify presence, quantity and consistency, not the quality of the argument or the defence. They are not a grade forecast. The AMMC framework is reserved for topic 02 and is not used here.
+666 ||| Appendix G. Excel workbook (Deliverable 2): structure, calculations and checks
+667 ||| The workbook submitted with this report contains
+668 ||| sheets. Yellow cells are inputs (P, G, targets, activation of recommendations); green cells are formulas. All formulas were recalculated by an independent spreadsheet to check there are no errors.
+669 ||| Expected effect
+670 ||| (Excel workbook, Plan sheet; hypothesis H12). With REC1, REC3, REC4 and REC6 launched within 30 days, high risks go from
+671 ||| ; with the
+672 ||| recommendations, from
+673 ||| (average score
+674 ||| ). The highest-leverage action is
+675 ||| cumulative score points).
+676 ||| DECISION NOTE
+677 ||| PayMaroc Management (fictional case)
+678 ||| From
+679 ||| Subject
+680 ||| Decision requested
+681 ||| Approve three priority actions and appoint their owners for implementation within 30 days.
+682 ||| PayMaroc is growing faster than its control framework: cancelled operations and outages on the rise, a single provider, incidents neither classified nor documented in a common way, blurred roles, priority on fast deployment. Out of
+683 ||| risks,
+684 ||| are high. Priorities:
+685 ||| P × G is a pedagogical ranking rule, not a financial measure.
+686 ||| Three major weaknesses
+687 ||| Weakness
+688 ||| Evidence in the case
+689 ||| Three priority actions
+690 ||| Follow-up indicator
+691 ||| In parallel (wave 1):
+692 ||| daily reconciliation of cancellations and ring-fenced funds, under the responsibility of Operations (REC6), to address R03.
+693 ||| Proposed trade-off.
+694 ||| Do not slow growth: adopt a fast lane for minor changes and full control for anything touching payments. The chosen scenario keeps speed at 4/5 and raises the strength of controls to 4/5.
+695 ||| Qualitative ratings; figures and deadlines provided as hypotheses (H01–H13). After actions, R01 (provider dependence) stays at 15: a fallback solution will have to be arbitrated by Management.
+696 ||| Detail: analytical report, Excel workbook (
+697 ||| sheets: register, mapping, action plan, consistency checks), responsibility matrix — same risks, same gaps, same decisions. Reference: COSO (2013).
+698 ||| Title
+699 ||| Introduce the pair, topic 04 and the research question in one sentence.
+700 ||| · Integrated continuous assessment
+701 ||| Context and research question
+702 ||| The six clues are case facts. Stress the speed / risk / control triangle.
+703 ||| A fintech growing faster than its controls
+704 ||| Method, scope, hypotheses
+705 ||| Stress: P × G ranks, it does not measure. Hypotheses are flagged. No out-of-scope method. Mention that all calculations are reproduced in the Excel workbook given to the professor.
+706 ||| 2 · Method
+707 ||| Qualitative, bounded, honest
+708 ||| Approach:
+709 ||| scoping → 11 risks → typology → rating → actors → COSO → recommendations.
+710 ||| Scale:
+711 ||| hypotheses
+712 ||| fictional hypotheses declared (headcount, volumes, SLAs, deadlines) — flagged by
+713 ||| risks ·
+714 ||| Course content: internal control (sessions 1–7), financial risk management (sessions 1–4).
+715 ||| score, rank, mapping and plan simulation are reproduced by formulas in the Excel workbook (
+716 ||| sheets, consistency checks OK).
+717 ||| Register: eleven risks
+718 ||| Walk through a complete chain on R04: cause (no grid) → event (critical treated as ordinary) → consequences.
+719 ||| 3 · Risks
+720 ||| Cause → event → consequences, across 11 risks
+721 ||| Four priorities: R01, R04, R02, R03. Explain the tie-break on equal scores.
+722 ||| Four priorities emerge
+723 ||| Tie-break: score, then G, then P.
+724 ||| Actors and conflicting objectives
+725 ||| Show that Internal control owns only one risk. Cite K1 and K5.
+726 ||| Key conflicts
+727 ||| Youssef
+728 ||| Point out three additions: committee, gate, register. Principle: the operational side carries the risk, internal control advises and follows up, Management arbitrates.
+729 ||| Target governance: three components added
+730 ||| What changes
+731 ||| Monthly Risk & Incident Committee
+732 ||| Two-lane go/no-go gate
+733 ||| Single register kept by Internal control
+734 ||| Provider steered by SLA
+735 ||| Today: direct commercial pressure on Tech, Support without criteria, Internal control left aside.
+736 ||| One A per row. The provider is never a decision-maker.
+737 ||| Who decides what: target RACI
+738 ||| The two weakest components are the ones through which alerts flow.
+739 ||| Alert and follow-up: the weakest components
+740 ||| Alert and follow-up circuit
+741 ||| Simulator: show a C1 incident live on the site.
+742 ||| Report, classify, escalate, follow up
+743 ||| Deadline
+744 ||| Chain: risk → COSO → action → owner → KPI. Cite benefit, feasibility, limits for the first three. Leverage (Plan sheet of the workbook) ranks actions by cumulated score reduction.
+745 ||| Seven prioritised recommendations
+746 ||| Leverage: cumulated score reduction if the action is the only one active (Plan sheet of the workbook, hypothesis H12).
+747 ||| Conclusion and decision requested
+748 ||| Both
+749 ||| Limits: qualitative ratings, hypotheses, R01 remains high. Then move on to questions.
+750 ||| Three decisions to steer growth
+751 ||| Decision requested from Management:
+752 ||| approve REC1, REC3 and REC4, appoint their owners and launch REC6 in parallel, within 30 days.
+753 ||| (Excel workbook, Plan sheet, H12): full plan, high risks
+754 ||| , average score
+755 ||| qualitative ratings; fictional hypotheses; R01 stays at 15 after actions.
+756 ||| Rating
+757 ||| Defend the rating of
+758 ||| . Case clues:
+759 ||| What is the cause → event → consequences chain of
+760 ||| For
+761 ||| : which COSO gap, which control, which recommendation and which owner?
+762 ||| What does the diagnosis of “
+763 ||| ” show (maturity, observations, gap)?
+764 ||| Maturity
+765 ||| In the RACI, who approves and who performs: “
+766 ||| Performs (R):
+767 ||| What does P × G mean, and what does it not mean?
+768 ||| How do you break a tie between two risks with the same score?
+769 ||| Example: R01 (4 × 5) comes before R04 (5 × 4) because its severity is higher.
+770 ||| What is the difference between a case fact, an inference and a hypothesis?
+771 ||| Case fact:
+772 ||| provided by the brief (
+773 ||| risks rely on it).
+774 ||| Inference:
+775 ||| risk deduced from gaps, with no direct clue (
+776 ||| risks, cautious probability).
+777 ||| Hypothesis:
+778 ||| information added by the group (
+779 ||| in total, flagged H01 to H13).
+780 ||| Which techniques are out of scope, and why?
+781 ||| Continuous assessment covers only sessions 1 to 7 of internal control and 1 to 4 of financial risk management.
+782 ||| What are the three decisions to get Management to take?
+783 ||| What is the trade-off between commercial speed, acceptable risk and strength of controls?
+784 ||| : speed
+785 ||| /5, risk
+786 ||| /5, controls
+787 ||| Recommended: scenario C, with a two-lane release gate (fast for minor changes, full for payment).
+788 ||| How is the criticality of an incident determined, and what happens for a C1?
+789 ||| Criticality is the highest level among four dimensions:
+790 ||| yes
+791 ||| Each member must be able to defend the whole file: revision sheets and mock jury
+792 ||| Member
+793 ||| Mode
+794 ||| Cards
+795 ||| Mock jury
+796 ||| cards mastered out of
+797 ||| to review
+798 ||| Your answer was…
+799 ||| ✘ To review
+800 ||| ~ Hesitant
+801 ||| See the answer
+802 ||| Space
+803 ||| Skip
+804 ||| Answer aloud before revealing, as in front of the jury.
+805 ||| No card to review for this theme: well done, or change theme.
+806 ||| Theme
+807 ||| Only to review
+808 ||| Progress saved in this browser, separately for each member. The cards come from the same data as the register, the report and the presentation.
+809 ||| ↺ Reset
+810 ||| Mock jury: 8 minutes of questions
+811 ||| Randomly drawn questions (jury, ratings, COSO, governance, method). Answer aloud, then reveal the answer and rate yourself. At the end you get the list of points to review.
+812 ||| ▶ Start for
+813 ||| To review:
+814 ||| No question to review.
+815 ||| Session summary
+816 ||| questions mastered
+817 ||| New session
+818 ||| Back to the cards
+819 ||| Finish
+820 ||| Mastery of concepts
+821 ||| Precision of the concepts studied; integration of the two subjects.
+822 ||| Each recommendation links a risk (risk management) to a COSO gap (internal control)
+823 ||| Qualitative scale, thresholds and tie-break rule are explicit
+824 ||| Identification and typology
+825 ||| Relevance of the eight risks, causes and consequences.
+826 ||| risks in the register (minimum 8)
+827 ||| Distinct cause, event and three consequences for each risk
+828 ||| The three categories (operational, financial, compliance) are represented
+829 ||| Mapping and priorities
+830 ||| Justified rating, consistent ranking, readable presentation.
+831 ||| Each P and G rating is justified
+832 ||| Each risk cites its clues; inferences are flagged
+833 ||| Ranking with an explicit tie-break rule (score, severity, probability, identifier)
+834 ||| Internal control: COSO / AMMC
+835 ||| Diagnosis applied to the case; correct sector use of the AMMC.
+836 ||| The AMMC framework is reserved for topic 02: not applicable here and deliberately not used.
+837 ||| Five COSO components documented
+838 ||| At least three concrete observations per component
+839 ||| Governance and stakeholders
+840 ||| Roles, responsibilities, conflicting objectives and information flow.
+841 ||| stakeholders (internal and external)
+842 ||| conflicts of objectives analysed
+843 ||| RACI: one A per activity
+844 ||| Alert circuit and criticality grid defined
+845 ||| Recommendations and deliverables
+846 ||| Feasibility of measures, quality of the report and tables.
+847 ||| Grade
+848 ||| recommendations (minimum 5) with owner and KPI
+849 ||| Benefit, feasibility and limits for each
+850 ||| Five deliverables available: report, register (Excel), RACI matrix, note, presentation
+851 ||| Individual defence
+852 ||| Personal mastery, argumentation and answers to questions.
+853 ||| The research question is formulated and addressed throughout the file.
+854 ||| The register contains at least eight case-specific risks and a justification of the scores.
+855 ||| The five COSO components are examined with concrete observations.
+856 ||| Actors' responsibilities and governance gaps are made explicit.
+857 ||| At least five recommendations each link a risk, a weakness and an action.
+858 ||| Fictional hypotheses are flagged and external sources are cited.
+859 ||| Both members can explain every part and defend the choices.
+860 ||| Not assessed
+861 ||| To strengthen
+862 ||| Solid
+863 ||| Where the file meets each criterion of the brief (20 points) and what remains to check
+864 ||| To work on together
+865 ||| ✔ Verified
+866 ||| To fix
+867 ||| Practise together:
+868 ||| . Each member answers alone, as on defence day.
+869 ||| Expected by the brief:
+870 ||| My opinion
+871 ||| automatically verified
+872 ||| to fix
+873 ||| : your cards are over 70% mastered
+874 ||| : see Training
+875 ||| (to be confirmed by yourselves
+876 ||| What this page is, and is not.
+877 ||| It automatically checks what can be checked in the data (presence, quantity, consistency). It grades neither the quality of the argument nor the defence: it is not a forecast of your grade.
+878 ||| writing criteria automatically verified
+879 ||| points covered by these checks (excluding defence)
+880 ||| Before submitting the project
+881 ||| The brief's checklist. Verifiable boxes tick themselves; the last one is for you to tick.
+882 ||| no
+883 ||| :p" class="xl-in" aria-label="P of
+884 ||| :g" class="xl-in" aria-label="G of
+885 ||| Try the Register calculation
+886 ||| ↺ Workbook values
+887 ||| Edit P or G (1 to 5): Score, Priority and Rank are recalculated as in the workbook, and the whole site follows.
+888 ||| Score = P×G
+889 ||| Priority = SI(score ≥ 15 ; "Élevé" ; SI(score ≥ 6 ; "Modéré" ; "Faible"))
+890 ||| Clé = score×10000 + G×1000 + P×100 + (12 − ligne)
+891 ||| Rang = RANG(clé)
+892 ||| High risks (score ≥ 15)
+893 ||| Number of risks
+894 ||| Risks in the register
+895 ||| High risks
+896 ||| High risks (15–25)
+897 ||| Average P×G score
+898 ||| Top 5 of the ranking
+899 ||| Leverage of recommendations (REC1 to REC7)
+900 ||| High risks after the full plan
+901 ||| Comparison suspended: ratings are modified or another rating is displayed. Return to the workbook values to resume it.
+902 ||| The plan simulator runs live in
+903 ||| : same formulas (rate k, rounding, leverage), same result.
+904 ||| These indicators are shown live on the
+905 ||| dashboard
+906 ||| The matrix is drawn live in
+907 ||| , with a rating simulator.
+908 ||| The workbook given to the professor, sheet by sheet: values, formulas and calculations
+909 ||| ⬇ Download the workbook (.xlsx)
+910 ||| Calculations of this sheet
+911 ||| One formula per calculated column (the first row; the following ones are identical, row by row).
+912 ||| Column
+913 ||| Formula
+914 ||| Example result
+915 ||| with calculation formulas
+916 ||| recalculated and verified
+917 ||| consistency checks OK
+918 ||| Controls sheet
+919 ||| in the Summary sheet
+920 ||| How to read this workbook.
+921 ||| Cells
+922 ||| : input (P, G, targets, plan activation). Cells
+923 ||| Display
+924 ||| Values
+925 ||| Formulas
+926 ||| The site and the workbook give the same results
+927 ||| Each row compares a value computed by Excel (recalculated by an independent spreadsheet) with the value computed by this site.

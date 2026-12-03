@@ -30,8 +30,13 @@ Résultat : 4 risques élevés sur 11 (R01 et R04 en tête, score 20) ; avec le 
 
 Démo : <https://yussefnegotiumx-stack.github.io/paymaroc/> · boutons de téléchargement sur le tableau de bord (guides) et la page Soutenance (diaporamas).
 
-## Code source
-Le dépôt public ne contient que le site publié et ses téléchargements ; les outils de fabrication (génération des fichiers, traduction, guides) restent dans le dépôt de travail de l'équipe.
+## Reconstruire
+```bash
+python3 tools/build.py            # Excel + assets/data.js depuis data/paymaroc.json
+python3 tools/build_pages.py      # site-publiable/ (minifié) et site-publiable/en/
+sh tools/i18n/build_all.sh        # version anglaise complète : site, livrables, diaporamas, guides
+```
+La version anglaise est produite à la compilation par dictionnaire FR→EN (`tools/i18n/`) ; les guides sont dans `tools/guide/`.
 
 ## Périmètre et limites
 - **Cas fictif** : aucune donnée réelle ; les chiffres ajoutés sont les **hypothèses H01 à H13**, à valider avec la professeure.

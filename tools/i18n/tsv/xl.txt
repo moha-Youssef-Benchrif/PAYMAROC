@@ -1,0 +1,157 @@
+1 ||| PayMaroc — Risk management workbook
+2 ||| Group G5 — 5GF EMSI Tanger
+3 ||| Read me
+4 ||| Recommendation active (1) / inactive (0) →
+5 ||| Average score
+6 ||| Total score reduction
+7 ||| Leverage of each recommendation alone (cumulated score reduction on the risks it covers)
+8 ||| Legend: red = high (15–25) · orange = moderate (6–12) · green = low (1–5). The score of each cell is P × G (pedagogical ranking rule).
+9 ||| Average
+10 ||| Maturity scale: 1 informal · 2 partial · 3 defined and applied · 4 managed (qualitative group assessment, hypothesis H12).
+11 ||| Indicators (calculated)
+12 ||| Risks by level
+13 ||| P×G score per risk
+14 ||| Current score and target score (hypothesis H12)
+15 ||| PayMaroc · Group G5 · &A · page &P/&N
+17 ||| Justifications
+19 ||| Actors-Risks
+21 ||| Incident tracking
+22 ||| Hypotheses
+23 ||| Traceability
+24 ||| Financial consequence
+25 ||| Operational consequence
+26 ||| Reputational consequence
+27 ||| P×G score
+28 ||| Nature of the rating
+29 ||| COSO gap (component)
+30 ||| Associated control measure
+31 ||| Action plan simulator (qualitative illustration, hypothesis H12)
+32 ||| Enter 1 (active) or 0 (inactive) in row 3. For each risk, P and G move from their current value towards the target in proportion to the active recommendations that cover it.
+33 ||| Grid 1: risk identifiers per cell (formulas, updates if P or G change in Register). Grid 2: number of risks per cell.
+34 ||| P = risk owner · S = source (contributes to the cause) · I = impacted. Totals per actor are calculated.
+35 ||| Each row is a formula: OK if the criterion is met. It updates if you edit the workbook.
+36 ||| PayMaroc — Risk summary
+37 ||| Everything is calculated from the Register, COSO and Incident tracking sheets. Edit P or G in Register: this page updates.
+38 ||| Enter data only in the YELLOW cells (P and G in Register, targets in the Target sheet, recommendation activation in Plan).
+39 ||| GREEN cells are formulas: do not overwrite them. Everything else in the workbook (Summary, Mapping, Target, Plan, Controls) updates.
+40 ||| Any additional information (volumes, deadlines, headcount) is a fictional hypothesis, listed in the Hypotheses sheet.
+43 ||| Risks without recommendation
+44 ||| minimum 8 risks / 5 recommendations
+45 ||| Invalid value
+46 ||| P and G are integers from 1 to 5.
+47 ||| Current P
+48 ||| Current G
+49 ||| Current score
+50 ||| Target P (Hypothesis)
+51 ||| Target G (Hypothesis)
+52 ||| Target score
+53 ||| Linked recommendations
+54 ||| Enter 0 or 1.
+57 ||| Linked case clues
+59 ||| Schedule (Hypothesis)
+60 ||| Leverage (Plan)
+61 ||| Question to document
+62 ||| Concrete observations (linked to PayMaroc)
+63 ||| Maturity (1-4)
+64 ||| Target (Hypothesis)
+65 ||| POI
+66 ||| R = performs · A = approves (only one per row) · C = consulted · I = informed. The provider is never a decision-maker.
+67 ||| Response time (min)
+68 ||| Corrective action
+70 ||| Fictional demonstration examples (H13). Add your incidents below the table: the indicators update.
+71 ||| Hypothesis (fictional information added by the group)
+72 ||| No. of uses
+73 ||| Owner(s)
+74 ||| Hypotheses cited
+75 ||| Check formula
+77 ||| At least 8 risks in the register
+78 ||| Cause, event and 3 consequences filled in for each risk
+79 ||| P and G are integers between 1 and 5
+80 ||| Ranks are unique (full tie-break)
+81 ||| Score = P × G for each risk
+82 ||| At least 5 recommendations
+83 ||| Each risk is covered by at least one recommendation
+84 ||| RACI: exactly one A and at least one R per activity
+85 ||| At least one hypothesis declared
+86 ||| The three categories (O, F, C) are represented
+87 ||| Indicator
+88 ||| Value
+89 ||| Reading
+90 ||| Minimum required: 8
+91 ||| Immediate action, followed by Management
+92 ||| Moderate risks (6–12)
+93 ||| Action plan, followed by the risk owner
+94 ||| Low risks (1–5)
+95 ||| Periodic monitoring
+96 ||| Reading aid, not an expected loss
+97 ||| Case facts / Inferences
+98 ||| Origin of the rating
+99 ||| Average COSO maturity (current)
+100 ||| Out of 4; qualitative scale
+101 ||| Target COSO maturity (hypothesis)
+102 ||| Six-month objective
+103 ||| Average score after full plan
+104 ||| Target rating (hypothesis H12)
+105 ||| Open incidents (examples)
+106 ||| Fictional examples H13
+107 ||| Consistency checks
+108 ||| See the Controls sheet
+109 ||| Number
+110 ||| Of which high
+111 ||| Rule:
+112 ||| Scope:
+113 ||| Key indicators, breakdown by level and category, top 5, charts.
+114 ||| Calculated
+115 ||| The 11 risks: cause → event → consequences, P, G, score, priority, rank, control, owner.
+116 ||| Input + calculation
+117 ||| Dynamic P × G matrix (identifiers per cell) and number of risks per cell.
+118 ||| Justification of each P and G, case clues, nature (fact or inference).
+119 ||| Text
+120 ||| Current and target rating after actions (hypothesis H12), reduction.
+121 ||| Simulator: activate recommendations (0/1) and watch scores change; leverage of each recommendation.
+122 ||| Chain risk → COSO → action → owner → KPI, benefit, feasibility, limits, schedule.
+123 ||| Text + leverage
+124 ||| Diagnosis of the 5 components: observations, gaps, current and target maturity.
+125 ||| Text + calculation
+126 ||| Actor–risk map (P/S/I) with totals, and conflicting objectives.
+127 ||| Responsibility matrix with automatic check (exactly one A, at least one R).
+128 ||| Text + check
+129 ||| Incident tracking table (examples) and calculated indicators.
+130 ||| All fictional hypotheses and their use in the file.
+131 ||| Chain clue → risk → COSO gap → recommendation → owner.
+132 ||| 11 consistency checks as formulas (OK / KO).
+134 ||| Yellow cells = input (P, G). Green cells = calculated: Score = P×G; Priority = thresholds 6 and 15; Rank = ranking by score, then G, then P, then row order.
+135 ||| Total / average
+136 ||| No. of recs
+137 ||| Active
+138 ||| Rate k
+139 ||| Target P
+140 ||| Target G
+141 ||| Plan P
+142 ||| Plan G
+143 ||| Plan score
+145 ||| Owner (P)
+146 ||| Source (S)
+147 ||| Impacted (I)
+148 ||| Risks owned by an internal actor
+149 ||| Check: exactly one A
+150 ||| Check: at least one R
+151 ||| Incidents tracked
+152 ||| Not closed
+153 ||| Critical (C1)
+154 ||| Average response time (min)
+155 ||| Closed
+161 ||| Overall result
+164 ||| Breakdown by level
+165 ||| By category
+166 ||| Ranking: the 5 priority risks
+167 ||| PayMaroc — Risk management workbook (Deliverable 2)
+168 ||| Group G5 — BENCHRIF Mohamed Youssef, ABERCHAN Youssef — 5GF — EMSI Tanger —
+169 ||| How to use this workbook
+172 ||| Sheet contents
+173 ||| Colour legend
+174 ||| Input
+175 ||| Calculated
+176 ||| High (15–25)
+177 ||| Moderate (6–12)
+178 ||| Low (1–5)

@@ -1,0 +1,77 @@
+0 ||| INTERNAL CONTROL × FINANCIAL RISK MANAGEMENT
+1 ||| Managing the risks of a fintech in its growth phase
+2 ||| PayMaroc, fictional case: spot what can go wrong, name the owners, propose seven actions.
+3 ||| Target duration: 12 minutes of presentation, then 8 minutes of questions. Suggested split: context 1.5 min, problem 2 min, solution 3 min, how it works 2.5 min, assessment and limits 3 min. Hook: a mobile-payment fintech is growing fast, and its controls have not kept up. Remind that the case is fictional and that every added figure is a flagged hypothesis.
+4 ||| PayMaroc is growing fast; six signals show it
+5 ||| Fictional case: the six clues come from the brief of topic 04. Headcounts and added figures are hypotheses (H01 to H13), to be validated.
+6 ||| Introduce PayMaroc: a mobile-payment fintech in Morocco, fictional case. The six clues describe a single mechanism: commercial speed comes before structure. Only these six facts come from the brief; the rest is a numbered hypothesis H01–H13.
+7 ||| 2 · Problem
+8 ||| Growth that outpaces its controls
+9 ||| Six risks (R01 to R06) are case facts; five (R07 to R11) are inferences, flagged as such.
+10 ||| The problem is not growth; it is that growth moves without a clear decision and incident-handling circuit. 11 risks: 6 operational, 3 financial, 2 compliance. Distinguish case facts (R01–R06) from inferences (R07–R11).
+11 ||| 2 · Problem · mapping
+12 ||| Four high risks out of eleven
+13 ||| Columns: probability (P, 1–5) · Rows: severity (G, 1–5)
+14 ||| Thresholds: 1–5 low · 6–12 moderate · 15–25 high. P × G is a pedagogical ranking rule, not a probability or an expected loss.
+15 ||| Columns: probability; rows: severity (as on the site). Four risks exceed 15: R01 single provider (20), R04 critical incident handled as ordinary (20), R02 faulty release (16), R03 discrepancies on cancelled operations (16). The score is used to rank, not to measure a loss. Tie-break: score, severity, probability, identifier.
+16 ||| Criticality grid and escalation
+17 ||| Single incident register
+18 ||| Release gate
+19 ||| Provider governance
+20 ||| RACI and segregation of duties
+21 ||| Monthly Risk Committee
+22 ||| Seven actions in three waves
+23 ||| Qualitative simulation of the full plan: R01 stays at 15 (provider dependence). This is not a forecast.
+24 ||| The seven recommendations are ordered by priority in three waves. Wave 1 addresses the highest risks without heavy investment. Recommended scenario C, controlled growth: fast lane for minor changes, full gate for payment flows. The figures 4 to 1 and 12.8 to 7.1 come from a qualitative simulation, not a measurement.
+25 ||| A seven-step incident circuit
+26 ||| The level retained is the highest of the four criteria: availability, financial impact, compliance and data, scope. Response deadlines: C1 15 min, C2 1 h, C3 4 h, C4 24 h (hypothesis H11).
+27 ||| A C1 or C2 incident automatically goes up to Management and Internal control.
+28 ||| Any employee reports, the operational side classifies, the level triggers a deadline and an escalation. A serious incident is no longer handled as an ordinary one (R04). The deadlines are hypotheses (H11) to be validated.
+29 ||| 4 · How it works · method and deliverables
+30 ||| One method, a single data source
+31 ||| P × G rating
+32 ||| Incidents and criticality
+33 ||| Recommendations and KPIs
+34 ||| Deliverables and consistency
+35 ||| Single data file
+36 ||| risks, actors, hypotheses, recommendations
+37 ||| The method follows the course: COSO 2013, identification, typology, qualitative mapping, governance. No notion outside the syllabus (no VaR, PD/LGD, ALM). A single data file feeds all deliverables, which avoids contradictions.
+38 ||| 5 · Assessment, limits, next steps
+39 ||| What is measured, what remains to validate
+40 ||| Proposed follow-up indicators
+41 ||| Actual values do not exist yet: the targets are group proposals, to be confirmed.
+42 ||| Limits and next steps
+43 ||| No measured result is presented, only follow-up indicators with a proposed target. Limits: fictional case, hypotheses, subjective qualitative rating. Conclude: the value of the work is the method, reproducible on a real case. Open to questions.
+44 ||| Financial Engineering 5GF · EMSI Tanger · Prof. Zenab Elmenzhi
+45 ||| Poorly handled incidents
+46 ||| CONSEQUENCE
+47 ||| Uncontrolled risks
+48 ||| Research question
+49 ||| • Fictional case: no real PayMaroc data.
+50 ||| • Thirteen hypotheses (H01 to H13) to validate with the professor.
+51 ||| • Subjective P × G rating, open to debate.
+52 ||| • Simulation results: indicative.
+53 ||| • Next: validate, adjust the grid after three months of use.
+54 ||| Incidents without criticality classification
+55 ||| Inconsistent documentation
+56 ||| Blurred roles
+57 ||| 11 risks identified: 6 operational, 3 financial, 2 compliance
+58 ||| How can a fintech's growth be supported while structuring the actors' responsibilities and the control of risks?
+59 ||| high risks (simulation)
+60 ||| average score (simulation)
+61 ||| Website
+62 ||| interactive, with dashboard
+63 ||| workbook of 15 linked sheets
+64 ||| report and note
+65 ||| defence slides
+66 ||| Incidents classified within 30 min
+67 ||| To be measured (target 95%)
+68 ||| C1 escalation time
+69 ||| To be measured (target ≤ 15 min)
+70 ||| Releases passed through the gate
+71 ||| To be measured
+72 ||| Cancellation discrepancies reconciled
+73 ||| Short version: about 5 minutes. Suggested split: problem 1 min, risks 1 min, solution 1.5 min, assessment and limits 1.5 min. Hook: a mobile-payment fintech is growing fast, and its controls have not kept up. Remind that the case is fictional and that every added figure is a flagged hypothesis.
+74 ||| 1 · Problem
+75 ||| 1 · Problem · mapping
+76 ||| 3 · Assessment, limits, next steps

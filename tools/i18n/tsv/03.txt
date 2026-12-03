@@ -1,0 +1,220 @@
+420 ||| Zone
+421 ||| ). Source shown:
+422 ||| Cause → event → consequences
+423 ||| Cause
+424 ||| Risk event
+425 ||| Consequences
+426 ||| Financial
+427 ||| Operational
+428 ||| Reputational
+429 ||| Rating justification
+430 ||| Case clues:
+431 ||| How this score is calculated
+432 ||| COSO gap and control
+433 ||| Control measure:
+434 ||| Impacted:
+435 ||| Target after actions
+436 ||| Criticality retained
+437 ||| Event
+438 ||| Financial conseq.
+439 ||| Operational conseq.
+440 ||| Reputational conseq.
+441 ||| Nature
+442 ||| Activity
+443 ||| Criticality
+444 ||| Priority
+445 ||| Validation
+446 ||| Benefit
+447 ||| Schedule
+448 ||| To analyse
+449 ||| To define
+450 ||| Rough estimate: use “Print / PDF” for the exact count (A4).
+451 ||| PayMaroc, risk management
+452 ||| RISK MANAGEMENT
+453 ||| Table
+454 ||| Figure
+455 ||| Incidents are neither classified nor escalated
+456 ||| Incidents recorded on three media and passed to Support without criticality (clues 3 and 4).
+457 ||| Releases go through no risk validation
+458 ||| Priority on fast deployment, blurred roles, Internal control absent from the circuit (clues 5 and 6).
+459 ||| Dependence on the technology provider is not controlled
+460 ||| Single provider, no SLA or exit plan; cancelled operations and outages on the rise (clues 1 and 2).
+461 ||| Risks concerned:
+462 ||| The six starting clues and the risks they feed
+463 ||| Source: project brief (EMSI Tanger, n.d.); links: group analysis.
+464 ||| AMMC framework (reserved for topic 02)
+465 ||| and the sector framework reserved for another topic
+466 ||| Fictional hypotheses retained
+467 ||| Source: group G5. None of this information comes from the brief.
+468 ||| Risk register: cause, event and consequences
+469 ||| Consequences (fin. / op. / rep.)
+470 ||| Rep.
+471 ||| Source: group analysis based on the project brief; hypotheses H01 to H10.
+472 ||| P × G rating and justification
+473 ||| Justification of P
+474 ||| Justification of G
+475 ||| Source: group analysis. Score = P × G: pedagogical ranking rule.
+476 ||| Qualitative P × G map (current rating)
+477 ||| Source: table 4. Zones: high 15–25, moderate 6–12, low 1–5.
+478 ||| Between
+479 ||| Nature of the conflict
+480 ||| Source: group analysis.
+481 ||| Actor–risk map (P owner · S source · I impacted)
+482 ||| Source: group analysis. Columns ranked by risk rank.
+483 ||| Current governance
+484 ||| Source: group analysis. Red: problematic flows.
+485 ||| Target governance
+486 ||| Source: group analysis. Green boxes: components added.
+487 ||| Ops
+488 ||| R performs · A approves · C consulted · I informed. Source: group analysis.
+489 ||| Step
+490 ||| Content
+491 ||| Criticality grid and escalation (deadlines: hypothesis H11)
+492 ||| Source: group proposal (hypothesis H11).
+493 ||| Diagnosis of the five COSO components
+494 ||| Concrete observations linked to PayMaroc
+495 ||| Gap
+496 ||| Source: group analysis based on COSO (2013) and the project brief.
+497 ||| Maturity of the five COSO components
+498 ||| Source: group analysis (hypothesis H12).
+499 ||| Alert
+500 ||| Information
+501 ||| Follow-up
+502 ||| Improvement plan: recommendation chain
+503 ||| Source: group analysis. Quantified targets: hypothesis H11.
+504 ||| Expected benefit, feasibility and limits
+505 ||| Source: group analysis (schedule: hypothesis H11).
+506 ||| Trade-off scenarios (qualitative scores, hypothesis H12)
+507 ||| Source: group assessment.
+508 ||| Source: group proposal.
+509 ||| Current and target rating (hypothesis H12)
+510 ||| Current
+511 ||| Reduction
+512 ||| Source: group assessment. Targets to be confirmed after six months of application.
+513 ||| 5.3 Action plan simulation and leverage of recommendations
+514 ||| The Plan sheet of the workbook lets you choose the recommendations launched (1 for active, 0 for inactive). For each risk, probability and severity move from their current value towards their target in proportion to the active recommendations that cover it, rounded to the nearest integer. This is a qualitative illustration based on the targets of hypothesis H12, not a forecast. With the
+515 ||| active recommendations, high risks go from
+516 ||| and the average score from
+517 ||| . The leverage of a recommendation is the cumulated score reduction on the risks it covers when it is the only one active:
+518 ||| ) are the most profitable.
+519 ||| Leverage of each recommendation taken alone
+520 ||| Recommendation
+521 ||| Risks covered
+522 ||| Leverage (score points)
+523 ||| Source: Plan sheet of the Excel workbook (hypothesis H12).
+524 ||| Control measure by risk
+525 ||| Control measure
+526 ||| Questions and answer elements
+527 ||| Question
+528 ||| Answer
+529 ||| Source: fictional examples by the group.
+530 ||| Hypotheses and the elements that depend on them
+531 ||| Scoping context only
+532 ||| Source: group analysis; usage detected automatically in the project data.
+533 ||| Full traceability by risk
+534 ||| Source: group analysis. Risks of the “Inference” kind have no direct clue in the case.
+535 ||| Part 1 (method); part 4 (COSO)
+536 ||| Part 2 (tables 3 and 4)
+537 ||| Part 4 (tables 10 and 11, figure 4)
+538 ||| Part 3 (tables 5 to 9, figures 2 and 3)
+539 ||| Part 5 (tables 12 and 13); decision note
+540 ||| Oral presentation; appendix B (jury questions)
+541 ||| Brief criteria and checks
+542 ||| Criterion
+543 ||| Pts
+544 ||| Expected by the brief
+545 ||| Where in the file
+546 ||| Checks
+547 ||| To work on together before the defence (revision sheets and mock jury).
+548 ||| Source: project brief (EMSI Tanger, n.d.), section 05; checks: group G5.
+549 ||| Checklist before submitting the project
+550 ||| Item to check
+551 ||| ✔ Verified on the data
+552 ||| ✘ To fix
+553 ||| To be confirmed by both members
+554 ||| Source: project brief (EMSI Tanger, n.d.), section 05.
+555 ||| Workbook sheets
+556 ||| Sheet
+557 ||| Leverage
+558 ||| Main workbook formulas
+559 ||| Calculation
+560 ||| Formula (first row)
+561 ||| P × G score
+562 ||| Product of probability and severity: pedagogical ranking rule
+563 ||| Indicative thresholds: 1–5 low, 6–12 moderate, 15–25 high
+564 ||| Sort key
+565 ||| Tie-break: score, then severity, then probability, then row order
+566 ||| Unique ranking of risks
+567 ||| Number of risks per P × G cell
+568 ||| Coverage rate k
+569 ||| Share of active recommendations among those covering the risk
+570 ||| P after plan
+571 ||| Current P + (target P − current P) × k, rounded
+572 ||| Score after plan
+573 ||| Product of P and G after plan
+574 ||| Leverage of a recommendation
+575 ||| Cumulated score reduction if the recommendation is the only one active
+576 ||| Risk identifier of a given rank (INDEX and MATCH)
+577 ||| RACI check
+578 ||| Exactly one approver (A) per activity
+579 ||| Overall check
+580 ||| OK if no check fails
+581 ||| Source: Excel workbook; formulas in the spreadsheet's English notation.
+582 ||| Workbook consistency checks
+583 ||| Result
+584 ||| Source: Controls sheet of the workbook (OK / KO formulas).
+585 ||| to check
+586 ||| The file and the interactive site compute the same results: the
+587 ||| values compared below are
+588 ||| Comparison of workbook and site results
+589 ||| Workbook
+590 ||| Site
+591 ||| Gap
+592 ||| ✘ gap
+593 ||| Source: automatic comparison (project's interactive site).
+594 ||| · MOROCCAN SCHOOL OF ENGINEERING SCIENCES
+595 ||| Integrated continuous assessment — Internal control × Financial risk management
+596 ||| Case study:
+597 ||| Academic year
+598 ||| Fictional case. Facts come from the project brief; any additional information is flagged “Hypothesis”.
+599 ||| Executive summary
+600 ||| Problem statement.
+601 ||| PayMaroc, a fictional e-wallet fintech, is growing fast. This growth already has a cost: more cancelled operations, occasional application outages, dependence on a technology provider and incidents documented without a common procedure.
+602 ||| Out of eleven identified risks,
+603 ||| are high-level,
+604 ||| moderate and
+605 ||| according to the qualitative P × G scale. The four priorities are
+606 ||| . P × G is a pedagogical ranking rule, not a financial measure of risk. The COSO diagnosis shows that the two components through which alerts flow — Information and communication, Monitoring activities — are the least mature (1 out of 4).
+607 ||| Key recommendations.
+608 ||| Seven actions are proposed, each linked to a risk, a COSO gap, an owner and an indicator. Three are priorities: (1) a criticality grid and an incident escalation circuit, under the responsibility of Operations (REC1); (2) a two-lane “go/no-go” validation of releases, under the responsibility of Tech and arbitrated by Management (REC3); (3) contractual governance of the provider, carried by Management (REC4). The proposed trade-off is not to slow growth but to make it steerable: fast lane for minor changes, full control for anything touching payments.
+609 ||| 1. Presentation of the organisation and method
+610 ||| 1.1 The PayMaroc case
+611 ||| PayMaroc is a fictional payment fintech offering a fast-growing e-wallet (EMSI Tanger, n.d.). Four facts structure the case: rapid growth of activity, more cancelled operations, occasional application outages and dependence on a technology provider. We complete them with explicit hypotheses (table 2), to anchor the analysis without claiming statistical precision.
+612 ||| 1.2 Method and scope
+613 ||| We draw exclusively on the authorised course content: in internal control, the foundations, limits, actors and responsibilities, the five components of the COSO (2013) framework and the flow of information; in financial risk management, identification, typology, qualitative mapping, governance and conflicts of interest.
+614 ||| The approach follows seven steps: scoping and hypotheses; identification of at least eight risks; typology; rating; analysis of actors and information flow; COSO diagnosis; recommendations. The file's calculations (score, priority, rank, mapping, action plan simulation, consistency checks) are reproduced by formulas in the Excel workbook submitted with the report (appendix G). The rating uses a probability P and a severity G from 1 to 5, justified by a case clue. The indicative thresholds are:
+615 ||| When no direct clue supports a risk, it is qualified as an
+616 ||| inference
+617 ||| and its probability is cautiously rated.
+618 ||| 2. Risk analysis
+619 ||| 2.1 Identification and typology
+620 ||| Eleven risks specific to PayMaroc are retained, split into three categories according to the nature of their main impact: six operational (R01, R02, R04, R05, R06, R07), three financial (R03, R08, R11) and two compliance (R09, R10). Each risk is described by a chain
+621 ||| cause → risk event → consequences
+622 ||| : the cause is the situation that makes the event possible, the event is what happens, the consequences are the financial, operational and reputational effects.
+623 ||| 2.2 Rating and mapping
+624 ||| Table 4 presents the ratings and their justification. The highest probability ratings (R04 at 5, R01, R02, R03, R05 and R06 at 4) correspond to situations already observed in the case; inference risks (R07, R08, R09, R10, R11) receive probabilities of 1 to 3. The score, priority and rank are computed by formulas in the Register sheet of the workbook; the map in figure 1 corresponds to the Mapping sheet, which updates when P or G change.
+625 ||| 2.3 Reading the priorities
+626 ||| With equal scores, R01 comes before R04 thanks to its maximum severity. These four risks share one feature: none is controlled by an explicit control, and three of them (R02, R03, R04) have already partly materialised. The trade-off between commercial speed, acceptable risk level and strength of controls can be read directly on this map: the priority given to deployment (clue 6) increases P on R02 and R09 without any control being available to reduce G.
+627 ||| 3.1 Stakeholders and conflicting objectives
+628 ||| Six internal actors (Management, Product/Sales, Tech/IT, Operations, Support, Internal control) and four external actors (technology provider, customers, banking partners, regulator) are involved. Their objectives diverge on several points (table 5).
+629 ||| The actor–risk map (table 6) shows that Management, Operations and Tech own most priority risks, while Support and customers bear the effects without any lever. Internal control owns only R05: it is most often absent from the decisions that create the risk.
+630 ||| 3.2 Current and target governance
+631 ||| In the current organisation, commercial pressure reaches Tech directly without validation, incidents reach Support without a severity criterion, and Internal control stays outside the decision circuit (figure 2). We propose adding three simple components: a monthly Risk & Incident Committee chaired by Management, a go/no-go validation before release, and a single incident register kept by Internal control (figure 3). The guiding principle: the operational side carries the risk, Internal control gives an independent opinion and follows up, Management arbitrates.
+632 ||| 3.3 Responsibilities: RACI matrix
+633 ||| Table 7 proposes a simplified RACI matrix for twelve key activities. Each activity has a single approver (A) and at least one performer (R). The provider is never a decision-maker. The right-hand column recalls the current finding.
+634 ||| 3.4 Validation and alert circuit
+635 ||| The circuit has seven steps: detect, report, classify, route and escalate, handle, close, review. The key is classification: criticality is the highest level among four dimensions (availability, financial impact, compliance and data, scope).
+636 ||| The incident tracking table (appendix C) takes up the mandatory fields of the single register: identifier, date, source, description, service, criticality, related risk, owner, status, response time, root cause, corrective action and due date.
+637 ||| 4. Diagnosis of internal control: COSO 2013
+638 ||| The five components of the COSO (2013) framework are assessed from the angle of alerting, information and follow-up. Maturity is a qualitative assessment on four levels (1 informal, 2 partial, 3 defined and applied, 4 managed); it is a group hypothesis (H12).
+639 ||| The reading is consistent with the mapping: risks R04, R05 and R10 stem from

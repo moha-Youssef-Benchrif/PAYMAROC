@@ -1,0 +1,190 @@
+230 ||| Two-lane release gate
+231 ||| Lane
+232 ||| When
+233 ||| Control
+234 ||| Fast
+235 ||| Minor change, outside the payment flow
+236 ||| Checklist, rollback planned, Tech validation
+237 ||| Standard
+238 ||| Any change touching payment, funds or compliance
+239 ||| Risk/compliance opinion (Internal control), Management arbitration in case of disagreement
+240 ||| Defence
+241 ||| 12 minutes by two speakers + 8 minutes of questions
+242 ||| ▶ Start the presentation (12 slides)
+243 ||| Presentation outline
+244 ||| Slide
+245 ||| Who
+246 ||| Duration
+247 ||| min. Both members take part in every stage and must be able to defend the whole.
+248 ||| Defence tips
+249 ||| Always return to the thread: risk → COSO gap → action → KPI.
+250 ||| Distinguish case fact, inference and hypothesis.
+251 ||| Remind that P × G ranks, it does not measure.
+252 ||| Own the limits (R01 remains high after actions).
+253 ||| Likely jury questions
+254 ||| Quality control
+255 ||| Automatic checks computed on the site data (single source)
+256 ||| The five deliverables (report, Excel workbook, matrix, note, presentation) are generated from the same data: same priority risks, same gaps, same decisions.
+257 ||| At least 8 risks, with cause ≠ event ≠ consequences
+258 ||| risks; each has a cause, an event and three consequences (financial, operational, reputational).
+259 ||| No out-of-scope method
+260 ||| Terms detected:
+261 ||| No excluded term in the data (VaR, PD/LGD, ALM, AMMC…) apart from the scoping mention.
+262 ||| Five COSO components documented with concrete observations
+263 ||| Each component: question, ≥ 3 case-related observations, gap, alert/information/follow-up angle.
+264 ||| At least 5 recommendations Risk → COSO → Action → Owner → KPI
+265 ||| complete recommendations.
+266 ||| Hypotheses explicitly flagged
+267 ||| hypotheses declared; each reference (H01…) points to an existing hypothesis.
+268 ||| Each risk is linked to a COSO gap and at least one recommendation
+269 ||| risks covered.
+270 ||| All six case clues are used
+271 ||| Each clue is linked to at least one risk.
+272 ||| RACI: exactly one “A” and at least one “R” per row
+273 ||| activities checked.
+274 ||| Each high risk has a priority action (wave 1 or 2)
+275 ||| High risks:
+276 ||| P × G rule stated as a pedagogical rule
+277 ||| · priority
+278 ||| One risk remains high: see the limits of the relevant recommendation.
+279 ||| Action plan simulator
+280 ||| None
+281 ||| Show this plan across the whole site
+282 ||| Tick the recommendations launched. For each risk, the rating moves from its current value towards its target (hypothesis H12) in proportion to the recommendations that cover it. This is a qualitative illustration, not a forecast.
+283 ||| high risks (before → after)
+284 ||| average P × G score (before → after)
+285 ||| Light bar: current rating. Coloured bar: rating with the chosen plan.
+286 ||| CASE CLUES
+287 ||| RISKS (score)
+288 ||| " role="group" aria-label="Interactive traceability chain">
+289 ||| Click a clue, a risk, a recommendation or a COSO gap to see the whole chain leading to it.
+290 ||| Clue
+291 ||| Fact provided by the case brief; it feeds
+292 ||| risks.
+293 ||| Check:
+294 ||| (maturity
+295 ||| Transparency
+296 ||| Where each figure comes from: facts, inferences, hypotheses, calculation and raw data
+297 ||| Transparency mode on
+298 ||| Turn on transparency mode
+299 ||| Clear
+300 ||| Scoping context only: no rating depends on it.
+301 ||| Score
+302 ||| ↺ Undo all changes
+303 ||| No rating changed: all figures shown are those of the register. Edit P or G in “Mapping”: each change appears here.
+304 ||| Information provided by the case brief.
+305 ||| risks rely on a direct clue. The rating of P cites the clue.
+306 ||| No direct clue: the risk is deduced from observed gaps.
+307 ||| risks, with a cautiously rated probability.
+308 ||| Information added by the group (volumes, deadlines, headcount).
+309 ||| hypotheses, all listed below with their use.
+310 ||| Interactive traceability: from clue to recommendation
+311 ||| Hypotheses and where they are used
+312 ||| Used in
+313 ||| Change log
+314 ||| What the site does not do
+315 ||| P × G ranks: it is neither a statistical probability nor an expected loss.
+316 ||| No quantitative method beyond sessions 1–7 and 1–4 (see “Quality control”).
+317 ||| Target ratings, COSO maturity and deadlines are group hypotheses (H11, H12).
+318 ||| The incidents in the tracking table are fictional examples (H13).
+319 ||| The plan simulator illustrates a qualitative order of magnitude; it predicts nothing.
+320 ||| Raw data
+321 ||| Every figure on the site is read from
+322 ||| . Choose a risk to see its exact record.
+323 ||| Page
+324 ||| Jury
+325 ||| No result.
+326 ||| Search
+327 ||| Search a risk, a recommendation, a hypothesis, an actor…
+328 ||| ↑ ↓ to choose · Enter to open · Esc to close
+329 ||| Escape
+330 ||| Enter
+331 ||| Case clues
+332 ||| Risks
+333 ||| Recommendations
+334 ||| Thread of the reasoning
+335 ||| You push speed and accept risk: this is PayMaroc's current situation. Maximum speed, but poorly handled incidents, releases without a filter and fragile controls.
+336 ||| You favour controls: risk falls, but launches freeze. Unsuitable for a growing fintech.
+337 ||| Recommended balance: fast lane for minor changes, full gate for anything touching payment, incidents classified and followed up.
+338 ||| Speed
+339 ||| Risk appetite
+340 ||| Controls
+341 ||| Closest:
+342 ||| Trade-off slider between speed, risk appetite and controls. Arrow keys to move.
+343 ||| Commercial speed
+344 ||| Drag the red marker (or use the arrows). A, B, C: the three scenarios rated by the group
+345 ||| Arrow
+346 ||| high risks out of
+347 ||| , from
+348 ||| Highest-leverage action:
+349 ||| ), with
+350 ||| cumulative score points; then
+351 ||| ) and
+352 ||| After the full plan,
+353 ||| high
+354 ||| . This is the limit of the plan.
+355 ||| After the full plan, no high risk remains.
+356 ||| risks are inferences
+357 ||| (no direct clue): their probability is cautiously rated and flagged.
+358 ||| Pay
+359 ||| Maroc
+360 ||| Risk management · fictional case
+361 ||| The question
+362 ||| Key takeaways
+363 ||| Where to act first
+364 ||| The trade-off to arbitrate
+365 ||| Ctrl K  or  /
+366 ||| Search the whole site
+367 ||| Show this help
+368 ||| Esc
+369 ||| Close a panel, the search or the presentation
+370 ||| ← →  (presentation)
+371 ||| Change slide
+372 ||| Space · 1 · 2 · 3  (training)
+373 ||| Reveal the answer · To review · Hesitant · I knew it
+374 ||| Arrows  (trade-off)
+375 ||| Move the trade-off marker
+376 ||| Keyboard help
+377 ||| Keyboard shortcuts
+378 ||| Esc to close.
+379 ||| Steering
+380 ||| Analysis
+381 ||| Scoping and hypotheses
+382 ||| Actors and conflicts
+383 ||| Governance and RACI
+384 ||| Method
+385 ||| Training
+386 ||| Deliverables
+387 ||| Decision note (L4)
+388 ||| Marking grid
+389 ||| Scoping
+390 ||| Register
+391 ||| Mapping
+392 ||| Actors
+393 ||| Governance
+394 ||| Report
+395 ||| Decision note
+396 ||| Quality
+397 ||| PayMaroc, back to the dashboard
+398 ||| Risk management · G5 · 5GF
+399 ||| Shows the provenance of each figure
+400 ||| Displayed rating
+401 ||| Plan
+402 ||| ◐ Theme
+403 ||| Fictional case — hypotheses flagged.
+404 ||| P × G: pedagogical rule.
+405 ||| This page could not be loaded. Reload the page.
+406 ||| Estimate the pages
+407 ||| ⚠ Ratings modified by simulation
+408 ||| — PayMaroc · Risk management (G5)
+409 ||| Check: exactly one “A” per activity (
+410 ||| target rating (hypothesis H12)
+411 ||| rating with the chosen plan
+412 ||| rating modified by simulation
+413 ||| register rating
+414 ||| Tied with
+415 ||| : tie broken by severity, then probability, then identifier.
+416 ||| Unique score, no tie-break needed.
+417 ||| Above:
+418 ||| Rating modified: P
+419 ||| Restore

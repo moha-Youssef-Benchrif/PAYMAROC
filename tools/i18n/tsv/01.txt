@@ -1,0 +1,230 @@
+0 ||| High
+1 ||| Moderate
+2 ||| Low
+3 ||| Case fact
+4 ||| — P×G =
+5 ||| Fictional information added by the group
+6 ||| Hypothesis
+7 ||| " role="group" aria-label="Probability
+8 ||| , severity
+9 ||| , score
+10 ||| ← Probability (P) →
+11 ||| Severity (G) in rows ↑
+12 ||| Risk breakdown by category
+13 ||| risks
+14 ||| : maturity
+15 ||| Control\nenvironment
+16 ||| Risk\nassessment
+17 ||| Control\nactivities
+18 ||| Information and\ncommunication
+19 ||| Monitoring\nactivities
+20 ||| Target (hypothesis)
+21 ||| " role="img" aria-label="Maturity radar of the five COSO components" style="width:100%;max-width:
+22 ||| Current maturity
+23 ||| 1 informal · 2 partial · 3 defined and applied · 4 managed
+24 ||| Management
+25 ||| arbitrates growth / risk
+26 ||| Risk & Incident Committee
+27 ||| Operations
+28 ||| Single register
+29 ||| Support
+30 ||| Internal control
+31 ||| Tech provider
+32 ||| Banking partner
+33 ||| Regulator
+34 ||| Customers
+35 ||| growth targets
+36 ||| delivery pressure
+37 ||| critical dependency
+38 ||| passed on without criticality
+39 ||| blurred roles
+40 ||| irregular escalation
+41 ||| reconciliation not formalised
+42 ||| appetite, arbitration
+43 ||| follow-up, secretariat
+44 ||| risk opinion
+45 ||| reports
+46 ||| owner
+47 ||| Actor–risk map
+48 ||| RISKS (ranked by score)
+49 ||| Risk owner
+50 ||| Contributes to the cause
+51 ||| Click an actor or a risk to isolate its links.
+52 ||| Technology provider
+53 ||| Provider
+54 ||| Current finding
+55 ||| Activity / decision
+56 ||| R responsible · A accountable (exactly one per row) · C consulted · I informed. The provider is only consulted or executing, never a decision-maker.
+57 ||| Identified risk
+58 ||| Proposed action
+59 ||| Owner
+60 ||| validated by
+61 ||| out of 25:
+62 ||| Closed
+63 ||| Dashboard
+64 ||| target rating after actions (hypothesis)
+65 ||| risks in the register
+66 ||| 3 categories ·
+67 ||| case facts,
+68 ||| inferences
+69 ||| high risks (15–25)
+70 ||| moderate ·
+71 ||| average P × G score
+72 ||| a reading aid, not an expected loss
+73 ||| average COSO maturity
+74 ||| (hypothesis)
+75 ||| open C1/C2
+76 ||| Filter by category
+77 ||| Qualitative P × G map
+78 ||| All
+79 ||| Click a risk to show cause → event → consequences. Cells also show the score and level (colour + label).
+80 ||| Risk ranking
+81 ||| Typology
+82 ||| Operational · Financial · Compliance, depending on the nature of the main impact.
+83 ||| COSO maturity
+84 ||| Full tracking, classification and reporting in the tab
+85 ||| Incidents
+86 ||| The four priorities and their decision chain
+87 ||| Trade-off between commercial speed / acceptable risk / strength of controls
+88 ||| Commercial speed
+89 ||| risk
+90 ||| Residual risk
+91 ||| Strength of controls
+92 ||| Qualitative scores out of 5 assigned by the group
+93 ||| Scenario framing
+94 ||| Case facts, hypotheses, methodological scope
+95 ||| Payment fintech offering a fast-growing e-wallet. It records more cancelled transactions and occasional application outages, and depends on a technology provider; incidents are not documented under a common procedure.
+96 ||| Research question:
+97 ||| Team
+98 ||| Group
+99 ||| Out of scope:
+100 ||| The six starting clues — all used
+101 ||| Case clue
+102 ||| Linked risks
+103 ||| Qualitative scale
+104 ||| : 1 very unlikely → 5 very likely, justified by a case clue.
+105 ||| : 1 limited impact → 5 very high impact (financial, operational, reputational).
+106 ||| Indicative priority
+107 ||| the rating relies on a clue provided in the case.
+108 ||| Inference
+109 ||| no direct clue: risk deduced from gaps, probability rated cautiously.
+110 ||| Typology used
+111 ||| Operational
+112 ||| : failure of processes, systems, people or technology third parties (R01, R02, R04, R05, R06, R07).
+113 ||| Financial
+114 ||| : losses or strain on funds, outside quantitative models (R03, R08, R11).
+115 ||| Compliance
+116 ||| : meeting the requirements that apply to payment activity (R09, R10).
+117 ||| A risk is classified by the nature of its main impact; many have cross effects.
+118 ||| List of fictional hypotheses
+119 ||| Any additional information (volumes, deadlines, headcount, SLAs) is declared here. Hypotheses are cited by number in the register and the report.
+120 ||| Risk register
+121 ||| risks · cause → event → consequences · justified rating · associated control
+122 ||| All
+123 ||| Sources
+124 ||| Clues
+125 ||| Category
+126 ||| Level
+127 ||| Rank
+128 ||| Risk
+129 ||| P×G
+130 ||| Owner
+131 ||| Rec.
+132 ||| Click a row: cause, event, consequences, justification of ratings, control measure.
+133 ||| P × G map
+134 ||| Reasoned ranking of risks — changing a rating updates the whole site
+135 ||| ↺ Reset ratings
+136 ||| Switch to “Current rating” (top) to edit P and G.
+137 ||| Adjust P and G (1–5) to test a different assessment. The justification of each rating remains visible; any change is flagged.
+138 ||| Rating matrix
+139 ||| The three zones
+140 ||| ▲ High
+141 ||| 15–25: immediate action, followed by Management.
+142 ||| ◆ Moderate
+143 ||| 6–12: action plan and follow-up by the risk owner.
+144 ||| 1–5: periodic monitoring.
+145 ||| Reading the priorities
+146 ||| Rating simulator
+147 ||| Stakeholders and actor–risk map
+148 ||| Who owns, who contributes, who bears the impact — and where objectives diverge
+149 ||| Internal
+150 ||| External
+151 ||| Actors × risks matrix
+152 ||| Actor
+153 ||| P pilot (owner) · S source (contributes to the cause) · I impacted.
+154 ||| Internal and external stakeholders
+155 ||| Stakeholder
+156 ||| Type
+157 ||| Role
+158 ||| Objective
+159 ||| Power
+160 ||| Interest
+161 ||| Power and interest: qualitative assessment by the group
+162 ||| Governance and responsibilities
+163 ||| Current / target schemas and RACI matrix
+164 ||| Organised decision / alert flow
+165 ||| Green boxes: added components (committee, gate, register).
+166 ||| Problematic flow
+167 ||| Internal control isolated from the decision circuit; support without a mandate to classify; no arbitration body.
+168 ||| the operational side owns the risk; Internal control gives an independent opinion and follows up; Management arbitrates the trade-off in the monthly committee; the provider is managed by contract (SLA) rather than endured.
+169 ||| commercial pressure goes straight to Tech (clue 6) without validation, incidents reach Support with no criteria (clue 4), and Internal control has no place in decisions (clue 5).
+170 ||| Governance schema
+171 ||| Current
+172 ||| Target
+173 ||| Five components read through the lens of alerting, information and follow-up
+174 ||| ">Maturity
+175 ||| Concrete observations
+176 ||| Linked risks:
+177 ||| Maturity by component
+178 ||| Scale and targets: qualitative assessment by the group
+179 ||| Summary
+180 ||| Component
+181 ||| The two weakest components —
+182 ||| Information and communication
+183 ||| and
+184 ||| Monitoring
+185 ||| — are the ones through which an alert should flow and be followed up.
+186 ||| Reporting, classification, escalation and follow-up circuit
+187 ||| Customer
+188 ||| Monitoring
+189 ||| Tech team
+190 ||| open
+191 ||| Open
+192 ||| In progress
+193 ||| Escalated
+194 ||| Alert escalation circuit
+195 ||| Target time
+196 ||| Escalation
+197 ||| Informed
+198 ||| Classification simulator
+199 ||| Rule: criticality is the highest level among the four dimensions (maximum, not sum).
+200 ||| What happened?
+201 ||| Report an incident
+202 ||| Description
+203 ||| Source
+204 ||| Service
+205 ||| Related risk
+206 ||| Criticality suggested by the simulator:
+207 ||| Add to the tracking table
+208 ||| Saved locally in your browser.
+209 ||| Incident tracking table
+210 ||| Date
+211 ||| Status
+212 ||| Root cause
+213 ||| Action
+214 ||| Due date
+215 ||| Prioritised recommendations
+216 ||| Risk → COSO gap → action → owner → KPI
+217 ||| (priority
+218 ||| ">Priority
+219 ||| Detailed action
+220 ||| Expected benefit
+221 ||| Feasibility
+222 ||| Limits
+223 ||| Intended effect on the rating
+224 ||| Implementation schedule
+225 ||| Speed / risk / control trade-off
+226 ||| Proposed qualitative risk appetite
+227 ||| Domain
+228 ||| Appetite
+229 ||| Rule

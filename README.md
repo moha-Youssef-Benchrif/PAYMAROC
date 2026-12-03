@@ -23,7 +23,7 @@
 </p>
 
 > [!NOTE]
-> **Dépôt public = version publiée.** Il contient le site optimisé (scripts minifiés) et les livrables à télécharger. Le code source lisible, les données et les scripts de fabrication sont dans un dépôt privé du projet. Pas de badge « build » : il n'y a pas de pipeline d'intégration continue ; le badge *version* est à renseigner.
+> **Pas de badge « build » volontairement.** Le dépôt n'a pas de pipeline d'intégration continue : afficher un badge de build serait trompeur. Les contrôles sont exécutés localement (voir [Qualité](#-qualité-et-tests)). Le badge *version* est à renseigner par l'équipe.
 
 ---
 
@@ -35,11 +35,10 @@
 4. [Pipeline de données](#-pipeline-de-données)
 5. [Stack technologique et dataviz](#-stack-technologique-et-dataviz)
 6. [Tableau récapitulatif des méthodes](#-tableau-récapitulatif-des-méthodes)
-7. [Utiliser le site](#-utiliser-le-site)
-8. [Télécharger les livrables](#-télécharger-les-livrables)
-9. [Qualité et tests](#-qualité-et-tests)
-10. [Contenu du dépôt](#-contenu-du-dépôt)
-11. [Limites et feuille de route](#-limites-et-feuille-de-route)
+7. [Quickstart](#-quickstart)
+8. [Qualité et tests](#-qualité-et-tests)
+9. [Structure du dépôt](#-structure-du-dépôt)
+10. [Limites et feuille de route](#-limites-et-feuille-de-route)
 
 ---
 
@@ -147,15 +146,15 @@ flowchart TD
     classDef end_ fill:#111111,stroke:#111111,color:#F4F2EC,stroke-width:2px;
 ```
 
-**Contrôles exécutés par `tools/build.py` (dépôt privé) avant toute génération**
+**Contrôles exécutés par `tools/build.py` avant toute génération**
 
 - [x] un seul « A » et au moins un « R » par ligne de la matrice RACI
 - [x] chaque recommandation vise des risques existants
 - [x] chaque risque est couvert par au moins une recommandation
 - [x] au moins 8 risques et 5 recommandations
 
-> [!NOTE]
-> `data/paymaroc.json` et `tools/build.py` sont dans le dépôt privé. Ici, les données sont déjà intégrées au site publié (`assets/app.min.js`).
+> [!TIP]
+> Pour modifier une cotation, un responsable ou une hypothèse, éditez **uniquement** `data/paymaroc.json`, puis relancez `python3 tools/build.py`. Ne modifiez jamais `assets/data.js` à la main : il est généré.
 
 ---
 
@@ -205,75 +204,83 @@ flowchart TD
 | Thème clair / sombre | Lisibilité et confort | Variables CSS | Contraste maîtrisé dans les deux thèmes |
 | Performance | Chargement rapide, démarrage immédiat | esbuild, chargement à la demande | Site léger |
 | Tests | Détecter erreurs et régressions | Playwright, contrôle qualité intégré | Zéro erreur de console sur les pages testées |
-| Publication | Partager sans rien installer | GitHub Pages | Démo publique, 4 livrables + note PDF |
+| Publication | Partager sans rien installer | `tools/build_pages.py`, GitHub Pages | Démo publique, 4 livrables + note PDF |
 
 ---
 
-## ◼ Utiliser le site
+## ◼ Quickstart
 
-**En ligne** : <https://yussefnegotiumx-stack.github.io/paymaroc/> · **Version anglaise** : <https://yussefnegotiumx-stack.github.io/paymaroc/en/> (bouton FR / EN dans le menu ; les livrables sont aussi disponibles en anglais)
-
-**En local, sans serveur** : téléchargez ou clonez le dépôt, puis ouvrez `index.html` dans un navigateur moderne.
+**Prérequis.** Un navigateur moderne suffit pour *utiliser* le site. Pour *régénérer* les données et les livrables : Python 3, Node.js, et les paquets ci-dessous.
 
 ```bash
-git clone https://github.com/yussefnegotiumx-stack/paymaroc.git
-cd paymaroc
+# 1) Récupérer le projet
+git clone https://github.com/yussefnegotiumx-stack/paymaroc-source.git
+cd paymaroc-source
+
+# 2) Utiliser le site (aucun serveur requis)
 open index.html            # macOS · Linux : xdg-open index.html · Windows : start index.html
 
-# ou, avec un petit serveur local
+# 3) Ou le servir en local
 python3 -m http.server 8080  # puis http://localhost:8080
 ```
 
-**Héberger votre propre copie (GitHub Pages)** : *Settings → Pages → Deploy from a branch → `main` → `/ (root)`*. Le fichier `.nojekyll` est déjà présent.
+```bash
+# Régénérer après modification de data/paymaroc.json
+pip install openpyxl python-docx python-pptx
+python3 tools/build.py        # contrôles + assets/data.js + classeur Excel
 
-> [!TIP]
-> Raccourcis : `Ctrl K` pour la recherche, bouton de thème pour basculer clair / sombre. Dans *Recommandations*, essayez « Toutes » pour voir l'effet du plan complet.
+# Préparer la version publiable (scripts minifiés, 4 livrables + note PDF)
+# Version anglaise du site (en/) : traduit l'interface et les données, à relancer après toute modification du texte
+ACORN=/chemin/vers/acorn node tools/i18n/build_en.js   # npm i acorn
+python3 tools/build_pages.py  # télécharge esbuild au besoin (npm) ; inclut site-publiable/en/
+
+# Tests de fumée (nécessite Playwright)
+npm i playwright && npx playwright install chromium
+node tools/test_features.js
+```
 
 > [!WARNING]
-> Les scripts sont **minifiés** : le code est volontairement illisible dans ce dépôt. Pour modifier le site, utilisez le dépôt source (privé).
+> Ce dépôt unique contient tout : sources, outils de fabrication, livrables et site. GitHub Pages sert le site directement depuis la racine (`index.html`, `en/index.html`). `site-publiable/` (version minifiée) est régénérable avec `tools/build_pages.py` et n'est pas versionné.
 
----
+**Livrables et leur régénération**
 
-## ◼ Télécharger les livrables
-
-| Livrable | Fichier | Aussi dans le site |
+| Livrable | Emplacement | Régénération |
 |---|---|---|
-| L1 Rapport | [`Livrable1_Rapport_PayMaroc_G5.docx`](downloads/Livrable1_Rapport_PayMaroc_G5.docx) | `#/rapport` |
-| L2 Classeur Excel | [`Livrable2_Registre_Risques_PayMaroc_G5.xlsx`](downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx) | `#/excel` |
-| L3 Responsabilités | pages du site | `#/gouv`, `#/acteurs` |
-| L4 Note de décision | [`.docx`](downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx) · [`.pdf`](downloads/Livrable4_Note_de_decision_PayMaroc_G5.pdf) | `#/note` |
-| L5 Présentation | [`Livrable5_Presentation_PayMaroc_G5.pptx`](downloads/Livrable5_Presentation_PayMaroc_G5.pptx) | `#/soutenance` |
-| Diaporama (8 / 5 diapos) | [`FR 8`](downloads/Diaporama_PayMaroc_G5.pptx) · [`FR 5`](downloads/Diaporama_PayMaroc_G5_Court.pptx) · [`EN 8`](downloads/Slideshow_PayMaroc_G5_EN.pptx) · [`EN 5`](downloads/Slideshow_PayMaroc_G5_Short_EN.pptx) | — |
-| Guide visuel (25 / 8 p.) | [`FR 25`](downloads/Guide_Visuel_Site_PayMaroc_G5.pdf) · [`FR 8`](downloads/Guide_Visuel_Site_PayMaroc_G5_Court.pdf) · [`EN 25`](downloads/Guide_Visual_Site_PayMaroc_G5_EN.pdf) · [`EN 8`](downloads/Guide_Visual_Site_PayMaroc_G5_Short_EN.pdf) | — |
+| L1 Rapport | `#/rapport` · Word dans `downloads/` | `node tools/export_docx.js` puis `python3 tools/make_docx.py` |
+| L2 Classeur Excel | `downloads/Livrable2_…xlsx` | `python3 tools/build.py` |
+| L3 Responsabilités | `#/gouv`, `#/acteurs` | page du site |
+| L4 Note de décision | `#/note` · Word et PDF | `node tools/export_note.js` puis `python3 tools/make_note_docx.py` |
+| L5 Présentation | `#/soutenance` · PowerPoint | `node tools/export_pptx.js` puis `python3 tools/make_pptx.py` |
 
 ---
 
 ## ◼ Qualité et tests
 
-Les contrôles sont exécutés dans le dépôt source avant publication :
-
-- [x] **10 vérifications automatiques** visibles dans la page *Contrôle qualité* du site
-- [x] contrôles de cohérence des données (RACI, recommandations, couverture des risques)
-- [x] scripts Playwright : erreurs de console et captures d'écran
-- [x] comparaison site / classeur Excel
-- [ ] intégration continue : **non en place**
+- [x] **10 vérifications automatiques** affichées dans la page *Contrôle qualité* (calculées sur les données)
+- [x] contrôles de cohérence à la fabrication (`tools/build.py`)
+- [x] scripts Playwright : ouverture des pages, erreurs de console, captures d'écran
+- [x] comparaison site / classeur Excel, résultat par résultat
+- [x] correction des débordements sur mobile
+- [ ] intégration continue (CI) : **non en place**
 - [ ] tests d'utilisabilité avec des utilisateurs : **non réalisés**
 - [ ] mesures de performance chiffrées : **à compléter**
 
 ---
 
-## ◼ Contenu du dépôt
+## ◼ Structure du dépôt
 
 ```text
 .
-├── index.html          # page unique (navigation par ancres #/page), styles intégrés
-├── assets/
-│   ├── app.min.js      # cœur du site (minifié) : données, calculs, pages
-│   ├── extra.min.js    # pages chargées à la demande (rapport, entraînement, aperçu Excel)
-│   ├── excel.js        # données du classeur, chargées à la demande
-│   └── logo*, favicon  # identité visuelle
-├── downloads/          # livrables à télécharger
-├── .nojekyll
+├── index.html              # page unique (navigation par ancres #/page)
+├── assets/                 # scripts, styles, logos
+│   ├── data.js             # GÉNÉRÉ depuis data/paymaroc.json
+│   ├── lib.js · views.js · transp.js · ui.js · main.js   # cœur (chargé au démarrage)
+│   └── report.js · train.js · excelview.js               # chargés à la demande
+├── data/paymaroc.json      # source unique de vérité
+├── en/                     # GÉNÉRÉ : version anglaise du site (tools/i18n/build_en.js)
+├── downloads/              # livrables (Word, Excel, PowerPoint, PDF)
+├── tools/                  # fabrication, export, tests
+├── site-publiable/         # (non versionné) sortie minifiée régénérable
 └── README.md
 ```
 
@@ -288,8 +295,7 @@ Les contrôles sont exécutés dans le dépôt source avant publication :
 
 - cotation P × G subjective, à débattre ;
 - couverture des tests non exhaustive ;
-- charte du **site** : thème vert et ambre (accent de marque) ; la charte noir / blanc cassé s'applique à ce README et aux diagrammes ;
-- code source lisible disponible uniquement dans le dépôt privé.
+- charte du **site** : thème vert et ambre (accent de marque) ; la charte noir / blanc cassé s'applique à ce README et aux diagrammes.
 
 **Feuille de route (propositions)**
 
