@@ -228,7 +228,9 @@ pip install openpyxl python-docx python-pptx
 python3 tools/build.py        # contrôles + assets/data.js + classeur Excel
 
 # Préparer la version publiable (scripts minifiés, 4 livrables + note PDF)
-python3 tools/build_pages.py  # télécharge esbuild au besoin (npm)
+# Version anglaise du site (en/) : traduit l'interface et les données, à relancer après toute modification du texte
+ACORN=/chemin/vers/acorn node tools/i18n/build_en.js   # npm i acorn
+python3 tools/build_pages.py  # télécharge esbuild au besoin (npm) ; inclut site-publiable/en/
 
 # Tests de fumée (nécessite Playwright)
 npm i playwright && npx playwright install chromium
@@ -273,6 +275,7 @@ node tools/test_features.js
 │   ├── lib.js · views.js · transp.js · ui.js · main.js   # cœur (chargé au démarrage)
 │   └── report.js · train.js · excelview.js               # chargés à la demande
 ├── data/paymaroc.json      # source unique de vérité
+├── en/                     # GÉNÉRÉ : version anglaise du site (tools/i18n/build_en.js)
 ├── downloads/              # livrables (Word, Excel, PowerPoint, PDF)
 ├── tools/                  # fabrication, export, tests
 ├── site-publiable/         # sortie optimisée pour GitHub Pages

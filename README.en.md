@@ -231,7 +231,9 @@ pip install openpyxl python-docx python-pptx
 python3 tools/build.py        # checks + assets/data.js + Excel workbook
 
 # Prepare the release build (minified scripts, 4 deliverables + PDF note)
-python3 tools/build_pages.py  # downloads esbuild if needed (npm)
+# English version of the site (en/): translates the interface and the data; re-run after any text change
+ACORN=/path/to/acorn node tools/i18n/build_en.js   # npm i acorn
+python3 tools/build_pages.py  # downloads esbuild if needed (npm); includes site-publiable/en/
 
 # Smoke tests (requires Playwright)
 npm i playwright && npx playwright install chromium
@@ -276,6 +278,7 @@ node tools/test_features.js
 │   ├── lib.js · views.js · transp.js · ui.js · main.js   # core (loaded at start-up)
 │   └── report.js · train.js · excelview.js               # loaded on demand
 ├── data/paymaroc.json      # single source of truth
+├── en/                     # GENERATED: English version of the site (tools/i18n/build_en.js)
 ├── downloads/              # deliverables (Word, Excel, PowerPoint, PDF)
 ├── tools/                  # build, export, tests
 ├── site-publiable/         # optimised output for GitHub Pages

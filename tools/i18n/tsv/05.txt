@@ -1,0 +1,395 @@
+0 ||| Managing the risks of a fintech in its growth phase
+1 ||| PayMaroc (fictional case)
+2 ||| Topic 04
+3 ||| Financial Engineering – 5GF
+4 ||| EMSI Tanger
+5 ||| Prof. Zenab Elmenzhi
+6 ||| BENCHRIF Mohamed Youssef
+7 ||| ABERCHAN Youssef
+8 ||| How can a fintech's growth be supported while structuring the actors' responsibilities and the control of risks?
+9 ||| P × G is a pedagogical rule for qualitative ranking. It is neither a statistical probability, nor an expected loss, nor a financial measure of risk.
+10 ||| 1–5: low · 6–12: moderate · 15–25: high
+11 ||| Ranking: P × G score descending; on a tie, severity descending, then probability descending, then identifier.
+12 ||| VaR, PD/LGD models, ALM, actuarial/solvency work, hedging derivatives, advanced simulations, detailed audit of cycles and the AMMC framework (reserved for topic 02) are not used in this work.
+13 ||| Committee of Sponsoring Organizations of the Treadway Commission. (2013). Internal control – Integrated framework. COSO.
+14 ||| EMSI Tanger. (n.d.). Project brief – Integrated continuous assessment 5GF (Topic 04: PayMaroc). Moroccan School of Engineering Sciences.
+15 ||| EMSI Tanger. (n.d.). Course materials and tutorials on Internal control (sessions 1 to 7) and Financial risk management (sessions 1 to 4). Moroccan School of Engineering Sciences.
+16 ||| PayMaroc has about 85 staff: Management 4, Product/Sales 20, Tech/IT 32, Operations 15, Support 12, Internal control 2.
+17 ||| Order of magnitude of activity: about 300,000 active wallets and 80,000 operations per day.
+18 ||| The cancelled-operations rate rose from about 1.2% to 2.8% of operations in 12 months.
+19 ||| Six occasional application outages over the last 6 months, lasting 20 to 90 minutes.
+20 ||| A single technology provider (“TechPay Cloud”, fictional name) supplies the processing engine and hosting; the contract contains neither a quantified service level (SLA) nor an exit plan.
+21 ||| About two releases per week, with no formal risk or compliance review before deployment.
+22 ||| Incidents are recorded on three media (e-mails, support tickets, internal messaging), with no criticality grid or common register.
+23 ||| Customer funds are ring-fenced with a single main banking partner.
+24 ||| Reconciliation and operational treasury are attached to Operations (no separate Finance function in the scope studied).
+25 ||| The payment supervisory authority exists but its precise requirements are not detailed here: no regulatory obligation is invented or quantified.
+26 ||| The target deadlines of the criticality grid (15 min, 1 h, 4 h, 24 h) and the indicator targets are group proposals.
+27 ||| The target ratings (after actions) and COSO maturity levels are qualitative assessments by the group.
+28 ||| The incidents in the tracking table are fictional demonstration examples.
+29 ||| Rise in cancelled operations and occasional application outages
+30 ||| Critical dependence on an external technology provider
+31 ||| Technology incidents documented inconsistently
+32 ||| Incidents passed to support without criticality classification
+33 ||| Blurred roles between operations, technology and internal control
+34 ||| Commercial priority given to rapid deployment of new features
+35 ||| Sets the growth strategy, arbitrates, bears final responsibility.
+36 ||| Growth and profitability; reputation.
+37 ||| Product / Sales
+38 ||| Designs and launches new features, carries the commercial targets.
+39 ||| Time to market, number of features, acquisition.
+40 ||| Tech / IT
+41 ||| Develops, deploys and runs the application; interface with the provider.
+42 ||| Deliver fast, platform stability.
+43 ||| Processes operations, handles cancellations, reconciliation and operational treasury (H09).
+44 ||| Flows settled without error, funds reconciled.
+45 ||| Receives complaints and incident reports, with no mandate to classify.
+46 ||| Reduce response times to customers.
+47 ||| Assesses the framework, follows up deficiencies; limited mandate and headcount (H01).
+48 ||| Reliable framework, anomalies followed up and corrected.
+49 ||| Supplies the processing engine and hosting (H05).
+50 ||| Maximise its contractual revenue, limit its penalties.
+51 ||| Customers (users)
+52 ||| Use the wallet to pay and receive.
+53 ||| Service available, reliable operations, funds safe.
+54 ||| Banking partners
+55 ||| Ring-fence customer funds and ensure settlement (H08).
+56 ||| Regular and compliant flows, no discrepancies.
+57 ||| Supervises the payment activity (requirements not detailed, H10).
+58 ||| Service stability, customer protection, transparency.
+59 ||| Failure of the single technology provider
+60 ||| Processing engine and hosting entrusted to a single provider; contract with no SLA or exit plan (H05); no performance review of the provider.
+61 ||| Prolonged outage or degradation at the provider, with no fallback solution.
+62 ||| Refunds and goodwill gestures, loss of commission income.
+63 ||| Payments stopped, teams mobilised without contractual leverage.
+64 ||| Loss of trust from customers and partners.
+65 ||| Single dependence observed and outages already seen (clues 1 and 2).
+66 ||| A provider outage stops the whole payment service.
+67 ||| Dependence on the provider has not been assessed as a risk: no SLA, no continuity plan, no regular review.
+68 ||| Contractual review (SLA, exit plan), provider dashboard, tested fallback plan.
+69 ||| Faulty release causing an outage
+70 ||| Commercial priority on rapid deployment (clue 6); two releases per week without risk review (H06); pre-deployment validation not formalised.
+71 ||| A newly deployed version degrades or interrupts the application.
+72 ||| Loss of income during unavailability, cost of emergency fixes.
+73 ||| Rollback, Tech/Ops/Support mobilisation, risk of cancellations.
+74 ||| Negative reviews, loss of confidence in the wallet's stability.
+75 ||| Occasional outages already observed (H04) and a high deployment pace with no filter.
+76 ||| Payment service unavailable for all customers, but usually short (20–90 min, H04).
+77 ||| No “go/no-go” validation before release and no counterweight to the commercial pace.
+78 ||| Release gate: checklist, risk/compliance opinion, fast lane for minor changes.
+79 ||| Losses and discrepancies on cancelled operations
+80 ||| Technical instability and outages (clue 1); no systematic reconciliation of cancelled or failed operations (no control mentioned in the case).
+81 ||| Cancelled or failed operations where the customer is debited without the beneficiary being credited (or vice versa), not detected in time.
+82 ||| Manual refunds, unreconciled differences, direct losses.
+83 ||| Overload of support and operations, manual reprocessing.
+84 ||| Customer complaints, feeling of insecurity about funds.
+85 ||| Rise in cancellations already observed (clue 1, H03).
+86 ||| Direct financial impact on customers and on PayMaroc, with a trust effect.
+87 ||| No formalised reconciliation control or alert threshold on cancellations.
+88 ||| Daily reconciliation of cancelled operations, alert threshold, follow-up of differences at D+1.
+89 ||| Critical incident handled as an ordinary incident
+90 ||| Incidents passed to support without criticality classification (clue 4); no reporting procedure or escalation; unclear roles (clue 5).
+91 ||| A serious incident is not identified as such and stays in the support queue.
+92 ||| Longer downtime, increased refunds and goodwill gestures.
+93 ||| Late escalation to Tech and Management, disorderly handling.
+94 ||| Customers without information, image of an unreliable service.
+95 ||| No incident is classified: the situation repeats at every incident (clue 4).
+96 ||| A delayed escalation amplifies every other risk, without being a total outage in itself.
+97 ||| No criticality grid or escalation circuit: information does not reach the right person at the right time.
+98 ||| C1–C4 criticality grid, response deadlines, automatic escalation of C1/C2.
+99 ||| Loss of incident traceability and analysis
+100 ||| Incidents recorded on three different media (clue 3, H07); no common register or mandatory fields.
+101 ||| Recurring incidents not detected and root causes not addressed; incomplete reporting to management.
+102 ||| Recurring costs of the same failures, decisions taken on incomplete figures.
+103 ||| Same incidents repeated, time lost reconstructing the history.
+104 ||| Incomplete information to give to partners or the regulator.
+105 ||| Inconsistency observed systematically (clue 3).
+106 ||| Indirect impact: it aggravates other risks without causing immediate loss.
+107 ||| No single register or periodic review: anomalies lead to no follow-up or improvement.
+108 ||| Single incident register, mandatory fields, monthly review of recurrences.
+109 ||| Decisions and validations without a clearly designated owner
+110 ||| Blurred roles between operations, technology and internal control (clue 5); Internal control reduced to 2 people with no explicit mandate (H01).
+111 ||| A decision (production fix, shutting down a feature, communication) is taken by no one, or by an unauthorised actor.
+112 ||| Costly errors, duplicated fixes.
+113 ||| Decision delays, conflicts between Tech and Operations.
+114 ||| Inconsistent communication to customers.
+115 ||| Role ambiguity observed in the case (clue 5).
+116 ||| Mostly organisational impact, but it grows in a crisis.
+117 ||| Responsibilities not formalised and no arbiter designated for the speed / risk trade-off.
+118 ||| RACI matrix signed by Management, arbitration rules, annual review.
+119 ||| Fraud or unauthorised access to wallets
+120 ||| Segregation of duties not defined (clue 5); pressure on delivery speed (clue 6); technical access rights not reviewed (scoping hypothesis).
+121 ||| Fraudulent operations or data manipulation not detected in time.
+122 ||| Losses, refunds to customers.
+123 ||| Account freezes, internal investigations.
+124 ||| Serious damage to trust in the safety of funds.
+125 ||| No fraud incident in the case: risk deduced from segregation-of-duties gaps (inference).
+126 ||| A fraud directly affects customer funds.
+127 ||| Fraud risk is not identified; access rights and segregation of duties not formalised.
+128 ||| Quarterly review of access rights, developer / validator / deployer separation.
+129 ||| Temporary shortfall of liquidity to settle customers
+130 ||| Cancellations and outages that disturb reconciliation with the banking partner (clues 1 and 2); dependence on the provider to obtain flow statements.
+131 ||| Unreconciled difference between ring-fenced funds and wallet balances, or insufficient available funds for a peak of withdrawals.
+132 ||| Settlement delays, cost of emergency financing.
+133 ||| Temporary blocking or limiting of withdrawals.
+134 ||| Customer panic, loss of trust.
+135 ||| No direct clue of liquidity strain in the case (inference from cancellations).
+136 ||| A settlement failure affects all customers concerned and the banking relationship.
+137 ||| No formalised check of agreement between ring-fenced funds and customer balances, or alert threshold.
+138 ||| Daily reconciliation of ring-fenced funds / wallet balances, alert threshold, information to Management.
+139 ||| New feature launched without compliance review
+140 ||| Priority on rapid deployment (clue 6); Internal control absent from the validation circuit (clue 5); no compliance review before launch (H06).
+141 ||| A feature goes live without the applicable compliance requirements (customer identification, limits, anti-money-laundering) having been checked.
+142 ||| Potential sanctions, cost of after-the-fact compliance.
+143 ||| Emergency withdrawal or change of the feature.
+144 ||| Damage to credibility with the regulator and banking partners.
+145 ||| No breach observed in the case; the risk stems from the absence of review (inference).
+146 ||| Potential impact on the ability to operate and on the banking relationship.
+147 ||| No compliance check prior to launch; Internal control is not involved in the validation.
+148 ||| Mandatory risk/compliance opinion in the release gate.
+149 ||| Serious incident not escalated in time to the parties concerned
+150 ||| No criticality classification (clue 4); no escalation to Management or to compliance; unclear roles (clue 5).
+151 ||| A serious incident (long outage, data breach) is not communicated in time to banking partners or the regulator.
+152 ||| Potential sanctions and penalties; applicable notification deadlines to be confirmed (H10).
+153 ||| Improvised crisis management.
+154 ||| Loss of credibility with authorities and partners.
+155 ||| No serious incident reported in the case, but the escalation circuit is absent (inference).
+156 ||| Potential consequence on the relationship with the regulator and banks.
+157 ||| No external information circuit: who decides to notify, whom, within what time?
+158 ||| External notification rule for C1 incidents, decision traced in the register.
+159 ||| Failure or blocking of the single banking partner
+160 ||| Customer funds ring-fenced with a single banking partner (H08); external exposure not mapped.
+161 ||| Delay, blocking or breakdown of the relationship with the banking partner.
+162 ||| Funds temporarily unavailable, settlement delays.
+163 ||| Interruption of withdrawals and transfers.
+164 ||| Loss of customer trust.
+165 ||| No clue in the case: unlikely event but concentration exposure (inference).
+166 ||| Potential impact on all customer funds.
+167 ||| External exposures other than the technology provider are not mapped.
+168 ||| Annual review of banking dependence, information to Management.
+169 ||| Speed to market against prior validation: Internal control has neither a mandate nor a place in the release decision circuit.
+170 ||| More features and faster, against quality, testing and platform stability.
+171 ||| Tech fixes and deploys, Operations bears the cancellations and discrepancies: nobody arbitrates who decides on a shutdown or rollback.
+172 ||| Support receives all reports with no mandate to classify; Tech receives requests with no priority.
+173 ||| Management arbitrates between growth and control without a formalised risk appetite; Internal control alerts without an escalation circuit.
+174 ||| The provider seeks to limit its commitments; PayMaroc needs guaranteed availability but has neither an SLA nor exit leverage.
+175 ||| Report an incident (entry in the register)
+176 ||| No rule: everyone reports through their own channel.
+177 ||| Classify criticality (C1 to C4)
+178 ||| No classification; Support passes it on with no criterion.
+179 ||| Escalate a critical incident (C1/C2)
+180 ||| Case-by-case escalation, with no deadline.
+181 ||| Fix / restore the service
+182 ||| Tech and the provider act without Operations' validation.
+183 ||| Inform customers and partners
+184 ||| Improvised communication.
+185 ||| Validate a release (go/no-go)
+186 ||| De facto decision by Product/Tech, without a risk opinion.
+187 ||| Assess the risk of a new feature
+188 ||| No review; Internal control is not consulted.
+189 ||| Steer the provider (SLA, quarterly review)
+190 ||| No review or SLA.
+191 ||| Keep the incident register and tracking table
+192 ||| Three media, no owner.
+193 ||| Reconcile cancelled operations and ring-fenced funds
+194 ||| Control not formalised.
+195 ||| Review technical access rights
+196 ||| No periodic review.
+197 ||| Follow up corrective actions (monthly committee)
+198 ||| No committee, no follow-up.
+199 ||| Are roles, ethics and responsibilities explicit?
+200 ||| Principles 3 and 5 (structures, responsibilities and accountability)
+201 ||| Roles not delimited between Operations, Technology and Internal control (clue 5).
+202 ||| Priority given to rapid deployment without a formalised counterweight: Management's “tone” favours speed (clue 6).
+203 ||| Internal control of 2 people (H01), with no explicit mandate in the validation circuit.
+204 ||| Nobody is designated to receive an alert and arbitrate.
+205 ||| Responsibilities are not written down: information does not know where to go.
+206 ||| No actor is required to report on the follow-up of an anomaly.
+207 ||| No responsibility matrix or formalised risk appetite.
+208 ||| Are risks identified and ranked?
+209 ||| Principles 7, 8 and 9 (identification, fraud, significant changes)
+210 ||| No risk map existed before this diagnosis (Hypothesis).
+211 ||| Critical dependence on the provider not treated as a risk (clue 2).
+212 ||| New features are significant changes launched without risk analysis (clue 6).
+213 ||| Without an identified risk, there is no threshold that triggers an alert.
+214 ||| Dependence risks are not brought to Management's attention.
+215 ||| No review of risks over time.
+216 ||| Risks neither identified nor ranked: external dependence, fraud, compliance of launches.
+217 ||| What validations, checks and segregations of duties exist?
+218 ||| Principles 10, 11 and 12 (control activities, general IT controls, policies and procedures)
+219 ||| No go/no-go validation before release (clue 6, H06).
+220 ||| Who develops, who deploys and who validates is not clearly separated (clue 5).
+221 ||| No formalised reconciliation of cancelled operations (clue 1) nor control over the provider (clue 2).
+222 ||| No control triggers an alert before release or on cancellations.
+223 ||| Existing controls produce no usable trace.
+224 ||| Discrepancies are not followed up until resolved.
+225 ||| Preventive and detective controls absent on deployments, cancellations and the provider.
+226 ||| Do information and alerts flow effectively?
+227 ||| Principles 13, 14 and 15 (quality information, internal and external communication)
+228 ||| Incidents documented differently depending on the team (clue 3, H07).
+229 ||| Incidents passed to support without criticality classification (clue 4).
+230 ||| No escalation circuit to Management nor structured external communication (customers, partners).
+231 ||| A critical alert is not distinguishable from an ordinary request.
+232 ||| Three media, no common format: information cannot be aggregated.
+233 ||| Without comparable information, no follow-up is possible.
+234 ||| No criticality grid, escalation circuit or external communication rule.
+235 ||| Do anomalies lead to follow-up and improvement?
+236 ||| Principles 16 and 17 (ongoing evaluations, communication of deficiencies)
+237 ||| No common register: recurring incidents cannot be spotted (clue 3).
+238 ||| Rise in cancelled operations observed but with no follow-up indicator or threshold (clue 1, H03).
+239 ||| No periodic review of incidents or reporting of deficiencies to Management.
+240 ||| The drift in cancellations triggered no formal alert.
+241 ||| Deficiencies do not reach Management on a regular basis.
+242 ||| No tracking table; corrective actions are not traced.
+243 ||| No steering by indicators or review committee.
+244 ||| Wave 1 (0–30 days)
+245 ||| Criticality grid and incident reporting / escalation circuit
+246 ||| Introduce a C1–C4 grid, a single reporting form, response deadlines per level and automatic escalation to Management and Internal control for C1/C2.
+247 ||| Share of incidents classified within 30 minutes (target 95%); average escalation time of C1 (target ≤ 15 min).
+248 ||| Serious incidents are identified on receipt and reach the right actor; shorter exposure time.
+249 ||| High: procedure and form, with no heavy technical investment.
+250 ||| Depends on Support's discipline; the grid will need adjusting after 3 months of use.
+251 ||| Wave 2 (30–90 days)
+252 ||| Single register and incident tracking table
+253 ||| Replace the three media with a single register with mandatory fields (criticality, cause, owner, status, due date) and a monthly review of recurrences.
+254 ||| Share of incidents recorded in the register (target 100%); share of closed incidents with root cause filled in (target 90%).
+255 ||| Traceability, detection of recurrences, quantified basis for Management.
+256 ||| High: a shared spreadsheet is enough to start.
+257 ||| Internal control (2 people) will have to rely on input from Support and Operations.
+258 ||| Release gate with fast lane
+259 ||| Create a two-lane go/no-go validation: fast lane for minor changes, standard lane (risk/compliance opinion) for any change touching payment flows.
+260 ||| Share of releases passed through the gate (target 100%); number of post-deployment incidents per month.
+261 ||| Reduces outages without stopping the commercial pace; reconciles speed and control.
+262 ||| Medium: requires Management arbitration on the pace.
+263 ||| May lengthen some deadlines; the fast lane must be strictly defined.
+264 ||| Governance of the technology provider and key dependencies
+265 ||| Negotiate a quantified SLA and an exit plan, set up a quarterly provider review, test a fallback plan, and review banking dependence every year.
+266 ||| SLA signed (yes/no); reviews held / reviews planned (target 4/4 per year); fallback plan test (1 per year).
+267 ||| Contractual leverage and visibility on provider performance; service continuity.
+268 ||| Medium: depends on negotiation with the provider.
+269 ||| Residual risk remains high as long as no complete backup solution exists; negotiation starts in wave 1 but may take more than 30 days.
+270 ||| Responsibility matrix (RACI) and segregation of duties
+271 ||| Have Management validate the RACI matrix, separate developer / validator / deployer, and review access rights every quarter.
+272 ||| Share of key processes covered by a signed RACI (target 100%); access reviews carried out (4 per year).
+273 ||| Clarifies who decides; reduces orphan decisions and the risk of internal fraud.
+274 ||| High: formalisation work.
+275 ||| A written RACI is not enough without ownership by the teams.
+276 ||| Daily reconciliation of cancellations and ring-fenced funds
+277 ||| Set up a daily agreement check (cancelled operations, ring-fenced funds / customer balances) with an alert threshold and follow-up of differences at D+1.
+278 ||| Unreconciled differences beyond 48 h (target 0); cancelled operations handled at D+1 (target 98%).
+279 ||| Fast detection of losses and discrepancies; protection of customer funds.
+280 ||| Medium: assumes access to the provider's statements.
+281 ||| Depends on the quality of data supplied by the provider.
+282 ||| Wave 3 (90–180 days)
+283 ||| Monthly Risk & Incident Committee and qualitative risk appetite
+284 ||| Bring together Management, Tech, Operations, Product and Internal control each month to review the register, indicators and action progress; adopt a qualitative risk appetite charter.
+285 ||| Committees held / planned (target 12/12); actions closed on time (target 80%).
+286 ||| Explicit arbitration of the speed / risk trade-off; continuous steering.
+287 ||| High, but requires Management time.
+288 ||| Risk of a formal committee without decisions if the appetite is not owned.
+289 ||| Service availability
+290 ||| No impact
+291 ||| Slight degradation
+292 ||| Partial interruption or severe slowness
+293 ||| Complete payment outage
+294 ||| Financial impact on customers or PayMaroc
+295 ||| A few operations
+296 ||| Significant differences to refund
+297 ||| Customer funds affected or unexplained difference
+298 ||| Compliance and data
+299 ||| Doubt to check
+300 ||| Requirement potentially not met
+301 ||| Proven breach of data or of a requirement
+302 ||| Scope (customers affected)
+303 ||| A few
+304 ||| A limited share
+305 ||| A large share
+306 ||| All or almost all
+307 ||| Response ≤ 15 min
+308 ||| Management informed ≤ 30 min; crisis cell; external notification decision traced
+309 ||| Response ≤ 1 h
+310 ||| Operations and Tech lead; Management informed at end of day
+311 ||| Response ≤ 4 h
+312 ||| Level 2 support; follow-up in the register
+313 ||| Response ≤ 24 h
+314 ||| Level 1 support; monthly review
+315 ||| Detect
+316 ||| A customer, technical monitoring, an internal team or the provider spots the anomaly.
+317 ||| Report
+318 ||| Single form, filled in within 5 minutes: who, what, when, service affected.
+319 ||| Apply the grid: the criticality retained is the highest level among the four dimensions.
+320 ||| Route and escalate
+321 ||| C1/C2: immediate escalation; C3/C4: handled by Support with a target deadline.
+322 ||| Fix by Tech (and the provider if needed); customer information by Support.
+323 ||| Close
+324 ||| Root cause, corrective action, owner and due date entered in the register.
+325 ||| Review
+326 ||| Monthly review of recurrences at the Risk & Incident Committee.
+327 ||| INC-001
+328 ||| Merchant payments refused for 40 minutes.
+329 ||| Merchant payment
+330 ||| Degradation at the provider
+331 ||| SLA and incident report requested
+332 ||| INC-002
+333 ||| Rise in transfer failures between wallets.
+334 ||| Reconciliation of cancelled operations
+335 ||| INC-003
+336 ||| Version deployed in the evening: application slowness.
+337 ||| Mobile app
+338 ||| Release without load test
+339 ||| Go/no-go gate
+340 ||| INC-004
+341 ||| Debit without credit reported by 12 customers.
+342 ||| Report not classified, escalated late
+343 ||| Criticality grid
+344 ||| INC-005
+345 ||| Duplicate payment notification.
+346 ||| Duplicate ticket
+347 ||| INC-006
+348 ||| Unannounced maintenance of the processing engine.
+349 ||| Processing engine
+350 ||| No contractual notice
+351 ||| Quarterly provider review
+352 ||| INC-007
+353 ||| Limit feature changed without compliance opinion.
+354 ||| No compliance review
+355 ||| INC-008
+356 ||| Unexplained difference between customer balances and ring-fenced funds.
+357 ||| Daily reconciliation
+358 ||| Speed first (status quo)
+359 ||| Maximum deployment with no filter. High speed, but residual risk and fragility of controls at their highest.
+360 ||| Maximum caution (launch freeze)
+361 ||| Every novelty validated in committee. Low risk but loss of competitiveness: unsuitable for a growing fintech.
+362 ||| Controlled growth (recommended)
+363 ||| Fast lane for minor changes, full gate for payment flows; incidents classified and followed up.
+364 ||| Payment availability and customer funds
+365 ||| Very low
+366 ||| No release touching payment without the full gate; C1 incident escalated within 15 min.
+367 ||| Compliance of new features
+368 ||| Mandatory risk/compliance opinion before launch.
+369 ||| Customer experience outside payment
+370 ||| Moderate
+371 ||| Fast lane allowed with a planned rollback.
+372 ||| Dependence on the provider
+373 ||| Low, under conditions
+374 ||| Accepted only with an SLA, quarterly review and tested fallback plan.
+375 ||| Why P × G and not a financial measure of risk?
+376 ||| The course scale is qualitative. P × G is used to rank, not to measure: it is neither a statistical probability nor an expected loss. No quantitative method beyond sessions 1 to 4 is used.
+377 ||| How did you justify ratings without data?
+378 ||| Each rating relies on a case clue. When no direct clue exists (R07, R08, R09, R10, R11), the risk is marked “Inference” with a low probability, and additional figures are flagged “Hypothesis”.
+379 ||| Why is R04 (unclassified incidents) tied with provider failure?
+380 ||| Because it is almost certain (P = 5, the flaw affects every incident) and it amplifies every other risk. R01 comes first on equal score thanks to its severity of 5.
+381 ||| What is the trade-off between commercial speed and control?
+382 ||| We do not propose to slow growth: we recommend a two-lane gate (fast for minor changes, full for payment). Scenario C reduces risk while keeping speed at 4 out of 5.
+383 ||| Who is responsible for what? Does Internal control validate releases?
+384 ||| No. The risk owner is the operational side (Product, Tech, Operations); Internal control gives an opinion and follows up actions; Management arbitrates. This is what the target RACI shows.
+385 ||| What does the COSO diagnosis show?
+386 ||| The two weakest components are Information and communication and Monitoring activities (maturity 1 out of 4): this is where alerts get lost. The other three are at 2 out of 4.
+387 ||| What are the limits of your recommendations?
+388 ||| Risk R01 remains high after actions (15) as long as no complete fallback solution exists. The targets are hypotheses. A written RACI is not enough without ownership.
+389 ||| Why did you not use quantitative models?
+390 ||| They are outside the scope of sessions 1 to 7 of internal control and 1 to 4 of financial risk management (list of excluded techniques in the scoping). Our analysis remains qualitative.
+391 ||| What do you do first, Monday morning?
+392 ||| REC1: criticality grid and escalation circuit; then, within the first 30 days, REC3 (release gate), REC4 (start of the negotiation with the provider) and REC6 (daily reconciliation).
+393 ||| How do you measure that it works?
+394 ||| Through the indicators of each recommendation, for example: 95% of incidents classified within 30 minutes, 100% of releases passed through the gate, 0 unreconciled difference beyond 48 h.
