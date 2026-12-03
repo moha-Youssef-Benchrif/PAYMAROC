@@ -174,8 +174,9 @@ function a11y() {
     prev = want;
   });
   document.querySelectorAll('#view select[data-st]').forEach(s => { const r = s.closest('tr'); s.setAttribute('aria-label', 'Statut de l\'incident ' + (r ? r.cells[0].textContent.trim() : '')); });
-  document.querySelectorAll('#view .tw,#view .xlbox,#view pre.raw').forEach(w => {
-    if (w.matches('pre.raw') || w.scrollWidth > w.clientWidth + 2 || w.scrollHeight > w.clientHeight + 2) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Zone défilante'); }
+  const zs = document.querySelectorAll('#view .tw,#view .xlbox,#view pre.raw'); let zn = 0;
+  zs.forEach(w => {
+    if (w.matches('pre.raw') || w.scrollWidth > w.clientWidth + 2 || w.scrollHeight > w.clientHeight + 2) { zn++; w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Zone défilante' + (zs.length > 1 ? ' ' + zn : '')); }
     else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); }
   });
 }
