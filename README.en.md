@@ -195,19 +195,19 @@ flowchart TD
 
 ## ◼ Methods at a glance
 
-| Step / Method | Goal · Tool · Result |
-|---|---|
-| **Brief and clue analysis** | 🎯 Understand what the reader must be able to verify<br>🛠 Reading the brief, grading grid<br>✅ Scope, list of facts and hypotheses |
-| **Single data model** | 🎯 Avoid any contradiction between pages and documents<br>🛠 `data/paymaroc.json`<br>✅ One source for 5 formats |
-| **Consistency checks** | 🎯 Stop inconsistencies from reaching the interface<br>🛠 `tools/build.py`<br>✅ Build stops if a rule is violated |
-| **Information architecture** | 🎯 Guide the reader through the course's reasoning<br>🛠 17 pages, 4 families, common-thread banner<br>✅ Clear journey, no loss of bearings |
-| **Rating matrix** | 🎯 Show where risks concentrate<br>🛠 Generated SVG / HTML, semantic colours<br>✅ Immediate reading of the level |
-| **Simulators** | 🎯 Make the analysis hands-on in front of a jury<br>🛠 JavaScript, global recomputation<br>✅ Instant answer to "what if?" |
-| **Transparency mode** | 🎯 Make every figure's source visible<br>🛠 `assets/transp.js`, fact / inference / hypothesis labels<br>✅ Sourced figures |
-| **Light / dark theme** | 🎯 Readability and comfort<br>🛠 CSS variables<br>✅ Controlled contrast in both themes |
-| **Performance** | 🎯 Fast loading, instant start-up<br>🛠 esbuild, on-demand loading<br>✅ Lightweight site |
-| **Tests** | 🎯 Catch errors and regressions<br>🛠 Playwright, built-in quality check<br>✅ No console errors on the pages tested |
-| **Release** | 🎯 Share without installing anything<br>🛠 `tools/build_pages.py`, GitHub Pages<br>✅ Public demo, 4 deliverables + PDF note |
+| Step / Method — goal · tool · result |
+|---|
+| **Brief and clue analysis**<br>🎯 Understand what the reader must be able to verify<br>🛠 Reading the brief, grading grid<br>✅ Scope, list of facts and hypotheses |
+| **Single data model**<br>🎯 Avoid any contradiction between pages and documents<br>🛠 `data/paymaroc.json`<br>✅ One source for 5 formats |
+| **Consistency checks**<br>🎯 Stop inconsistencies from reaching the interface<br>🛠 `tools/build.py`<br>✅ Build stops if a rule is violated |
+| **Information architecture**<br>🎯 Guide the reader through the course's reasoning<br>🛠 17 pages, 4 families, common-thread banner<br>✅ Clear journey, no loss of bearings |
+| **Rating matrix**<br>🎯 Show where risks concentrate<br>🛠 Generated SVG / HTML, semantic colours<br>✅ Immediate reading of the level |
+| **Simulators**<br>🎯 Make the analysis hands-on in front of a jury<br>🛠 JavaScript, global recomputation<br>✅ Instant answer to "what if?" |
+| **Transparency mode**<br>🎯 Make every figure's source visible<br>🛠 `assets/transp.js`, fact / inference / hypothesis labels<br>✅ Sourced figures |
+| **Light / dark theme**<br>🎯 Readability and comfort<br>🛠 CSS variables<br>✅ Controlled contrast in both themes |
+| **Performance**<br>🎯 Fast loading, instant start-up<br>🛠 esbuild, on-demand loading<br>✅ Lightweight site |
+| **Tests**<br>🎯 Catch errors and regressions<br>🛠 Playwright, built-in quality check<br>✅ No console errors on the pages tested |
+| **Release**<br>🎯 Share without installing anything<br>🛠 `tools/build_pages.py`, GitHub Pages<br>✅ Public demo, 4 deliverables + PDF note |
 
 ---
 
