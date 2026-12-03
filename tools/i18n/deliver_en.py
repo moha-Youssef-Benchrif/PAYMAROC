@@ -4,7 +4,7 @@ Prérequis : build_en.js, xl_en.py et tools/build_pages.py déjà exécutés (le
 import os, subprocess, sys, importlib.util, shutil
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H))
 spec = importlib.util.spec_from_file_location('xl_en', f'{H}/xl_en.py'); X = importlib.util.module_from_spec(spec); spec.loader.exec_module(X)
-SITE = f'file://{ROOT}/site-publiable/en/index.html'; ENV = {**os.environ, 'SITE': SITE}
+SITE = f'file://{ROOT}/docs/en/index.html'; ENV = {**os.environ, 'SITE': SITE}
 OUT = {'rep': 'Livrable1_Report_PayMaroc_G5_EN.docx', 'note': 'Livrable4_Decision_Note_PayMaroc_G5_EN.docx', 'pres': 'Livrable5_Presentation_PayMaroc_G5_EN.pptx'}
 def node(script, d): subprocess.run(['node', f'{ROOT}/tools/{script}', d], check=True, env=ENV, cwd=ROOT)
 def make(script, d, out):

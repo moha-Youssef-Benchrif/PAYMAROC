@@ -33,7 +33,7 @@ Dépôt unique (sources + site) · Démo : <https://yussefnegotiumx-stack.github
 ## Reconstruire
 ```bash
 python3 tools/build.py            # Excel + assets/data.js depuis data/paymaroc.json
-python3 tools/build_pages.py      # site-publiable/ (minifié) et site-publiable/en/
+python3 tools/build_pages.py      # docs/ (site minifié servi par GitHub Pages) et docs/en/
 sh tools/i18n/build_all.sh        # version anglaise complète : site, livrables, diaporamas, guides
 ```
 La version anglaise est produite à la compilation par dictionnaire FR→EN (`tools/i18n/`) ; les guides sont dans `tools/guide/`.

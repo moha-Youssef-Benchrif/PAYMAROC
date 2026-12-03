@@ -232,7 +232,7 @@ python3 tools/build.py        # contrôles + assets/data.js + classeur Excel
 # Préparer la version publiable (scripts minifiés, 4 livrables + note PDF)
 # Version anglaise du site (en/) : traduit l'interface et les données, à relancer après toute modification du texte
 ACORN=/chemin/vers/acorn node tools/i18n/build_en.js   # npm i acorn
-python3 tools/build_pages.py  # télécharge esbuild au besoin (npm) ; inclut site-publiable/en/
+python3 tools/build_pages.py  # télécharge esbuild au besoin (npm) ; inclut docs/en/
 
 # Tests de fumée (nécessite Playwright)
 npm i playwright && npx playwright install chromium
@@ -240,7 +240,7 @@ node tools/test_features.js
 ```
 
 > [!WARNING]
-> Ce dépôt unique contient tout : sources, outils de fabrication, livrables et site. GitHub Pages sert le site directement depuis la racine (`index.html`, `en/index.html`). `site-publiable/` (version minifiée) est régénérable avec `tools/build_pages.py` et n'est pas versionné.
+> Ce dépôt unique contient tout : sources, outils de fabrication, livrables et site. GitHub Pages sert le dossier `docs/` (version minifiée, avec écran de démarrage), généré par `python3 tools/build_pages.py` ; il faut le régénérer et le commiter après toute modification du site. La racine (`index.html`) reste la version lisible, pour le développement.
 
 **Livrables et leur régénération**
 
@@ -280,7 +280,7 @@ node tools/test_features.js
 ├── en/                     # GÉNÉRÉ : version anglaise du site (tools/i18n/build_en.js)
 ├── downloads/              # livrables (Word, Excel, PowerPoint, PDF)
 ├── tools/                  # fabrication, export, tests
-├── site-publiable/         # (non versionné) sortie minifiée régénérable
+├── docs/                   # GÉNÉRÉ : site minifié servi par GitHub Pages (tools/build_pages.py)
 └── README.md
 ```
 
