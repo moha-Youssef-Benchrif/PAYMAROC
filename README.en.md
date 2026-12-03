@@ -218,7 +218,7 @@ flowchart TD
 ```bash
 # 1) Get the project
 git clone https://github.com/yussefnegotiumx-stack/PAYMAROC.git
-cd paymaroc-source
+cd PAYMAROC
 
 # 2) Use the site (no server needed)
 open index.html            # macOS · Linux: xdg-open index.html · Windows: start index.html
