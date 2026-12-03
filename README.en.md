@@ -91,7 +91,7 @@
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#F4F2EC','primaryTextColor':'#111111','primaryBorderColor':'#111111','lineColor':'#111111','secondaryColor':'#E6E3DA','tertiaryColor':'#FFFFFF'}}}%%
-flowchart LR
+flowchart TB
     A["① Research<br/>brief, grading grid,<br/>6 case clues"] --> B["② Wireframing<br/>page structure<br/>and user journey"]
     B --> C["③ Information<br/>architecture<br/>17 pages · 4 families · common thread"]
     C --> D["④ Prototyping<br/>HTML / CSS<br/>light + dark theme"]
