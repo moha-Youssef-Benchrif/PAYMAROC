@@ -128,14 +128,10 @@ flowchart TD
     S --> V{"tools/build.py<br/>contrôles de cohérence"}:::gate
     V -- "règle violée" --> X(["Arrêt de la fabrication"]):::stop
     V -- "OK" --> D["assets/data.js<br/>window.PM"]:::step
-    V -- "OK" --> XL["Classeur Excel<br/>openpyxl · formules"]:::out
+    V -- "OK" --> OUT["Excel, rapport, note,<br/>PowerPoint, PDF<br/>openpyxl · python-docx<br/>python-pptx · Playwright"]:::out
     D --> R["Rendu côté navigateur<br/>views.js · ui.js · transp.js"]:::step
-    R --> C1["Matrice P × G<br/>SVG natif"]:::viz
-    R --> C2["Radar COSO<br/>SVG natif"]:::viz
-    R --> C3["Carte acteurs–risques<br/>SVG natif"]:::viz
-    R --> C4["Barres de levier et de simulation<br/>HTML / CSS"]:::viz
-    C1 & C2 & C3 & C4 --> I(["Graphiques interactifs<br/>simulateurs · filtres · transparence"]):::end_
-    S --> DOC["Rapport, note, PowerPoint, PDF<br/>Playwright · python-docx · python-pptx"]:::out
+    R --> C["Matrice P × G<br/>Radar COSO<br/>Carte acteurs–risques<br/><i>SVG natif</i><br/>Barres de levier et de simulation<br/><i>HTML / CSS</i>"]:::viz
+    C --> I(["Graphiques interactifs<br/>simulateurs · filtres · transparence"]):::end_
 
     classDef src fill:#111111,stroke:#111111,color:#F4F2EC,stroke-width:2px;
     classDef gate fill:#FFFFFF,stroke:#111111,color:#111111,stroke-width:2.5px;
