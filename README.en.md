@@ -4,7 +4,7 @@
 
 <p align="center"><sub><a href="README.md">🇫🇷 Français</a> · <b>🇬🇧 English</b></sub></p>
 
-<p align="center"><sub>📄 <a href="RESUME.md">One-page project summary</a> (in French)</sub></p>
+<p align="center"><sub>📄 <a href="RESUME.en.md">One-page project summary</a></sub></p>
 
 <h1 align="center">PayMaroc · Risk Cockpit</h1>
 

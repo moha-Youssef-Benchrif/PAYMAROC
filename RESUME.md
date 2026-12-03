@@ -1,6 +1,6 @@
 # PayMaroc · Risk Cockpit — résumé du projet
 
-> Fiche de synthèse d'une page. Détail complet : [README.md](README.md) (FR) · [README.en.md](README.en.md) (EN).
+> Fiche de synthèse d'une page. Détail complet : [README.md](README.md) (FR) · [README.en.md](README.en.md) (EN). English version: [RESUME.en.md](RESUME.en.md).
 
 ## En une phrase
 Un site interactif, **sans dépendance à l'exécution**, qui transforme l'analyse des risques d'une fintech **fictive** (PayMaroc, sujet 04 « Maîtrise des risques d'une fintech en phase de croissance ») en un raisonnement que l'on peut manipuler, vérifier et défendre.
