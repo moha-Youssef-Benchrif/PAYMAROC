@@ -40,7 +40,7 @@ function xlChecks() {
 function xlConsistency() {
   const chk = xlChecks();
   if (!chk) return "<p class=\"small muted\">Comparison suspended: ratings are modified or another rating is displayed. Return to the workbook values to resume it.</p>";
-  return `<div class="tw"><table class="xl2"><thead><tr><th>Result</th><th>Excel workbook</th><th>Site</th><th></th></tr></thead><tbody>${chk.map(([l, a, c]) => `<tr><td>${l}</td><td>${esc(a)}</td><td>${esc(c)}</td><td><b class="${String(a) === String(c) ? 'ok' : 'ko'}">${String(a) === String(c) ? "✔ identical" : "✘ gap"}</b></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tw"><table class="xl2"><thead><tr><th>Result</th><th>Excel workbook</th><th>Site</th><th><span class="sr-only">Status</span></th></tr></thead><tbody>${chk.map(([l, a, c]) => `<tr><td>${l}</td><td>${esc(a)}</td><td>${esc(c)}</td><td><b class="${String(a) === String(c) ? 'ok' : 'ko'}">${String(a) === String(c) ? "✔ identical" : "✘ gap"}</b></td></tr>`).join('')}</tbody></table></div>`;
 }
 V.excel = () => {
   const X = PM_XL, sh = X.sheets.find(s => s.name === EXV.sel) || X.sheets[1];

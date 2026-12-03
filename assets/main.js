@@ -165,6 +165,20 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 // tables larges : ombre sur le bord + indication « faire défiler » tant qu'on n'a pas fait défiler
-function markWide() { document.querySelectorAll('.tw').forEach(w => { w.dataset.hint = 'Faire défiler →'; w.classList.toggle('more', w.scrollWidth > w.clientWidth + 2); if (w.scrollLeft < 8) w.classList.remove('moved'); }); }
+// Accessibilité : niveaux de titres cohérents, noms des listes de statut, zones défilantes atteignables au clavier
+function a11y() {
+  let prev = 0;
+  document.querySelectorAll('#view h1,#view h2,#view h3,#view h4').forEach(h => {
+    const l = +h.tagName[1], want = prev === 0 ? 1 : Math.min(l, prev + 1);
+    if (want !== l) h.setAttribute('aria-level', want); else h.removeAttribute('aria-level');
+    prev = want;
+  });
+  document.querySelectorAll('#view select[data-st]').forEach(s => { const r = s.closest('tr'); s.setAttribute('aria-label', 'Statut de l\'incident ' + (r ? r.cells[0].textContent.trim() : '')); });
+  document.querySelectorAll('#view .tw,#view .xlbox,#view pre.raw').forEach(w => {
+    if (w.matches('pre.raw') || w.scrollWidth > w.clientWidth + 2 || w.scrollHeight > w.clientHeight + 2) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Zone défilante'); }
+    else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); }
+  });
+}
+function markWide() { a11y(); document.querySelectorAll('.tw').forEach(w => { w.dataset.hint = 'Faire défiler →'; w.classList.toggle('more', w.scrollWidth > w.clientWidth + 2); if (w.scrollLeft < 8) w.classList.remove('moved'); }); }
 window.addEventListener('resize', markWide);
 document.addEventListener('scroll', e => { const w = e.target; if (w && w.classList && w.classList.contains('tw') && w.scrollLeft > 8) w.classList.add('moved'); }, true);

@@ -79,6 +79,8 @@ tr:hover td{background:var(--surface2)}
 .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:.78rem;font-weight:700;cursor:pointer;border:1px solid transparent;font-variant-numeric:tabular-nums}
 button.chip{font-family:inherit}
 .chip:hover{filter:brightness(.95);outline:2px solid var(--brand)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw:focus-visible,.xlbox:focus-visible,pre.raw:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* écrans tactiles : cible de toucher plus grande pour les puces de risque (boutons) */
 @media (pointer:coarse){
   button.chip{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:44px;padding:4px 10px;font-size:.82rem}
