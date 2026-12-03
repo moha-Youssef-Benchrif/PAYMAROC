@@ -195,19 +195,19 @@ flowchart TD
 
 ## ◼ Methods at a glance
 
-| Step / Method | UI/UX goal | Tool / Technology | Expected result |
-|---|---|---|---|
-| Brief and clue analysis | Understand what the reader must be able to verify | Reading the brief, grading grid | Scope, list of facts and hypotheses |
-| Single data model | Avoid any contradiction between pages and documents | `data/paymaroc.json` | One source for 5 formats |
-| Consistency checks | Stop inconsistencies from reaching the interface | `tools/build.py` | Build stops if a rule is violated |
-| Information architecture | Guide the reader through the course's reasoning | 17 pages, 4 families, common-thread banner | Clear journey, no loss of bearings |
-| Rating matrix | Show where risks concentrate | Generated SVG / HTML, semantic colours | Immediate reading of the level |
-| Simulators | Make the analysis hands-on in front of a jury | JavaScript, global recomputation | Instant answer to "what if?" |
-| Transparency mode | Make every figure's source visible | `assets/transp.js`, fact / inference / hypothesis labels | Sourced figures |
-| Light / dark theme | Readability and comfort | CSS variables | Controlled contrast in both themes |
-| Performance | Fast loading, instant start-up | esbuild, on-demand loading | Lightweight site |
-| Tests | Catch errors and regressions | Playwright, built-in quality check | No console errors on the pages tested |
-| Release | Share without installing anything | `tools/build_pages.py`, GitHub Pages | Public demo, 4 deliverables + PDF note |
+| Step / Method | Goal · Tool · Result |
+|---|---|
+| **Brief and clue analysis** | 🎯 Understand what the reader must be able to verify<br>🛠 Reading the brief, grading grid<br>✅ Scope, list of facts and hypotheses |
+| **Single data model** | 🎯 Avoid any contradiction between pages and documents<br>🛠 `data/paymaroc.json`<br>✅ One source for 5 formats |
+| **Consistency checks** | 🎯 Stop inconsistencies from reaching the interface<br>🛠 `tools/build.py`<br>✅ Build stops if a rule is violated |
+| **Information architecture** | 🎯 Guide the reader through the course's reasoning<br>🛠 17 pages, 4 families, common-thread banner<br>✅ Clear journey, no loss of bearings |
+| **Rating matrix** | 🎯 Show where risks concentrate<br>🛠 Generated SVG / HTML, semantic colours<br>✅ Immediate reading of the level |
+| **Simulators** | 🎯 Make the analysis hands-on in front of a jury<br>🛠 JavaScript, global recomputation<br>✅ Instant answer to "what if?" |
+| **Transparency mode** | 🎯 Make every figure's source visible<br>🛠 `assets/transp.js`, fact / inference / hypothesis labels<br>✅ Sourced figures |
+| **Light / dark theme** | 🎯 Readability and comfort<br>🛠 CSS variables<br>✅ Controlled contrast in both themes |
+| **Performance** | 🎯 Fast loading, instant start-up<br>🛠 esbuild, on-demand loading<br>✅ Lightweight site |
+| **Tests** | 🎯 Catch errors and regressions<br>🛠 Playwright, built-in quality check<br>✅ No console errors on the pages tested |
+| **Release** | 🎯 Share without installing anything<br>🛠 `tools/build_pages.py`, GitHub Pages<br>✅ Public demo, 4 deliverables + PDF note |
 
 ---
 

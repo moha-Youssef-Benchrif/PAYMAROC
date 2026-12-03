@@ -192,19 +192,19 @@ flowchart TD
 
 ## ◼ Tableau récapitulatif des méthodes
 
-| Étape / Méthode | Objectif UI/UX | Outil / Technologie | Résultat attendu |
-|---|---|---|---|
-| Analyse de la consigne et des indices | Comprendre ce que le lecteur doit pouvoir vérifier | Lecture du livret, grille de notation | Périmètre, liste de faits et d'hypothèses |
-| Modèle de données unique | Éviter toute contradiction entre pages et documents | `data/paymaroc.json` | Une seule source pour 5 formats |
-| Contrôles de cohérence | Empêcher qu'une incohérence atteigne l'interface | `tools/build.py` | Fabrication stoppée si une règle est violée |
-| Architecture de l'information | Guider par le raisonnement du cours | 17 pages, 4 familles, bandeau fil rouge | Parcours clair, sans perte de repère |
-| Matrice de cotation | Voir où se concentrent les risques | SVG / HTML généré, couleurs sémantiques | Lecture immédiate du niveau |
-| Simulateurs | Rendre l'analyse manipulable devant un jury | JavaScript, recalcul global | Réponse instantanée à « et si ? » |
-| Mode transparence | Rendre la source de chaque chiffre visible | `assets/transp.js`, étiquettes fait / inférence / hypothèse | Chiffres sourcés |
-| Thème clair / sombre | Lisibilité et confort | Variables CSS | Contraste maîtrisé dans les deux thèmes |
-| Performance | Chargement rapide, démarrage immédiat | esbuild, chargement à la demande | Site léger |
-| Tests | Détecter erreurs et régressions | Playwright, contrôle qualité intégré | Zéro erreur de console sur les pages testées |
-| Publication | Partager sans rien installer | `tools/build_pages.py`, GitHub Pages | Démo publique, 4 livrables + note PDF |
+| Étape / Méthode | Objectif · Outil · Résultat |
+|---|---|
+| **Analyse de la consigne et des indices** | 🎯 Comprendre ce que le lecteur doit pouvoir vérifier<br>🛠 Lecture du livret, grille de notation<br>✅ Périmètre, liste de faits et d'hypothèses |
+| **Modèle de données unique** | 🎯 Éviter toute contradiction entre pages et documents<br>🛠 `data/paymaroc.json`<br>✅ Une seule source pour 5 formats |
+| **Contrôles de cohérence** | 🎯 Empêcher qu'une incohérence atteigne l'interface<br>🛠 `tools/build.py`<br>✅ Fabrication stoppée si une règle est violée |
+| **Architecture de l'information** | 🎯 Guider par le raisonnement du cours<br>🛠 17 pages, 4 familles, bandeau fil rouge<br>✅ Parcours clair, sans perte de repère |
+| **Matrice de cotation** | 🎯 Voir où se concentrent les risques<br>🛠 SVG / HTML généré, couleurs sémantiques<br>✅ Lecture immédiate du niveau |
+| **Simulateurs** | 🎯 Rendre l'analyse manipulable devant un jury<br>🛠 JavaScript, recalcul global<br>✅ Réponse instantanée à « et si ? » |
+| **Mode transparence** | 🎯 Rendre la source de chaque chiffre visible<br>🛠 `assets/transp.js`, étiquettes fait / inférence / hypothèse<br>✅ Chiffres sourcés |
+| **Thème clair / sombre** | 🎯 Lisibilité et confort<br>🛠 Variables CSS<br>✅ Contraste maîtrisé dans les deux thèmes |
+| **Performance** | 🎯 Chargement rapide, démarrage immédiat<br>🛠 esbuild, chargement à la demande<br>✅ Site léger |
+| **Tests** | 🎯 Détecter erreurs et régressions<br>🛠 Playwright, contrôle qualité intégré<br>✅ Zéro erreur de console sur les pages testées |
+| **Publication** | 🎯 Partager sans rien installer<br>🛠 `tools/build_pages.py`, GitHub Pages<br>✅ Démo publique, 4 livrables + note PDF |
 
 ---
 
