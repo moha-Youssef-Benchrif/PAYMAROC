@@ -1,19 +1,309 @@
-# PayMaroc — Maîtrise des risques d'une fintech en phase de croissance
+<!-- BANNIÈRE : remplacer par une image 1280×320 (fond blanc cassé #F4F2EC, texte noir #111) -->
+<p align="center">
+  <img src="assets/logo-horizontal.png" alt="PayMaroc : logo" width="320">
+  <br><br>
+  <!-- <img src="docs/banner.png" alt="Bannière PayMaroc" width="100%"> -->
+</p>
 
-Site interactif et tableau de bord (Sujet 04, Groupe G5, 5GF, EMSI Tanger). Cas fictif.
+<h1 align="center">PayMaroc · Risk Cockpit</h1>
 
-## Utilisation
-Ouvrir `index.html` dans un navigateur (aucun serveur ni dépendance). Pages : tableau de bord, cadrage, registre, cartographie P × G (simulateur de notes), acteurs–risques, gouvernance et RACI, COSO, incidents (simulateur de criticité + tableau de suivi), recommandations, rapport (L1, imprimable en PDF), note de décision (L4, 1 page A4), soutenance (L5, 12 diapositives + chrono 12 min), contrôle qualité.
+<p align="center">
+  <b>Un site interactif qui transforme l'analyse des risques d'une fintech en un raisonnement que l'on peut manipuler, vérifier et défendre.</b>
+</p>
 
-## Livrables
-- L1 Rapport : page `#/rapport` → Imprimer / PDF, ou Word : `downloads/Livrable1_Rapport_PayMaroc_G5.docx` (régénéré par `node tools/export_docx.js /tmp/docx_build && python3 tools/make_docx.py /tmp/docx_build`, nécessite Playwright et python-docx)
-- L2 Classeur Excel : `downloads/Livrable2_Registre_Risques_PayMaroc_G5.xlsx`
-- L3 Matrice des responsabilités : page `#/gouv` (RACI, schémas actuel/cible), `#/acteurs` (carte acteurs–risques)
-- L4 Note de décision : `#/note` ou Word : `downloads/Livrable4_Note_de_decision_PayMaroc_G5.docx` (régénéré par `node tools/export_note.js /tmp/note_build && python3 tools/make_note_docx.py /tmp/note_build`)
-- L5 Présentation : `#/soutenance` ou PowerPoint : `downloads/Livrable5_Presentation_PayMaroc_G5.pptx` (régénéré par `node tools/export_pptx.js /tmp/pptx_build && python3 tools/make_pptx.py /tmp/pptx_build`, nécessite python-pptx)
+<p align="center">
+  <a href="https://yussefnegotiumx-stack.github.io/paymaroc/"><img alt="Démo" src="https://img.shields.io/badge/d%C3%A9mo-GitHub%20Pages-111111?style=flat-square&labelColor=F4F2EC&color=111111"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-%C3%A0%20d%C3%A9finir-111111?style=flat-square&labelColor=F4F2EC">
+  <img alt="Licence" src="https://img.shields.io/badge/licence-%C3%A0%20d%C3%A9finir-111111?style=flat-square&labelColor=F4F2EC">
+  <img alt="Runtime" src="https://img.shields.io/badge/runtime-0%20d%C3%A9pendance-111111?style=flat-square&labelColor=F4F2EC">
+  <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS%20%C2%B7%20SVG-111111?style=flat-square&labelColor=F4F2EC">
+  <img alt="Outillage" src="https://img.shields.io/badge/outillage-Python%20%C2%B7%20Node%20%C2%B7%20Playwright-111111?style=flat-square&labelColor=F4F2EC">
+  <img alt="Cas" src="https://img.shields.io/badge/cas-fictif-111111?style=flat-square&labelColor=F4F2EC">
+</p>
 
-## Source unique
-`data/paymaroc.json` alimente tout. Après modification : `python3 tools/build.py` (régénère `assets/data.js` et le classeur Excel, et vérifie la cohérence).
+> [!NOTE]
+> **Pas de badge « build » volontairement.** Le dépôt n'a pas de pipeline d'intégration continue : afficher un badge de build serait trompeur. Les contrôles sont exécutés localement (voir [Qualité](#-qualité-et-tests)). Les badges *version* et *licence* sont à renseigner par l'équipe.
 
-## Publication (GitHub Pages)
-Le site est statique : racine du dépôt, branche `main`. Dans Settings → Pages, choisir « Deploy from a branch », branche `main`, dossier `/ (root)`. Adresse : `https://<compte>.github.io/<nom-du-dépôt>/`. Un dépôt privé exige une offre GitHub payante ; sinon le dépôt doit être public.
+---
+
+## Sommaire
+
+1. [Problématique et solution](#-problématique-et-solution)
+2. [Aperçu du produit](#-aperçu-du-produit)
+3. [Processus de conception](#-processus-de-conception-design-workflow)
+4. [Pipeline de données](#-pipeline-de-données)
+5. [Stack technologique et dataviz](#-stack-technologique-et-dataviz)
+6. [Tableau récapitulatif des méthodes](#-tableau-récapitulatif-des-méthodes)
+7. [Quickstart](#-quickstart)
+8. [Qualité et tests](#-qualité-et-tests)
+9. [Structure du dépôt](#-structure-du-dépôt)
+10. [Limites et feuille de route](#-limites-et-feuille-de-route)
+
+---
+
+## ◼ Problématique et solution
+
+**Le cas.** *PayMaroc* est une fintech de paiement mobile **fictive** en forte croissance (sujet 04, EMSI Tanger, Génie Financier 5GF, groupe G5). Six indices du cas montrent que la croissance dépasse ses contrôles : opérations annulées, dépendance à un prestataire unique, incidents documentés de façon hétérogène, incidents sans criticité, rôles flous, priorité au déploiement rapide.
+
+**Le problème.** Une analyse de risques livrée en documents statiques est difficile à vérifier : on ne voit pas d'où vient un score, qui est responsable de quoi, ni l'effet d'une action. Les chiffres se contredisent dès que l'on modifie un fichier sans mettre à jour les autres.
+
+**La solution.** Un site statique dont **toutes les pages lisent une source de données unique**. On peut y modifier une cotation, simuler un plan d'action, classer un incident, remonter de chaque chiffre à l'indice du cas qui le justifie. Les livrables (Excel, Word, PowerPoint, PDF) sont fabriqués à partir de la même source : ils ne peuvent pas se contredire.
+
+| Sans le projet | Avec le projet |
+|---|---|
+| Scores figés dans un tableau | Scores recalculés à chaque changement de P ou G |
+| Origine des chiffres floue | Traçabilité indice → risque → recommandation |
+| Documents désynchronisés | Une source, cinq formats |
+| Hypothèses mélangées aux faits | Étiquettes **fait du cas / inférence / hypothèse** |
+
+> [!IMPORTANT]
+> Le score **P × G** est une règle de classement **pédagogique** et qualitative. Ce n'est ni une probabilité statistique, ni une perte attendue, ni une mesure financière. Le périmètre est celui du cours (COSO 2013, identification, typologie, cartographie qualitative, gouvernance) : ni VaR, ni PD/LGD, ni ALM, ni référentiel AMMC.
+
+---
+
+## ◼ Aperçu du produit
+
+17 pages réparties en quatre familles, reliées par un fil rouge : **6 indices → 11 risques → 5 lacunes COSO → 7 recommandations → 7 indicateurs**.
+
+| Famille | Pages |
+|---|---|
+| **Pilotage** | Tableau de bord |
+| **Analyse** | Cadrage et hypothèses · Registre · Cartographie P × G · Acteurs et conflits · Gouvernance et RACI · Diagnostic COSO · Incidents · Recommandations |
+| **Méthode** | Transparence · Entraînement |
+| **Livrables** | Classeur Excel · Rapport · Note de décision · Soutenance · Grille de notation · Contrôle qualité |
+
+**Interactions clés**
+
+- [x] Simulateur de cotation : curseurs P et G, recalcul global
+- [x] Simulateur de plan d'action : cocher des recommandations, voir l'effet sur les cotations (illustration qualitative)
+- [x] Simulateur de classification d'incident : criticité C1 à C4 = maximum de quatre dimensions
+- [x] Mode transparence : d'où vient chaque chiffre
+- [x] Entraînement : fiches de révision et jury simulé
+- [x] Recherche (`Ctrl K`), mode clair / sombre, affichage mobile
+
+---
+
+## ◼ Processus de conception (Design Workflow)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#F4F2EC','primaryTextColor':'#111111','primaryBorderColor':'#111111','lineColor':'#111111','secondaryColor':'#E6E3DA','tertiaryColor':'#FFFFFF'}}}%%
+flowchart LR
+    A["① Recherche<br/>consigne, grille de notation,<br/>6 indices du cas"] --> B["② Wireframing<br/>structure des pages<br/>et parcours"]
+    B --> C["③ Architecture<br/>de l'information<br/>17 pages · 4 familles · fil rouge"]
+    C --> D["④ Prototypage<br/>HTML / CSS<br/>thème clair + sombre"]
+    D --> E["⑤ Intégration dataviz<br/>SVG natif généré<br/>depuis la source unique"]
+    E --> F["⑥ Tests<br/>contrôles de cohérence,<br/>Playwright, mobile"]
+    F -. "itération" .-> B
+    F --> G(["Publication<br/>GitHub Pages"])
+
+    classDef step fill:#F4F2EC,stroke:#111111,stroke-width:2px,color:#111111;
+    classDef strong fill:#111111,stroke:#111111,stroke-width:2px,color:#F4F2EC;
+    classDef mid fill:#D9D6CC,stroke:#111111,stroke-width:1.5px,color:#111111;
+    class A,B,C step;
+    class D,E mid;
+    class F,G strong;
+```
+
+> [!NOTE]
+> **Honnêteté méthodologique.** Il n'y a pas eu d'étude utilisateur au sens strict : les « utilisateurs » sont la professeure et le jury, et la « recherche » est l'analyse de la consigne, de la grille de notation et des six indices du cas. Aucun test d'utilisabilité avec des personnes n'a été mené (voir [Limites](#-limites-et-feuille-de-route)).
+
+**Les six étapes, expliquées**
+
+1. **Recherche.** Lire la consigne, extraire ce qui est *donné* (6 indices) de ce qui est *ajouté* (hypothèses H01 à H13), fixer le périmètre autorisé.
+2. **Wireframing.** Décider, page par page, quelle question l'utilisateur se pose et quelle réponse il doit voir en premier.
+3. **Architecture de l'information.** Ordonner les pages selon le raisonnement du cours : risque → lacune COSO → action → responsable → indicateur. Un bandeau « fil rouge » rappelle la chaîne en permanence.
+4. **Prototypage.** Construire directement en HTML/CSS : thème clair et sombre, responsive, transitions sobres, un écran de démarrage immédiat.
+5. **Intégration dataviz.** Générer les graphiques en **SVG natif** depuis les données : matrice P × G, radar COSO, diagramme acteurs–risques, schémas de gouvernance.
+6. **Tests.** Contrôles de cohérence à la fabrication, scripts Playwright (erreurs de console, captures), vérification de la mise en page mobile.
+
+---
+
+## ◼ Pipeline de données
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#F4F2EC','primaryTextColor':'#111111','primaryBorderColor':'#111111','lineColor':'#111111'}}}%%
+flowchart TD
+    S[("data/paymaroc.json<br/>source unique de vérité")]:::src
+    S --> V{"tools/build.py<br/>contrôles de cohérence"}:::gate
+    V -- "règle violée" --> X(["Arrêt de la fabrication"]):::stop
+    V -- "OK" --> D["assets/data.js<br/>window.PM"]:::step
+    V -- "OK" --> XL["Classeur Excel<br/>openpyxl · formules"]:::out
+    D --> R["Rendu côté navigateur<br/>views.js · ui.js · transp.js"]:::step
+    R --> C1["Matrice P × G<br/>SVG natif"]:::viz
+    R --> C2["Radar COSO<br/>SVG natif"]:::viz
+    R --> C3["Carte acteurs–risques<br/>SVG natif"]:::viz
+    R --> C4["Barres de levier et de simulation<br/>HTML / CSS"]:::viz
+    C1 & C2 & C3 & C4 --> I(["Graphiques interactifs<br/>simulateurs · filtres · transparence"]):::end_
+    S --> DOC["Rapport, note, PowerPoint, PDF<br/>Playwright · python-docx · python-pptx"]:::out
+
+    classDef src fill:#111111,stroke:#111111,color:#F4F2EC,stroke-width:2px;
+    classDef gate fill:#FFFFFF,stroke:#111111,color:#111111,stroke-width:2.5px;
+    classDef stop fill:#FFFFFF,stroke:#111111,color:#111111,stroke-dasharray:4 3;
+    classDef step fill:#F4F2EC,stroke:#111111,color:#111111,stroke-width:1.5px;
+    classDef viz fill:#D9D6CC,stroke:#111111,color:#111111,stroke-width:1.5px;
+    classDef out fill:#E6E3DA,stroke:#555555,color:#111111;
+    classDef end_ fill:#111111,stroke:#111111,color:#F4F2EC,stroke-width:2px;
+```
+
+**Contrôles exécutés par `tools/build.py` avant toute génération**
+
+- [x] un seul « A » et au moins un « R » par ligne de la matrice RACI
+- [x] chaque recommandation vise des risques existants
+- [x] chaque risque est couvert par au moins une recommandation
+- [x] au moins 8 risques et 5 recommandations
+
+> [!TIP]
+> Pour modifier une cotation, un responsable ou une hypothèse, éditez **uniquement** `data/paymaroc.json`, puis relancez `python3 tools/build.py`. Ne modifiez jamais `assets/data.js` à la main : il est généré.
+
+---
+
+## ◼ Stack technologique et dataviz
+
+**Principe directeur : zéro dépendance au runtime.** Le site est un ensemble de fichiers statiques : il s'ouvre dans un navigateur, sans serveur ni installation, et s'héberge tel quel sur GitHub Pages.
+
+| Technologie | Statut dans ce projet | Rôle | Pourquoi ce choix |
+|---|---|---|---|
+| **SVG natif** | ✅ Utilisé | Matrice P × G, radar COSO, carte acteurs–risques, schémas de gouvernance | Vectoriel net à toute taille, thémable en CSS (clair/sombre), accessible, aucune bibliothèque à charger |
+| **HTML / CSS** (variables CSS) | ✅ Utilisé | Interface, thèmes clair et sombre, responsive, barres et tuiles | Léger, lisible, thème piloté par des variables |
+| **JavaScript** (sans framework) | ✅ Utilisé | Routage par ancres, calculs de score, simulateurs, filtres | Démarrage rapide ; pas d'étape de build côté client |
+| **Mermaid.js** | ✅ Dans ce README | Diagrammes de processus et de flux, rendus nativement par GitHub | Diagrammes versionnés avec le code, sans image externe |
+| **Python** (`openpyxl`, `python-docx`, `python-pptx`) | ✅ Utilisé | Fabrication d'Excel (formules, graphiques), Word, PowerPoint | Génération reproductible depuis la source unique |
+| **Node + Playwright** | ✅ Utilisé | Captures, export des pages en PDF et Word, tests de fumée | Rendu réel d'un navigateur |
+| **esbuild** | ✅ Utilisé | Regroupement et minification des scripts et styles pour la publication | Très rapide, sortie compacte |
+| **D3.js** | ⚪ Non utilisé | — | Pertinent pour des graphiques sur mesure à grande échelle ; ici le SVG généré directement suffit |
+| **ECharts** | ⚪ Non utilisé | — | Idéal pour de gros volumes de données ; le jeu de données est petit (11 risques) |
+| **Recharts** | ⚪ Non utilisé | — | Exige React ; le projet n'en utilise pas |
+| **Tailwind CSS** | ⚪ Non utilisé | — | Les styles sont écrits en CSS avec variables ; Tailwind est une option si le projet adopte un framework |
+
+> [!NOTE]
+> Les quatre dernières lignes (D3, ECharts, Recharts, Tailwind) sont listées comme **options évaluées**, pas comme dépendances : le projet ne les utilise pas. Les afficher comme utilisées serait inexact.
+
+**Performance (publication)**
+
+- scripts du cœur regroupés et minifiés ; styles minifiés et intégrés au HTML
+- pages lourdes (rapport, entraînement, aperçu Excel) chargées à la demande
+- polices non bloquantes, police système au départ, écran de démarrage immédiat
+
+> [!TIP]
+> Temps de chargement mesurés : **à compléter** (aucune mesure n'a été enregistrée).
+
+---
+
+## ◼ Tableau récapitulatif des méthodes
+
+| Étape / Méthode | Objectif UI/UX | Outil / Technologie | Résultat attendu |
+|---|---|---|---|
+| Analyse de la consigne et des indices | Comprendre ce que le lecteur doit pouvoir vérifier | Lecture du livret, grille de notation | Périmètre, liste de faits et d'hypothèses |
+| Modèle de données unique | Éviter toute contradiction entre pages et documents | `data/paymaroc.json` | Une seule source pour 5 formats |
+| Contrôles de cohérence | Empêcher qu'une incohérence atteigne l'interface | `tools/build.py` | Fabrication stoppée si une règle est violée |
+| Architecture de l'information | Guider par le raisonnement du cours | 17 pages, 4 familles, bandeau fil rouge | Parcours clair, sans perte de repère |
+| Matrice de cotation | Voir où se concentrent les risques | SVG / HTML généré, couleurs sémantiques | Lecture immédiate du niveau |
+| Simulateurs | Rendre l'analyse manipulable devant un jury | JavaScript, recalcul global | Réponse instantanée à « et si ? » |
+| Mode transparence | Rendre la source de chaque chiffre visible | `assets/transp.js`, étiquettes fait / inférence / hypothèse | Chiffres sourcés |
+| Thème clair / sombre | Lisibilité et confort | Variables CSS | Contraste maîtrisé dans les deux thèmes |
+| Performance | Chargement rapide, démarrage immédiat | esbuild, chargement à la demande | Site léger |
+| Tests | Détecter erreurs et régressions | Playwright, contrôle qualité intégré | Zéro erreur de console sur les pages testées |
+| Publication | Partager sans rien installer | `tools/build_pages.py`, GitHub Pages | Démo publique, 4 livrables + note PDF |
+
+---
+
+## ◼ Quickstart
+
+**Prérequis.** Un navigateur moderne suffit pour *utiliser* le site. Pour *régénérer* les données et les livrables : Python 3, Node.js, et les paquets ci-dessous.
+
+```bash
+# 1) Récupérer le projet
+git clone https://github.com/yussefnegotiumx-stack/paymaroc-source.git
+cd paymaroc-source
+
+# 2) Utiliser le site (aucun serveur requis)
+open index.html            # macOS · Linux : xdg-open index.html · Windows : start index.html
+
+# 3) Ou le servir en local
+python3 -m http.server 8080  # puis http://localhost:8080
+```
+
+```bash
+# Régénérer après modification de data/paymaroc.json
+pip install openpyxl python-docx python-pptx
+python3 tools/build.py        # contrôles + assets/data.js + classeur Excel
+
+# Préparer la version publiable (scripts minifiés, 4 livrables + note PDF)
+python3 tools/build_pages.py  # télécharge esbuild au besoin (npm)
+
+# Tests de fumée (nécessite Playwright)
+npm i playwright && npx playwright install chromium
+node tools/test_features.js
+```
+
+> [!WARNING]
+> Le dépôt privé `paymaroc-source` contient les sources et les documents de travail. Le dépôt public `paymaroc` ne contient que la version optimisée. Si l'adresse du dépôt change, mettez à jour votre remote : `git remote set-url origin <nouvelle-url>`.
+
+**Livrables et leur régénération**
+
+| Livrable | Emplacement | Régénération |
+|---|---|---|
+| L1 Rapport | `#/rapport` · Word dans `downloads/` | `node tools/export_docx.js` puis `python3 tools/make_docx.py` |
+| L2 Classeur Excel | `downloads/Livrable2_…xlsx` | `python3 tools/build.py` |
+| L3 Responsabilités | `#/gouv`, `#/acteurs` | page du site |
+| L4 Note de décision | `#/note` · Word et PDF | `node tools/export_note.js` puis `python3 tools/make_note_docx.py` |
+| L5 Présentation | `#/soutenance` · PowerPoint | `node tools/export_pptx.js` puis `python3 tools/make_pptx.py` |
+
+---
+
+## ◼ Qualité et tests
+
+- [x] **10 vérifications automatiques** affichées dans la page *Contrôle qualité* (calculées sur les données)
+- [x] contrôles de cohérence à la fabrication (`tools/build.py`)
+- [x] scripts Playwright : ouverture des pages, erreurs de console, captures d'écran
+- [x] comparaison site / classeur Excel, résultat par résultat
+- [x] correction des débordements sur mobile
+- [ ] intégration continue (CI) : **non en place**
+- [ ] tests d'utilisabilité avec des utilisateurs : **non réalisés**
+- [ ] mesures de performance chiffrées : **à compléter**
+
+---
+
+## ◼ Structure du dépôt
+
+```text
+.
+├── index.html              # page unique (navigation par ancres #/page)
+├── assets/                 # scripts, styles, logos
+│   ├── data.js             # GÉNÉRÉ depuis data/paymaroc.json
+│   ├── lib.js · views.js · transp.js · ui.js · main.js   # cœur (chargé au démarrage)
+│   └── report.js · train.js · excelview.js               # chargés à la demande
+├── data/paymaroc.json      # source unique de vérité
+├── downloads/              # livrables (Word, Excel, PowerPoint, PDF)
+├── tools/                  # fabrication, export, tests
+├── site-publiable/         # sortie optimisée pour GitHub Pages
+└── README.md
+```
+
+---
+
+## ◼ Limites et feuille de route
+
+> [!CAUTION]
+> **Cas fictif.** Aucune donnée réelle de PayMaroc. Les chiffres ajoutés (effectifs, volumes, délais) sont des **hypothèses numérotées H01 à H13**, à valider avec la professeure. Les simulations sont qualitatives, pas des prévisions.
+
+**Limites connues**
+
+- cotation P × G subjective, à débattre ;
+- couverture des tests non exhaustive ;
+- charte du **site** : thème vert et ambre (accent de marque) ; la charte noir / blanc cassé s'applique à ce README et aux diagrammes.
+
+**Feuille de route (propositions)**
+
+- [ ] valider les hypothèses H01 à H13 avec la professeure
+- [ ] ajouter une intégration continue (build + tests de fumée) et un vrai badge de build
+- [ ] mesurer et documenter les performances
+- [ ] choisir et ajouter une licence
+- [ ] test d'utilisabilité avec 3 à 5 personnes
+
+---
+
+<p align="center">
+  <sub>Groupe G5 · BENCHRIF Mohamed Youssef · ABERCHAN Youssef<br>
+  Génie Financier 5GF · EMSI Tanger · Prof. Zenab Elmenzhi</sub>
+</p>
