@@ -35,7 +35,7 @@ if os.path.isdir(f'{root}/en/assets'):
     open(f'{out}/en/assets/extra.min.js', 'w', encoding='utf-8').write(minify_js([rd(f'{root}/en/assets/{f}') for f in EXTRA]))
     shutil.copy(f'{root}/en/assets/excel.js', f'{out}/en/assets/excel.js')
     page(f'{root}/en/index.html', f'{out}/en/index.html', 'Loading…')
-shutil.copy(f'{root}/LICENSE', f'{out}/LICENSE'); shutil.copy(f'{root}/tools/README_public.md', f'{out}/README.md'); shutil.copy(f'{root}/tools/README_public.en.md', f'{out}/README.en.md')  # README du dépôt public
+shutil.copy(f'{root}/LICENSE', f'{out}/LICENSE'); shutil.copy(f'{root}/tools/README_public.md', f'{out}/README.md'); shutil.copy(f'{root}/tools/README_public.en.md', f'{out}/README.en.md'); shutil.copy(f'{root}/tools/RESUME_public.md', f'{out}/RESUME.md')  # README du dépôt public
 zp = f'{root}/site-publiable.zip'
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for d, _, fs in os.walk(out):
