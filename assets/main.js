@@ -156,8 +156,36 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if ($('#deck').classList.contains('on')) { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); deckShow(dk.i + 1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) deckShow(dk.i - 1); if (e.key === 'Escape') deckClose(); }
-  else if (e.key === 'Escape') closeDrawer();
+  else if (e.key === 'Escape') { closeDrawer(); const sd = $('#side'); if (sd && sd.classList.contains('open')) { sd.classList.remove('open'); const mb = $('#menubtn'); if (mb) mb.focus(); } }
 });
+// Panneaux (fiche risque, aide, recherche) : le focus entre à l'ouverture, reste piégé dedans, et revient à l'élément d'origine à la fermeture (clavier uniquement)
+(() => {
+  let kb = false, last = null; const opener = {}, PAN = '#dbg,#help,#pal,#deck';
+  document.addEventListener('keydown', () => { kb = true; }, true);
+  document.addEventListener('mousedown', () => { kb = false; }, true);
+  document.addEventListener('focusin', e => { if (!e.target.closest(PAN)) last = e.target; });
+  new MutationObserver(ms => ms.forEach(m => {
+    const el = m.target; if (!['dbg', 'help', 'pal'].includes(el.id)) return;
+    const on = el.classList.contains('on'), was = el.id in opener;
+    if (on && !was) {
+      opener[el.id] = kb ? last : null;
+      if (el.id === 'dbg') { const d = $('#drawer'); d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); const h = d.querySelector('h2'); d.setAttribute('aria-label', h ? h.textContent : 'Détail'); (d.querySelector('[data-close]') || d).focus(); }
+      else if (el.id === 'help') { el.tabIndex = -1; el.focus(); }
+    } else if (!on && was) {
+      const o = opener[el.id]; delete opener[el.id];
+      if (o && document.contains(o) && !document.querySelector('#dbg.on,#help.on,#pal.on')) o.focus();
+    }
+  })).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const box = document.querySelector('#pal.on') || document.querySelector('#help.on') || document.querySelector('#dbg.on #drawer'); if (!box) return;
+    const f = [...box.querySelectorAll('a[href],button:not([disabled]),select,input,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null), a = document.activeElement;
+    if (!f.length) { e.preventDefault(); box.focus(); return; }
+    if (!box.contains(a)) { e.preventDefault(); f[0].focus(); }
+    else if (e.shiftKey && (a === f[0] || a === box)) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }, true);
+})();
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', () => {
   document.body.insertAdjacentHTML('beforeend', `<div class="drawer-bg" id="dbg"><aside class="drawer" id="drawer" onclick="event.stopPropagation()"></aside></div>
