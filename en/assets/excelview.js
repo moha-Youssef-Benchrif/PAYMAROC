@@ -7,13 +7,14 @@ function xlColor(sh, ci, e) { // zones P×G et OK/KO, comme les mises en forme c
 }
 function xlSheetTable(sh) {
   const cover = {}, span = {}; sh.merges.forEach(m => { const [a, b] = m.split(':'), c1 = a.charCodeAt(0) - 65, r1 = +a.slice(1) - 1, c2 = b.charCodeAt(0) - 65, r2 = +b.slice(1) - 1; span[r1 + ',' + c1] = [c2 - c1 + 1, r2 - r1 + 1]; for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) if (r !== r1 || c !== c1) cover[r + ',' + c] = 1; });
-  const nc = Math.max(...sh.rows.map(r => r.length)); let h = `<table class="xl"><colgroup>${sh.widths.slice(0, nc).map(w => `<col style="width:${Math.max(54, Math.min(w * 7, 420))}px">`).join('')}</colgroup><tbody>`;
+  const nc = Math.max(...sh.rows.map(r => r.length)); let h = `<table class="xl"><caption class="sr-only">${esc(sh.name)}</caption><colgroup>${sh.widths.slice(0, nc).map(w => `<col style="width:${Math.max(54, Math.min(w * 7, 420))}px">`).join('')}</colgroup><tbody>`;
   sh.rows.forEach((row, ri) => { row.forEach((e, ci) => { if (!e || cover[ri + ',' + ci] || span[ri + ',' + ci] || typeof e.v !== 'string' || e.bg === '1F6B45') return; const wch = (sh.widths[ci] || 9) * 1.05; if (e.v.length <= wch) return; let k = 1; while (ci + k < nc && !row[ci + k] && !cover[ri + ',' + (ci + k)]) { cover[ri + ',' + (ci + k)] = 1; k++; } if (k > 1) span[ri + ',' + ci] = [k, 1]; }); });
   sh.rows.forEach((row, ri) => { if (row.every(c => !c)) { h += '<tr class="xl-gap"><td colspan="' + nc + '"></td></tr>'; return; } h += '<tr>';
+    const hrow = row.filter(c => c && c.bg === '1F6B45').length >= 3;  // ligne d'en-têtes de colonnes
     for (let ci = 0; ci < nc; ci++) { if (cover[ri + ',' + ci]) continue; const e = row[ci], sp = span[ri + ',' + ci]; if (!e) { h += '<td class="xl-e"></td>'; continue; }
       const hd = e.bg === '1F6B45', z = xlColor(sh, ci, e); let v = e.v; const pct = sh.name === 'Plan' && ci === 12 && ri >= 4 && typeof v === 'number' && ri < 15; if (pct) v = Math.round(v * 100) + "%";
       const showF = EXV.f && e.f; const st = (!hd && !z && e.bg ? `background:#${e.bg};color:#17231d;` : '') + (typeof v === 'number' || (e.f && !showF && v != null && String(v).length < 8) ? 'text-align:center;' : '');
-      h += `<td class="${hd ? 'xl-h' : ''} ${z} ${e.f ? 'xl-f' : ''} ${e.b ? 'xl-b' : ''}" style="${st}" ${sp ? `colspan="${sp[0]}" rowspan="${sp[1]}"` : ''} ${e.f ? `title="${esc(e.f)}"` : ''}>${showF ? `<code>${esc(e.f)}</code>` : esc(v ?? '')}</td>`; }
+      const tg = hd && hrow ? 'th' : 'td'; h += `<${tg}${tg === 'th' ? ' scope="col"' : ''} class="${hd ? 'xl-h' : ''} ${z} ${e.f ? 'xl-f' : ''} ${e.b ? 'xl-b' : ''}" style="${st}" ${sp ? `colspan="${sp[0]}" rowspan="${sp[1]}"` : ''} ${e.f ? `title="${esc(e.f)}"` : ''}>${showF ? `<code>${esc(e.f)}</code>` : esc(v ?? '')}</${tg}>`; }
     h += '</tr>'; });
   return h + '</tbody></table>';
 }
