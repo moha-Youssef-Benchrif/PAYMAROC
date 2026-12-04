@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://yussefnegotiumx-stack.github.io/PAYMAROC/en/"><img alt="Demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-636c76?style=flat-square&labelColor=F4F2EC&color=636c76"></a>
+  <a href="https://moha-youssef-benchrif.github.io/PAYMAROC/en/"><img alt="Demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-636c76?style=flat-square&labelColor=F4F2EC&color=636c76"></a>
   <img alt="Version" src="https://img.shields.io/badge/version-tbd-636c76?style=flat-square&labelColor=F4F2EC">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-636c76?style=flat-square&labelColor=F4F2EC"></a>
   <img alt="Runtime" src="https://img.shields.io/badge/runtime-0%20dependencies-636c76?style=flat-square&labelColor=F4F2EC">
@@ -223,7 +223,7 @@ flowchart TD
 
 ```bash
 # 1) Get the project
-git clone https://github.com/yussefnegotiumx-stack/PAYMAROC.git
+git clone https://github.com/moha-Youssef-Benchrif/PAYMAROC.git
 cd PAYMAROC
 
 # 2) Use the site (no server needed)

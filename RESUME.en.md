@@ -28,7 +28,7 @@ Result: 4 high risks out of 11 (R01 and R04 on top, score 20); with the full pla
 | **Slideshows (8 and 5 slides)**<br>📄 PowerPoint<br>FR ✔ · EN ✔ |
 | **Visual guides (25 and 8 pages)**<br>📄 PDF<br>FR ✔ · EN ✔ |
 
-Single repository (sources + site) · Demo: <https://yussefnegotiumx-stack.github.io/PAYMAROC/en/> · download buttons on the dashboard (guides) and the Defense page (slideshows).
+Single repository (sources + site) · Demo: <https://moha-youssef-benchrif.github.io/PAYMAROC/en/> · download buttons on the dashboard (guides) and the Defense page (slideshows).
 
 ## Rebuild
 ```bash

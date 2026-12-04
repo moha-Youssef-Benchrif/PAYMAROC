@@ -28,7 +28,7 @@ Résultat : 4 risques élevés sur 11 (R01 et R04 en tête, score 20) ; avec le 
 | **Diaporamas (8 et 5 diapos)**<br>📄 PowerPoint<br>FR ✔ · EN ✔ |
 | **Guides visuels (25 et 8 pages)**<br>📄 PDF<br>FR ✔ · EN ✔ |
 
-Dépôt unique (sources + site) · Démo : <https://yussefnegotiumx-stack.github.io/PAYMAROC/> · boutons de téléchargement sur le tableau de bord (guides) et la page Soutenance (diaporamas).
+Dépôt unique (sources + site) · Démo : <https://moha-youssef-benchrif.github.io/PAYMAROC/> · boutons de téléchargement sur le tableau de bord (guides) et la page Soutenance (diaporamas).
 
 ## Reconstruire
 ```bash
