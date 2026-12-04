@@ -218,7 +218,7 @@ function a11y() {
   document.querySelectorAll('#view table').forEach(tb => {
     if (!tb.caption && !tb.hasAttribute('aria-label') && !tb.hasAttribute('aria-labelledby')) {
       let h = null; heads.forEach(x => { if (x.compareDocumentPosition(tb) & 4) h = x; });
-      const tx = h && h.textContent.trim().replace(/\s+/g, ' ').slice(0, 90); if (tx) tb.setAttribute('aria-label', tx);
+      const tx = h && h.textContent.trim().replace(/\s+/g, ' ').slice(0, 90); tb.setAttribute('aria-label', tx || "General information");
     }
     tb.querySelectorAll('th:not([scope])').forEach(th => th.setAttribute('scope', th.closest('thead') || !th.parentElement.querySelector('td') ? 'col' : 'row'));
   });
