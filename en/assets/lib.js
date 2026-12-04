@@ -81,7 +81,9 @@ const GE = {
   ['PRO', 'GATE', "requests", 'good', null, [0, -34]], ['GATE', 'TEC', "authorises", 'good'], ['CIN', 'GATE', "risk opinion", 'good dash'], ['CLI', 'SUP', "reports", ''], ['SUP', 'REGI', "reports", 'good', null, [4, -34]], ['REGI', 'OPS', "classifies C1–C4", 'good', null, [-6, -34]],
   ['CIN', 'REGI', "owner", 'good dash', [430, 345]], ['TEC', 'PRE', "SLA, quarterly review", 'good'], ['OPS', 'BAN', "daily reconciliation", 'good'], ['REGI', 'REG', "C1 notification", 'good dash']]
 };
+let _govN = 0;
 function govSvg(mode) {
+  const uid = ++_govN;
   const hw = n => (n[5] || 128) / 2, hh = 24;
   const ids = Object.keys(GN).filter(k => mode === 'target' || GN[k][4] !== 'new');
   const clip = (n, tx, ty) => { const [x, y] = n, w = hw(n), dx = tx - x, dy = ty - y; if (!dx && !dy) return [x, y]; const t = Math.min(dx ? w / Math.abs(dx) : 1e9, dy ? hh / Math.abs(dy) : 1e9); return [x + dx * t, y + dy * t]; };
@@ -92,11 +94,11 @@ function govSvg(mode) {
     const kind = cls.includes('bad') ? 'bad' : cls.includes('good') ? 'good' : 'n';
     const d = c ? `M${p0} Q${c} ${p1}` : `M${p0} L${p1}`;
     const mx = c ? .25 * p0[0] + .5 * c[0] + .25 * p1[0] : (p0[0] + p1[0]) / 2, my = c ? .25 * p0[1] + .5 * c[1] + .25 * p1[1] : (p0[1] + p1[1]) / 2;
-    e += `<path class="edge ${cls}" d="${d}" marker-end="url(#ar-${kind})"/>`;
+    e += `<path class="edge ${cls}" d="${d}" marker-end="url(#ar-${kind}-${uid})"/>`;
     if (lab) e += `<text class="elab ${kind}" x="${mx + (off ? off[0] : 0)}" y="${my + (off ? off[1] : 0) - 4}">${lab}</text>`;
   });
   const nodes = ids.map(k => { const [x, y, t, s, f, w] = GN[k]; const ww = w || 128; return `<g class="node ${f || ''}"><rect x="${x - ww / 2}" y="${y - hh}" width="${ww}" height="${hh * 2}" rx="9"/><text x="${x}" y="${y + (s ? -2 : 4)}">${t}</text>${s ? `<text class="s" x="${x}" y="${y + 13}">${s}</text>` : ''}</g>`; }).join('');
-  const mk = (id, col) => `<marker id="ar-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+  const mk = (id, col) => `<marker id="ar-${id}-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
   return `<svg class="dia" viewBox="0 0 960 460" role="img" aria-label="Schéma de gouvernance ${mode === 'now' ? "current" : "target"}"><defs>${mk('n', 'var(--ink2)')}${mk('bad', 'var(--hi)')}${mk('good', 'var(--brand)')}</defs>${e}${nodes}</svg>`;
 }
 /* Carte acteurs–risques */

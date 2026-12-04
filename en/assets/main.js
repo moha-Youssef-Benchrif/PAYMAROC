@@ -57,7 +57,7 @@ function render() {
   if (!doc) h = thread(cur) + h;
   $('#view').innerHTML = h; S.mode = keepMode;
   markWide();
-  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === cur)); movePill();
+  $$('#nav a').forEach(a => { const on = a.dataset.n === cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); movePill();
   $('#m-now').setAttribute('aria-pressed', S.mode === 'now'); $('#m-tgt').setAttribute('aria-pressed', S.mode === 'target'); $('#m-plan').setAttribute('aria-pressed', S.mode === 'plan'); $('#tr-toggle').setAttribute('aria-pressed', S.tr);
   $('#ovflag').textContent = hasOv() ? "⚠ Ratings modified by simulation" : '';
   document.title = `${TITLES[cur]} — PayMaroc · Risk management (G5)`;
@@ -169,7 +169,7 @@ document.addEventListener('keydown', e => {
     const on = el.classList.contains('on'), was = el.id in opener;
     if (on && !was) {
       opener[el.id] = kb ? last : null;
-      if (el.id === 'dbg') { const d = $('#drawer'); d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); const h = d.querySelector('h2'); d.setAttribute('aria-label', h ? h.textContent : "Detail"); (d.querySelector('[data-close]') || d).focus(); }
+      if (el.id === 'dbg') { const d = $('#drawer'); d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); const h = d.querySelector('h2'); d.setAttribute('aria-label', h ? h.textContent : "Detail"); const cb = d.querySelector('[data-close]'); if (cb) cb.setAttribute('aria-label', "Close"); (cb || d).focus(); }
       else if (el.id === 'help') { el.tabIndex = -1; el.focus(); }
     } else if (!on && was) {
       const o = opener[el.id]; delete opener[el.id];
@@ -177,6 +177,7 @@ document.addEventListener('keydown', e => {
     }
   })).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
   document.addEventListener('keydown', e => {
+    const rb = e.target.closest && e.target.closest('[data-risk][role=button]'); if (rb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rb.click(); return; }
     if (e.key !== 'Tab') return;
     const box = document.querySelector('#pal.on') || document.querySelector('#help.on') || document.querySelector('#dbg.on #drawer'); if (!box) return;
     const f = [...box.querySelectorAll('a[href],button:not([disabled]),select,input,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null), a = document.activeElement;
@@ -198,12 +199,31 @@ window.addEventListener('DOMContentLoaded', () => {
 // tables larges : ombre sur le bord + indication « faire défiler » tant qu'on n'a pas fait défiler
 // Accessibilité : niveaux de titres cohérents, noms des listes de statut, zones défilantes atteignables au clavier
 function a11y() {
-  let prev = 0;
-  document.querySelectorAll('#view h1,#view h2,#view h3,#view h4').forEach(h => {
-    const l = +h.tagName[1], want = prev === 0 ? 1 : Math.min(l, prev + 1);
-    if (want !== l) h.setAttribute('aria-level', want); else h.removeAttribute('aria-level');
+  let lv = $('#live'); if (!lv) { document.body.insertAdjacentHTML('beforeend', '<div id="live" class="sr-only" role="status" aria-live="polite"></div>'); lv = $('#live'); }
+  if (lv.dataset.cur !== cur) { lv.dataset.cur = cur; lv.textContent = document.title.split(' — ')[0]; }
+  const hs = [...document.querySelectorAll('#view h1,#view h2,#view h3,#view h4')], multi = hs.filter(h => h.tagName === 'H1').length > 1; let prev = 0, seen1 = false;
+  hs.forEach(h => {
+    let l = +h.tagName[1]; if (multi && seen1) l = Math.min(l + 1, 6); if (h.tagName === 'H1') seen1 = true;
+    const want = prev === 0 ? 1 : Math.min(l, prev + 1);
+    if (want !== +h.tagName[1]) h.setAttribute('aria-level', want); else h.removeAttribute('aria-level');
     prev = want;
   });
+  document.querySelectorAll('#nav a').forEach(a => { if (a.classList.contains('on')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const nv = $('#nav'); if (nv && !nv.hasAttribute('aria-label')) nv.setAttribute('aria-label', "Main navigation");
+  const dp = $('#dprev'), dn = $('#dnext'); if (dp) dp.setAttribute('aria-label', "Previous slide"); if (dn) dn.setAttribute('aria-label', "Next slide");
+  // glyphes décoratifs (◐ ⌕ ▶ ⬇ …) masqués aux lecteurs d'écran
+  document.querySelectorAll('#app button,#view button,#view a,#deck button').forEach(b => { const n = b.firstChild; if (n && n.nodeType === 3 && /^[◌◐⌕▶⬇↺✘✔⏱🖨☰✕]\s/u.test(n.textContent)) { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = n.textContent[0]; n.textContent = n.textContent.slice(1); b.insertBefore(s, n); } });
+  // tableaux : nom (dernier titre qui précède) et portée des en-têtes
+  const heads = [...document.querySelectorAll('#view h1,#view h2,#view h3,#view h4,#view .sec')];
+  document.querySelectorAll('#view table').forEach(tb => {
+    if (!tb.caption && !tb.hasAttribute('aria-label') && !tb.hasAttribute('aria-labelledby')) {
+      let h = null; heads.forEach(x => { if (x.compareDocumentPosition(tb) & 4) h = x; });
+      const tx = h && h.textContent.trim().replace(/\s+/g, ' ').slice(0, 90); if (tx) tb.setAttribute('aria-label', tx);
+    }
+    tb.querySelectorAll('th:not([scope])').forEach(th => th.setAttribute('scope', th.closest('thead') || !th.parentElement.querySelector('td') ? 'col' : 'row'));
+  });
+  // éléments cliquables sans équivalent clavier : barres du tableau de bord
+  document.querySelectorAll('#view [data-risk]').forEach(e => { if (!e.matches('button,a,select,input,[tabindex]') && !e.closest('button,a') && !e.querySelector('button,a,[tabindex],[data-risk]')) { e.tabIndex = 0; e.setAttribute('role', 'button'); if (!e.hasAttribute('aria-label')) e.setAttribute('aria-label', (e.title || e.textContent).trim().replace(/\s+/g, ' ').slice(0, 120)); } });
   document.querySelectorAll('#view select[data-st]').forEach(s => { const r = s.closest('tr'); s.setAttribute('aria-label', "Incident status " + (r ? r.cells[0].textContent.trim() : '')); });
   const zs = document.querySelectorAll('#view .tw,#view .xlbox,#view pre.raw'); let zn = 0;
   zs.forEach(w => {
