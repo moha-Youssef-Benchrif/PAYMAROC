@@ -42,17 +42,18 @@ def manifest(lang, base, name, desc):
                        'theme_color': '#1f6b45', 'background_color': '#f5f7f6', 'categories': ['education', 'finance'], 'icons': icons}, ensure_ascii=False, indent=2)
 open(f'{out}/manifest.webmanifest', 'w', encoding='utf-8').write(manifest('fr', '', 'PayMaroc — Maîtrise des risques', "Site interactif : maîtrise des risques d'une fintech en phase de croissance (cas fictif)."))
 
-# service worker : met le site en cache (HTML, scripts, styles, images) pour l'usage hors connexion ; pas les téléchargements
+# service worker : met le site en cache (HTML, scripts, styles, images) pour l'usage hors connexion ; téléchargements : seuls les petits fichiers (≤ 150 Ko) sont mis en cache
 files = sorted(os.path.relpath(os.path.join(d, f), out).replace(os.sep, '/') for d, _, fs in os.walk(out) for f in fs if not os.path.relpath(os.path.join(d, f), out).startswith('downloads/') and f not in ('sw.js', '.nojekyll'))
-version = hashlib.sha1(b''.join(rd(f'{out}/{f}').encode() if f.endswith(('.js', '.html', '.css', '.svg')) else open(f'{out}/{f}', 'rb').read() for f in files)).hexdigest()[:10]
-precache = ['./'] + files
+small = sorted('downloads/' + f for f in os.listdir(f'{out}/downloads') if os.path.getsize(f'{out}/downloads/{f}') <= 150 * 1024)
+version = hashlib.sha1(b''.join(rd(f'{out}/{f}').encode() if f.endswith(('.js', '.html', '.css', '.svg')) else open(f'{out}/{f}', 'rb').read() for f in files + small)).hexdigest()[:10]
+precache = ['./'] + files + small
 open(f'{out}/sw.js', 'w', encoding='utf-8').write(f"""// Généré par tools/build_pages.py — ne pas modifier à la main.
 const CACHE = 'paymaroc-{version}', FILES = {json.dumps(precache)};
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {{ cache: 'reload' }})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('paymaroc-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {{
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/downloads/')) return;   // téléchargements : réseau seulement
+  if (r.method !== 'GET' || u.origin !== location.origin || (u.pathname.includes('/downloads/') && !FILES.some(f => u.pathname.endsWith('/' + f)))) return;   // gros téléchargements : réseau seulement
   e.respondWith(caches.open(CACHE).then(c => c.match(r, {{ ignoreSearch: true }}).then(hit => hit || fetch(r).catch(() => r.mode === 'navigate' ? c.match('./') : Response.error()))));
 }});
 """)
