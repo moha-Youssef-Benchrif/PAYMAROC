@@ -131,7 +131,7 @@ card(s, 6.8, 1.9, 5.8, 4.2, 'Performance', ['• Scripts du cœur regroupés et 
 why(s, 'Limite : la couverture des tests automatiques n’est pas exhaustive ; temps de chargement mesuré à compléter.', y=6.35)
 
 # 9 publication
-s = slide('Étape 6 · Publier', 'Un seul dépôt public : sources et site ensemble', "Le projet vit dans un seul dépôt GitHub public, PAYMAROC. Il contient le code lisible, les données, les scripts de fabrication, les livrables et le site. GitHub Pages sert le dossier docs : index.html pour le français, en/index.html pour l'anglais. Le script build_pages y génère la version minifiée, versionnée avec le reste. Tous les livrables et les documents de travail, dont le rapport méthodologique, sont téléchargeables.")
+s = slide('Étape 6 · Publier', 'Un seul dépôt public : sources et site ensemble', "Le projet vit dans un seul dépôt GitHub public, PAYMAROC. Il contient le code lisible, les données, les scripts de fabrication, les livrables et le site. GitHub Pages sert le dossier docs : index.html, le site en français. Le script build_pages y génère la version minifiée, versionnée avec le reste. Tous les livrables et les documents de travail, dont le rapport méthodologique, sont téléchargeables.")
 card(s, 0.7, 1.9, 3.7, 3.6, 'Dépôt unique (public)', ['PAYMAROC', 'Code lisible, données', 'Scripts de fabrication (tools/)', 'Livrables, guides, documents de travail'], BRAND, bsize=13)
 arrow(s, 4.5, 3.4, 0.7, 0.4, AMBER)
 card(s, 5.3, 1.9, 3.3, 3.6, 'Scripts de fabrication', ['build.py : Excel et données', 'build_pages.py : site minifié dans docs/', 'Résultat commité dans le dépôt'], 'B8851E', fill=MIDT, line='B8851E', bsize=13)
