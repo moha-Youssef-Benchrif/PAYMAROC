@@ -1,5 +1,5 @@
 // Généré par tools/build_pages.py — ne pas modifier à la main.
-const CACHE = 'paymaroc-ba45b670f0', FILES = ["./", "assets/app.min.js", "assets/apple-touch-icon.png", "assets/banner-en.png", "assets/banner.png", "assets/excel.js", "assets/extra.min.js", "assets/favicon.svg", "assets/logo-192.png", "assets/logo-512.png", "assets/logo-horizontal.png", "assets/logo-mark.svg", "assets/logo-maskable-512.png", "assets/logo.svg", "index.html", "manifest.webmanifest"];
+const CACHE = 'paymaroc-060b8de068', FILES = ["./", "assets/app.min.js", "assets/apple-touch-icon.png", "assets/banner-en.png", "assets/banner.png", "assets/excel.js", "assets/extra.min.js", "assets/favicon.svg", "assets/logo-192.png", "assets/logo-512.png", "assets/logo-horizontal.png", "assets/logo-mark.svg", "assets/logo-maskable-512.png", "assets/logo.svg", "index.html", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('paymaroc-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

@@ -86,6 +86,9 @@ button.chip{font-family:inherit}
 @media (pointer:coarse){
   button.chip{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:44px;padding:4px 10px;font-size:.82rem}
   .paper button.chip,.slide button.chip{display:inline-block;min-height:0;min-width:0;padding:2px 8px}
+  /* liens dans le texte : zone de toucher ≥ 44 px sans changer la mise en page (le padding d'un lien en ligne n'agrandit pas la ligne) */
+  main :is(p,li,td,.small) a[href^="#/"]:not(.btn):not(.tn){padding:15px 6px;margin:-15px -6px;position:relative;z-index:1}
+  .paper a,.slide a{padding:0!important;margin:0!important;position:static!important;z-index:auto!important}
 }
 /* heatmap */
 .hm{display:grid;grid-template-columns:28px repeat(5,1fr);gap:3px;align-items:stretch}
