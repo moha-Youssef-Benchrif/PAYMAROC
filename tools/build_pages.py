@@ -30,13 +30,6 @@ def page(src, dst, boot_label, sw='sw.js', pre=''):
     assert 'styles.css' not in html and 'app.min.js' in html and 'class="boot"' in html
     open(dst, 'w', encoding='utf-8').write(html)
 page(f'{root}/index.html', f'{out}/index.html', 'Chargement…'); open(f'{out}/.nojekyll', 'w').close()
-# version anglaise : scripts traduits (tools/i18n/build_en.js → en/assets), mêmes styles et images
-if os.path.isdir(f'{root}/en/assets'):
-    os.makedirs(f'{out}/en/assets')
-    open(f'{out}/en/assets/app.min.js', 'w', encoding='utf-8').write(minify_js([rd(f'{root}/en/assets/{f}') for f in CORE]))
-    open(f'{out}/en/assets/extra.min.js', 'w', encoding='utf-8').write(minify_js([rd(f'{root}/en/assets/{f}') for f in EXTRA]))
-    shutil.copy(f'{root}/en/assets/excel.js', f'{out}/en/assets/excel.js')
-    page(f'{root}/en/index.html', f'{out}/en/index.html', 'Loading…', '../sw.js', '../')
 print('OK', out, '| app.min.js', len(js) // 1024, 'Ko | extra.min.js', len(extra) // 1024, 'Ko | CSS', len(css) // 1024, 'Ko')
 
 # manifeste d'application (installation « Ajouter à l'écran d'accueil ») : un par langue
@@ -48,7 +41,6 @@ def manifest(lang, base, name, desc):
                        'start_url': './', 'scope': './' if lang == 'fr' else '../', 'display': 'standalone', 'orientation': 'any',
                        'theme_color': '#1f6b45', 'background_color': '#f5f7f6', 'categories': ['education', 'finance'], 'icons': icons}, ensure_ascii=False, indent=2)
 open(f'{out}/manifest.webmanifest', 'w', encoding='utf-8').write(manifest('fr', '', 'PayMaroc — Maîtrise des risques', "Site interactif : maîtrise des risques d'une fintech en phase de croissance (cas fictif)."))
-if os.path.isdir(f'{out}/en'): open(f'{out}/en/manifest.webmanifest', 'w', encoding='utf-8').write(manifest('en', '../', 'PayMaroc — Risk management', 'Interactive site: risk management for a fintech in its growth phase (fictional case).'))
 
 # service worker : met le site en cache (HTML, scripts, styles, images) pour l'usage hors connexion ; pas les téléchargements
 files = sorted(os.path.relpath(os.path.join(d, f), out).replace(os.sep, '/') for d, _, fs in os.walk(out) for f in fs if not os.path.relpath(os.path.join(d, f), out).startswith('downloads/') and f not in ('sw.js', '.nojekyll'))

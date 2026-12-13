@@ -134,7 +134,7 @@ why(s, 'Limite : la couverture des tests automatiques n’est pas exhaustive ; t
 s = slide('Étape 6 · Publier', 'Un seul dépôt public : sources et site ensemble', "Le projet vit dans un seul dépôt GitHub public, PAYMAROC. Il contient le code lisible, les données, les scripts de fabrication, les livrables et le site. GitHub Pages sert le dossier docs : index.html pour le français, en/index.html pour l'anglais. Le script build_pages y génère la version minifiée, versionnée avec le reste. Tous les livrables et les documents de travail, dont le rapport méthodologique, sont téléchargeables.")
 card(s, 0.7, 1.9, 3.7, 3.6, 'Dépôt unique (public)', ['PAYMAROC', 'Code lisible, données', 'Scripts de fabrication (tools/)', 'Livrables, guides, documents de travail'], BRAND, bsize=13)
 arrow(s, 4.5, 3.4, 0.7, 0.4, AMBER)
-card(s, 5.3, 1.9, 3.3, 3.6, 'Scripts de fabrication', ['build.py : Excel et données', 'i18n : version anglaise', 'build_pages.py : site minifié dans docs/', 'Résultat commité dans le dépôt'], 'B8851E', fill=MIDT, line='B8851E', bsize=13)
+card(s, 5.3, 1.9, 3.3, 3.6, 'Scripts de fabrication', ['build.py : Excel et données', 'build_pages.py : site minifié dans docs/', 'Résultat commité dans le dépôt'], 'B8851E', fill=MIDT, line='B8851E', bsize=13)
 arrow(s, 8.7, 3.4, 0.7, 0.4, AMBER)
 card(s, 9.5, 1.9, 3.1, 3.6, 'GitHub Pages', ['Sert le dossier docs/', 'Site minifié : FR et en/ (EN)', 'Tous les livrables téléchargeables'], BRAND, bsize=13)
 tx(s, 0.7, 5.65, 11.9, 0.5, 'Statique : aucune base de données, aucun serveur, aucune donnée personnelle collectée.', 14, False, INK)
