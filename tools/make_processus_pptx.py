@@ -136,7 +136,7 @@ card(s, 0.7, 1.9, 3.7, 3.6, 'Dépôt unique (public)', ['PAYMAROC', 'Code lisibl
 arrow(s, 4.5, 3.4, 0.7, 0.4, AMBER)
 card(s, 5.3, 1.9, 3.3, 3.6, 'Scripts de fabrication', ['build.py : Excel et données', 'build_pages.py : site minifié dans docs/', 'Résultat commité dans le dépôt'], 'B8851E', fill=MIDT, line='B8851E', bsize=13)
 arrow(s, 8.7, 3.4, 0.7, 0.4, AMBER)
-card(s, 9.5, 1.9, 3.1, 3.6, 'GitHub Pages', ['Sert le dossier docs/', 'Site minifié : FR et en/ (EN)', 'Tous les livrables téléchargeables'], BRAND, bsize=13)
+card(s, 9.5, 1.9, 3.1, 3.6, 'GitHub Pages', ['Sert le dossier docs/', 'Site minifié en français', 'Tous les livrables téléchargeables'], BRAND, bsize=13)
 tx(s, 0.7, 5.65, 11.9, 0.5, 'Statique : aucune base de données, aucun serveur, aucune donnée personnelle collectée.', 14, False, INK)
 why(s, 'Pourquoi un seul dépôt : sources, livrables et site vivent ensemble ; docs/ est régénéré par un script, sans second dépôt à synchroniser.', y=6.35)
 
