@@ -81,11 +81,16 @@ button.chip{font-family:inherit}
 .chip:hover{filter:brightness(.95);outline:2px solid var(--brand)}
 .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--brand);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:8px;outline:3px solid var(--ink);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tw:focus-visible,.xlbox:focus-visible,pre.raw:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tw:focus-visible,.xlbox:focus-visible,pre.raw:focus-visible,.paper:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* contrôles natifs (barres de défilement, listes) alignés sur le thème */
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
 /* écrans tactiles : cible de toucher plus grande pour les puces de risque (boutons) */
 @media (pointer:coarse){
   button.chip{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:44px;padding:4px 10px;font-size:.82rem}
   .paper button.chip,.slide button.chip{display:inline-block;min-height:0;min-width:0;padding:2px 8px}
+  @media screen{.paper button.chip{min-height:24px;min-width:24px;display:inline-flex;align-items:center;justify-content:center}}  /* cible tactile ≥ 24 px à l'écran (pas à l'impression) */
   /* liens dans le texte : zone de toucher ≥ 44 px sans changer la mise en page (le padding d'un lien en ligne n'agrandit pas la ligne) */
   main :is(p,li,td,.small) a[href^="#/"]:not(.btn):not(.tn){padding:15px 6px;margin:-15px -6px;position:relative;z-index:1}
   .paper a,.slide a{padding:0!important;margin:0!important;position:static!important;z-index:auto!important}

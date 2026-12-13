@@ -224,7 +224,7 @@ function a11y() {
   // éléments cliquables sans équivalent clavier : barres du tableau de bord
   document.querySelectorAll('#view [data-risk]').forEach(e => { if (!e.matches('button,a,select,input,[tabindex]') && !e.closest('button,a') && !e.querySelector('button,a,[tabindex],[data-risk]')) { e.tabIndex = 0; e.setAttribute('role', 'button'); if (!e.hasAttribute('aria-label')) e.setAttribute('aria-label', (e.title || e.textContent).trim().replace(/\s+/g, ' ').slice(0, 120)); } });
   document.querySelectorAll('#view select[data-st]').forEach(s => { const r = s.closest('tr'); s.setAttribute('aria-label', 'Statut de l\'incident ' + (r ? r.cells[0].textContent.trim() : '')); });
-  const zs = document.querySelectorAll('#view .tw,#view .xlbox,#view pre.raw'); let zn = 0;
+  const zs = document.querySelectorAll('#view .tw,#view .xlbox,#view pre.raw,#view .paper'); let zn = 0;
   zs.forEach(w => {
     if (w.matches('pre.raw') || w.scrollWidth > w.clientWidth + 2 || w.scrollHeight > w.clientHeight + 2) { zn++; w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Zone défilante' + (zs.length > 1 ? ' ' + zn : '')); }
     else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); }
