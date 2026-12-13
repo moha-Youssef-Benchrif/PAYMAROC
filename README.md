@@ -2,9 +2,7 @@
   <img src="assets/banner.png" alt="PayMaroc · Risk Cockpit : maîtrise des risques d'une fintech en phase de croissance" width="100%">
 </p>
 
-<p align="center"><sub><b>🇫🇷 Français</b> · <a href="README.en.md">🇬🇧 English</a></sub></p>
-
-<p align="center"><sub>📄 <a href="RESUME.md">Résumé du projet en une page</a> · <a href="RESUME.en.md">English summary</a></sub></p>
+<p align="center"><sub>📄 <a href="RESUME.md">Résumé du projet en une page</a></sub></p>
 
 <h1 align="center">PayMaroc · Risk Cockpit</h1>
 
@@ -236,9 +234,7 @@ pip install openpyxl python-docx python-pptx
 python3 tools/build.py        # contrôles + assets/data.js + classeur Excel
 
 # Préparer la version publiable (scripts minifiés, 4 livrables + note PDF)
-# Version anglaise du site (en/) : traduit l'interface et les données, à relancer après toute modification du texte
-ACORN=/chemin/vers/acorn node tools/i18n/build_en.js   # npm i acorn
-python3 tools/build_pages.py  # télécharge esbuild au besoin (npm) ; inclut docs/en/
+python3 tools/build_pages.py  # télécharge esbuild au besoin (npm)
 
 # Tests de fumée (nécessite Playwright)
 npm i playwright && npx playwright install chromium
@@ -283,7 +279,6 @@ node tools/test_features.js
 │   ├── lib.js · views.js · transp.js · ui.js · main.js   # cœur (chargé au démarrage)
 │   └── report.js · train.js · excelview.js               # chargés à la demande
 ├── data/paymaroc.json      # source unique de vérité
-├── en/                     # GÉNÉRÉ : version anglaise du site (tools/i18n/build_en.js)
 ├── downloads/              # livrables (Word, Excel, PowerPoint, PDF)
 ├── tools/                  # fabrication, export, tests
 ├── docs/                   # GÉNÉRÉ : site minifié servi par GitHub Pages (tools/build_pages.py)

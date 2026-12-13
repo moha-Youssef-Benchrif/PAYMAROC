@@ -53,7 +53,7 @@ if os.path.isdir(f'{out}/en'): open(f'{out}/en/manifest.webmanifest', 'w', encod
 # service worker : met le site en cache (HTML, scripts, styles, images) pour l'usage hors connexion ; pas les téléchargements
 files = sorted(os.path.relpath(os.path.join(d, f), out).replace(os.sep, '/') for d, _, fs in os.walk(out) for f in fs if not os.path.relpath(os.path.join(d, f), out).startswith('downloads/') and f not in ('sw.js', '.nojekyll'))
 version = hashlib.sha1(b''.join(rd(f'{out}/{f}').encode() if f.endswith(('.js', '.html', '.css', '.svg')) else open(f'{out}/{f}', 'rb').read() for f in files)).hexdigest()[:10]
-precache = ['./', 'en/'] + files
+precache = ['./'] + files
 open(f'{out}/sw.js', 'w', encoding='utf-8').write(f"""// Généré par tools/build_pages.py — ne pas modifier à la main.
 const CACHE = 'paymaroc-{version}', FILES = {json.dumps(precache)};
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {{ cache: 'reload' }})))).then(() => self.skipWaiting())));
@@ -61,7 +61,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Prom
 self.addEventListener('fetch', e => {{
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/downloads/')) return;   // téléchargements : réseau seulement
-  e.respondWith(caches.open(CACHE).then(c => c.match(r, {{ ignoreSearch: true }}).then(hit => hit || fetch(r).catch(() => r.mode === 'navigate' ? c.match(u.pathname.includes('/en/') ? 'en/' : './') : Response.error()))));
+  e.respondWith(caches.open(CACHE).then(c => c.match(r, {{ ignoreSearch: true }}).then(hit => hit || fetch(r).catch(() => r.mode === 'navigate' ? c.match('./') : Response.error()))));
 }});
 """)
 print('service worker : version', version, '|', len(precache), 'fichiers en cache')
