@@ -403,3 +403,8 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 .nav a{z-index:1}.nav a.on{background:transparent;box-shadow:none}
 @media (prefers-reduced-motion:reduce){#view,.nav-pill{transition:none!important}#view.enter{animation:none}}
 @media print{.tw::before{display:none!important}}
+
+/* bouton de thème de l'en-tête mobile : icône seule, cible tactile 44 px */
+.tb-theme{min-width:44px;min-height:44px;padding:0 10px;font-size:1.15rem;line-height:1;justify-content:center}
+.topbar .row{display:flex;align-items:center;gap:8px}
+@media print{.tb-theme{display:none!important}}
