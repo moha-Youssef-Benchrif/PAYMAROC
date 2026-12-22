@@ -408,3 +408,44 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 .tb-theme{min-width:44px;min-height:44px;padding:0 10px;font-size:1.15rem;line-height:1;justify-content:center}
 .topbar .row{display:flex;align-items:center;gap:8px}
 @media print{.tb-theme{display:none!important}}
+
+/* Rapport et Note : suivent le thème à l'écran ; l'impression reste claire (document imprimé) */
+@media screen and (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .paper{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root:not([data-theme="light"]) .paper h1,:root:not([data-theme="light"]) .paper .cover h1{color:var(--brand);border-bottom-color:var(--brand)}
+:root:not([data-theme="light"]) .paper h2{color:var(--ink)}
+:root:not([data-theme="light"]) .paper .src{color:var(--ink2)}
+:root:not([data-theme="light"]) .paper th{background:#1f6b45;color:#fff}
+:root:not([data-theme="light"]) .paper th.kvh{color:var(--ink);border-color:var(--line)}
+:root:not([data-theme="light"]) .paper td{border-color:var(--line);color:var(--ink)}
+:root:not([data-theme="light"]) .paper .dia{border-color:var(--line)}
+:root:not([data-theme="light"]) .paper .hyp{background:var(--mid-bg);color:var(--mid);border-color:var(--mid)}
+:root:not([data-theme="light"]) .paper [style*="color:#1f6b45"]{color:var(--brand)!important}
+:root:not([data-theme="light"]) .paper [style*="color:#555"],:root:not([data-theme="light"]) .paper [style*="color:#444"],:root:not([data-theme="light"]) .paper [style*="color:#666"]{color:var(--ink2)!important}
+:root:not([data-theme="light"]) .paper [style*="solid #1f6b45"]{border-color:var(--brand)!important}
+:root:not([data-theme="light"]) .paper [style*="#cfd8d2"]{border-color:var(--line)!important}
+:root:not([data-theme="light"]) .paper .cover-logo svg text{fill:var(--ink)}
+:root:not([data-theme="light"]) .paper .cover-logo svg text tspan{fill:var(--brand)}
+:root:not([data-theme="light"]) .paper .cover-logo svg text:last-of-type{fill:var(--ink2)}
+}
+@media screen{
+:root[data-theme="dark"] .paper{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .paper h1,:root[data-theme="dark"] .paper .cover h1{color:var(--brand);border-bottom-color:var(--brand)}
+:root[data-theme="dark"] .paper h2{color:var(--ink)}
+:root[data-theme="dark"] .paper .src{color:var(--ink2)}
+:root[data-theme="dark"] .paper th{background:#1f6b45;color:#fff}
+:root[data-theme="dark"] .paper th.kvh{color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .paper td{border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .paper .dia{border-color:var(--line)}
+:root[data-theme="dark"] .paper .hyp{background:var(--mid-bg);color:var(--mid);border-color:var(--mid)}
+:root[data-theme="dark"] .paper [style*="color:#1f6b45"]{color:var(--brand)!important}
+:root[data-theme="dark"] .paper [style*="color:#555"],:root[data-theme="dark"] .paper [style*="color:#444"],:root[data-theme="dark"] .paper [style*="color:#666"]{color:var(--ink2)!important}
+:root[data-theme="dark"] .paper [style*="solid #1f6b45"]{border-color:var(--brand)!important}
+:root[data-theme="dark"] .paper [style*="#cfd8d2"]{border-color:var(--line)!important}
+:root[data-theme="dark"] .paper .cover-logo svg text{fill:var(--ink)}
+:root[data-theme="dark"] .paper .cover-logo svg text tspan{fill:var(--brand)}
+:root[data-theme="dark"] .paper .cover-logo svg text:last-of-type{fill:var(--ink2)}
+}
+
+/* impression : toujours fond blanc, quel que soit le thème (marges de page comprises) */
+@media print{html,body{background:#fff!important;color:#111}}
