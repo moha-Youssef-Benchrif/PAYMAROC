@@ -24,10 +24,23 @@ const TITLES = { dash: 'Tableau de bord', cadrage: 'Cadrage', registre: 'Registr
 let cur = 'dash', KEEP = false;
 function shell() {
   $('#app').innerHTML = `<aside class="side" id="side"><a class="brand" href="#/dash" aria-label="PayMaroc, retour au tableau de bord"><svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="Logo PayMaroc"><rect width="48" height="48" rx="12" fill="var(--brand)"/><g fill="none" stroke="var(--surface)" stroke-opacity=".4"><rect x="8" y="8" width="8" height="8" rx="2"/><rect x="8" y="20" width="8" height="8" rx="2"/><rect x="20" y="8" width="8" height="8" rx="2"/></g><g fill="var(--surface)"><rect x="7.5" y="31.5" width="9" height="9" rx="2.2"/><rect x="19.5" y="31.5" width="9" height="9" rx="2.2"/><rect x="19.5" y="19.5" width="9" height="9" rx="2.2"/><rect x="31.5" y="31.5" width="9" height="9" rx="2.2"/><rect x="31.5" y="19.5" width="9" height="9" rx="2.2"/></g><rect x="31.5" y="7.5" width="9" height="9" rx="2.2" fill="#F0B656"/></svg><div><b class="wm">Pay<span>Maroc</span></b><small>Maîtrise des risques · G5 · 5GF</small></div></a>
+  <div style="margin:2px 8px 4px"><button class="btn" id="themebtn" type="button" style="width:100%;justify-content:center;min-height:40px"></button></div>
   <nav class="nav" id="nav">${NAV.map(n => n[0] === 'grp' ? `<div class="grp">${n[1]}</div>` : `<a href="#/${n[0]}" data-n="${n[0]}"><span class="ic">${navIcon(n[0]) || n[1]}</span>${n[2]}</a>`).join('')}</nav>
   <div><div class="grp" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 8px">Cotation affichée</div><div class="seg" style="margin:4px 8px;display:flex"><button id="m-now" style="flex:1">Actuelle</button><button id="m-tgt" style="flex:1">Cible</button><button id="m-plan" style="flex:1">Plan</button></div><div id="ovflag" class="small" style="margin:6px 8px;color:var(--mid)"></div><div class="row" style="margin:6px 8px"><button class="btn" id="tr-toggle" aria-pressed="false" title="Affiche la provenance de chaque chiffre">◌ Transparence</button><button class="btn" id="theme">◐ Thème</button></div><div style="margin:6px 8px"><button class="btn" id="srch" style="width:100%;text-align:left">⌕ Rechercher <span class="muted small" style="float:right">Ctrl K</span></button></div></div>
   <div class="foot">${D.meta.ecole} · ${D.meta.professeur}<br>Cas fictif — hypothèses signalées.<br>P × G : règle pédagogique.</div></aside>
   <main class="main" id="view" tabindex="-1"></main>`;
+  // thème : Auto (préférence du système) → Clair → Sombre ; choix mémorisé (localStorage), sans effet si le stockage est bloqué
+  const THEMES = [['auto', 'Thème : auto', '◐'], ['light', 'Thème : clair', '☀'], ['dark', 'Thème : sombre', '☾']];
+  const themeNow = () => { try { const t = localStorage.getItem('pm_theme'); return t === 'light' || t === 'dark' ? t : 'auto'; } catch (e) { return 'auto'; } };
+  const themeApply = t => {
+    const r = document.documentElement; if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
+    const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', t === 'auto' ? (m.media.includes('dark') ? '#0a110e' : '#f5f7f6') : (dark ? '#0a110e' : '#f5f7f6')));
+    const th = THEMES.find(x => x[0] === t), b = $('#themebtn');
+    if (b) { b.textContent = th[2] + ' ' + th[1]; b.setAttribute('aria-label', th[1] + ' — changer (auto, clair, sombre)'); }
+  };
+  themeApply(themeNow());
+  $('#themebtn').addEventListener('click', () => { const n = THEMES[(THEMES.findIndex(x => x[0] === themeNow()) + 1) % 3][0]; try { n === 'auto' ? localStorage.removeItem('pm_theme') : localStorage.setItem('pm_theme', n); } catch (e) { } themeApply(n); const l = $('#live'); if (l) l.textContent = THEMES.find(x => x[0] === n)[1]; });
   const skip = '<a class="skip" href="#/" data-skip>Aller au contenu</a>';  // lien d'évitement : en-tête mobile + barre latérale bureau
   [document.querySelector('header.topbar'), $('#side')].forEach(c => c && !c.querySelector('.skip') && c.insertAdjacentHTML('afterbegin', skip));
   document.querySelectorAll('.skip').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('#view').focus(); }));
