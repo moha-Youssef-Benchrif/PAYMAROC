@@ -449,3 +449,21 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 
 /* impression : toujours fond blanc, quel que soit le thème (marges de page comprises) */
 @media print{html,body{background:#fff!important;color:#111}}
+
+/* Présentation (Soutenance) : diapositives en thème sombre à l'écran ; PPTX et impression inchangés */
+@media screen and (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .slide{background:#16211b;color:#e8f0eb;--ink:#e8f0eb;--ink2:#b3c3b9;--surface:#16211b;--surface2:#1c2a23;--line:#2a3b32;--brand:#4cc38a;--brand-tint:#1b3126;--hi:#ff8f80;--hi-bg:#47221e;--mid:#f0b656;--mid-bg:#42331a;--lo:#6fd3a2;--lo-bg:#1b3a2a;--muted:#8a9d92;--tgt:#7fb0e6;--cur:#4cc38a}
+:root:not([data-theme="light"]) .slide svg text{fill:var(--ink)}
+:root:not([data-theme="light"]) .slide svg text tspan{fill:var(--brand)}
+:root:not([data-theme="light"]) .slide svg text:last-of-type{fill:var(--ink2)}
+:root:not([data-theme="light"]) .slide [style*="color:#1f6b45"]{color:var(--brand)!important}
+:root:not([data-theme="light"]) .slide [style*="color:#555"],:root:not([data-theme="light"]) .slide [style*="color:#444"],:root:not([data-theme="light"]) .slide [style*="color:#666"]{color:var(--ink2)!important}
+}
+@media screen{
+:root[data-theme="dark"] .slide{background:#16211b;color:#e8f0eb;--ink:#e8f0eb;--ink2:#b3c3b9;--surface:#16211b;--surface2:#1c2a23;--line:#2a3b32;--brand:#4cc38a;--brand-tint:#1b3126;--hi:#ff8f80;--hi-bg:#47221e;--mid:#f0b656;--mid-bg:#42331a;--lo:#6fd3a2;--lo-bg:#1b3a2a;--muted:#8a9d92;--tgt:#7fb0e6;--cur:#4cc38a}
+:root[data-theme="dark"] .slide svg text{fill:var(--ink)}
+:root[data-theme="dark"] .slide svg text tspan{fill:var(--brand)}
+:root[data-theme="dark"] .slide svg text:last-of-type{fill:var(--ink2)}
+:root[data-theme="dark"] .slide [style*="color:#1f6b45"]{color:var(--brand)!important}
+:root[data-theme="dark"] .slide [style*="color:#555"],:root[data-theme="dark"] .slide [style*="color:#444"],:root[data-theme="dark"] .slide [style*="color:#666"]{color:var(--ink2)!important}
+}
