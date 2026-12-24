@@ -478,3 +478,4 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 @media (orientation:portrait) and (max-width:700px){.deck .rot{display:block}}
 @media (max-width:700px){.deck .bar2{padding:6px 10px}.notes{max-height:16vh;font-size:.78rem;padding:8px 12px}}
 @media (max-height:520px){.deck .bar2{padding:4px 10px;gap:6px}.deck .bar2 .btn{min-height:36px;min-width:36px;padding:2px 10px}}
+.deck .stage{touch-action:pan-y pinch-zoom}

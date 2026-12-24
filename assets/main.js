@@ -132,6 +132,12 @@ function deckShow(i) {
   $('#dnotes').textContent = `Notes (${s.who}, ~${s.sec} s) : ${s.notes}`; $('#dpos').textContent = `${dk.i + 1}/${SLIDES.length} — ${s.t}`;
 }
 function deckFit() { const st = $('#stage'); if (!st || !st.clientWidth) return; st.style.setProperty('--k', Math.max(0.1, Math.min(1, (st.clientWidth - 12) / 1180, (st.clientHeight - 12) / 664)).toFixed(4)); }
+// balayage tactile : gauche = suivante, droite = précédente (geste horizontal net, un seul doigt)
+{ let t0 = null; const inStage = e => e.target.closest && e.target.closest('#stage');
+  document.addEventListener('touchstart', e => { t0 = inStage(e) && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
+  document.addEventListener('touchcancel', () => { t0 = null; }, { passive: true });
+  document.addEventListener('touchend', e => { if (!t0 || !e.changedTouches.length) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y, dt = Date.now() - t0.t; t0 = null;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && dt < 800) deckShow(dk.i + (dx < 0 ? 1 : -1)); }, { passive: true }); }
 window.addEventListener('resize', deckFit); window.addEventListener('orientationchange', () => setTimeout(deckFit, 250));
 function deckOpen() { const m = S.mode; S.mode = 'now'; $('#deck').classList.add('on'); $('#deck').classList.toggle('nonotes', innerHeight < 520); deckShow(0); dk.m = m; }
 function deckClose() { $('#deck').classList.remove('on'); S.mode = dk.m || S.mode; clearInterval(dk.iv); dk.iv = null; dk.t0 = null; $('#dtimer').textContent = '12:00'; }
@@ -205,7 +211,7 @@ document.addEventListener('keydown', e => {
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', () => {
   document.body.insertAdjacentHTML('beforeend', `<div class="drawer-bg" id="dbg"><aside class="drawer" id="drawer" onclick="event.stopPropagation()"></aside></div>
-  <div class="deck" id="deck"><div class="bar2"><b id="dpos"></b><span class="sp" style="flex:1"></span><span id="dtimer" style="font-variant-numeric:tabular-nums;font-weight:700">12:00</span><button class="btn" id="dtoggle">⏱ Chrono</button><button class="btn" id="dnbtn" aria-pressed="true">Notes</button><button class="btn" id="dprev">←</button><button class="btn" id="dnext">→</button><button class="btn" id="dclose">✕ Quitter</button></div><div class="rot" role="note">↻ Tournez l'appareil en horizontal pour mieux lire les diapositives.</div><div class="stage" id="stage"></div><div class="notes" id="dnotes"></div></div>`);
+  <div class="deck" id="deck"><div class="bar2"><b id="dpos"></b><span class="sp" style="flex:1"></span><span id="dtimer" style="font-variant-numeric:tabular-nums;font-weight:700">12:00</span><button class="btn" id="dtoggle">⏱ Chrono</button><button class="btn" id="dnbtn" aria-pressed="true">Notes</button><button class="btn" id="dprev">←</button><button class="btn" id="dnext">→</button><button class="btn" id="dclose">✕ Quitter</button></div><div class="rot" role="note">↻ Tournez l'appareil en horizontal pour mieux lire. Balayez pour changer de diapositive.</div><div class="stage" id="stage"></div><div class="notes" id="dnotes"></div></div>`);
   shell(); initTransp();
   $('#view').insertAdjacentHTML('beforebegin', '');
   route(); setTimeout(loadFonts, 700);
