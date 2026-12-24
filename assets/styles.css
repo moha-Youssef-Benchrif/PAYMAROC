@@ -170,15 +170,15 @@ summary{cursor:pointer;font-weight:600}
 .deck.on{display:flex}
 .deck .bar2{display:flex;gap:12px;align-items:center;padding:8px 16px;background:#16211b;font-size:.85rem}
 .deck .bar2 .btn{background:#1f2e26;color:#eaf2ed;border-color:#34493c}
-.stage{flex:1;display:grid;place-items:center;padding:16px;overflow:auto}
-.slide{width:min(1180px,100%);aspect-ratio:16/9;background:#fff;color:#17231d;border-radius:10px;padding:34px 44px;overflow:hidden;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;position:relative;overflow:hidden}
+.slide{width:1180px;height:664px;flex:none;position:absolute;left:50%;top:50%;margin:-332px 0 0 -590px;transform:scale(var(--k,1));transform-origin:center center;background:#fff;color:#17231d;border-radius:10px;padding:34px 44px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column}
 .slide{--ink:#17231d;--ink2:#4a5a51;--surface:#fff;--surface2:#eef3f0;--line:#d8e2dc;--brand:#1f6b45;--brand-tint:#e4f1e9;--hi:#b0301f;--hi-bg:#f9dcd8;--mid:#8f5a05;--mid-bg:#fbebc8;--lo:#26704a;--lo-bg:#d7eddf;--muted:#5d6e64;--tgt:#3b6ea5;--cur:#1f6b45}
 .slide h2{font-size:1.7rem;color:var(--brand);margin-bottom:.35em}
 .slide .kick{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .slide .body{flex:1;min-height:0;font-size:1rem}
 .slide .sn{position:absolute;right:20px;bottom:10px;font-size:.75rem;color:var(--muted)}
 .notes{padding:10px 18px;background:#16211b;font-size:.84rem;color:#b9cbc0;max-height:20vh;overflow:auto}
-.slide .hm .cell{min-height:56px}
+.slide .hm .cell{min-height:46px}
 .slide table{font-size:.8rem} .slide td,.slide th{padding:5px 8px}
 /* paper (report, note) */
 .paper{overflow-x:auto;background:#fff;color:#111;max-width:820px;margin:0 auto;padding:28px 34px;border:1px solid var(--line);border-radius:6px;font:11pt/1.25 "Times New Roman",Georgia,serif;box-shadow:var(--shadow)}
@@ -467,3 +467,14 @@ table.xl2{width:100%;font-size:.84rem}table.xl2 th{position:static}
 :root[data-theme="dark"] .slide [style*="color:#1f6b45"]{color:var(--brand)!important}
 :root[data-theme="dark"] .slide [style*="color:#555"],:root[data-theme="dark"] .slide [style*="color:#444"],:root[data-theme="dark"] .slide [style*="color:#666"]{color:var(--ink2)!important}
 }
+
+/* lecteur de diapositives : la diapositive garde sa mise en page 1180×664 et se met à l'échelle de l'écran (téléphone, tablette) */
+.deck .bar2{flex-wrap:wrap;gap:8px}
+.deck #dpos{flex:1 1 140px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.deck .bar2 .sp{display:none}
+.deck .bar2 .btn{min-height:40px;min-width:40px}
+.deck.nonotes .notes{display:none}
+.deck .rot{display:none;padding:6px 12px;background:#1f2e26;color:#eaf2ed;font-size:.8rem;text-align:center}
+@media (orientation:portrait) and (max-width:700px){.deck .rot{display:block}}
+@media (max-width:700px){.deck .bar2{padding:6px 10px}.notes{max-height:16vh;font-size:.78rem;padding:8px 12px}}
+@media (max-height:520px){.deck .bar2{padding:4px 10px;gap:6px}.deck .bar2 .btn{min-height:36px;min-width:36px;padding:2px 10px}}

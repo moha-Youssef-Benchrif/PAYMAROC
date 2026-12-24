@@ -128,9 +128,12 @@ let dk = { i: 0, t0: null, iv: null };
 function deckShow(i) {
   dk.i = Math.max(0, Math.min(SLIDES.length - 1, i)); const s = SLIDES[dk.i];
   $('#stage').innerHTML = `<div class="slide">${dk.i === 0 ? '' : '<span class="slide-logo">' + LOGO_M.replace('width="26" height="26"', 'width="34" height="34"') + '</span>'}${s.h()}<div class="sn">${dk.i + 1} / ${SLIDES.length} · ${s.who}</div></div>`;
+  deckFit();
   $('#dnotes').textContent = `Notes (${s.who}, ~${s.sec} s) : ${s.notes}`; $('#dpos').textContent = `${dk.i + 1}/${SLIDES.length} — ${s.t}`;
 }
-function deckOpen() { const m = S.mode; S.mode = 'now'; $('#deck').classList.add('on'); deckShow(0); dk.m = m; }
+function deckFit() { const st = $('#stage'); if (!st || !st.clientWidth) return; st.style.setProperty('--k', Math.max(0.1, Math.min(1, (st.clientWidth - 12) / 1180, (st.clientHeight - 12) / 664)).toFixed(4)); }
+window.addEventListener('resize', deckFit); window.addEventListener('orientationchange', () => setTimeout(deckFit, 250));
+function deckOpen() { const m = S.mode; S.mode = 'now'; $('#deck').classList.add('on'); $('#deck').classList.toggle('nonotes', innerHeight < 520); deckShow(0); dk.m = m; }
 function deckClose() { $('#deck').classList.remove('on'); S.mode = dk.m || S.mode; clearInterval(dk.iv); dk.iv = null; dk.t0 = null; $('#dtimer').textContent = '12:00'; }
 function deckTimer() { if (dk.iv) { clearInterval(dk.iv); dk.iv = null; $('#dtoggle').textContent = '⏱ Chrono'; return; } dk.t0 = Date.now(); $('#dtoggle').textContent = '⏸ Pause'; dk.iv = setInterval(() => { const left = 720 - Math.floor((Date.now() - dk.t0) / 1000); const a = Math.abs(left); $('#dtimer').textContent = (left < 0 ? '-' : '') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0'); $('#dtimer').style.color = left < 60 ? '#ff8f80' : ''; }, 500); }
 
@@ -155,7 +158,7 @@ document.addEventListener('click', e => {
   if (t.id === 'n-add') { const d = $('#n-desc').value.trim(); if (!d) { $('#n-desc').focus(); return; } const n = INC.length + 1, dt = new Date(), ech = new Date(dt.getTime() + 7 * 864e5); INC.push({ id: 'INC-' + String(n).padStart(3, '0'), date: dt.toISOString().slice(0, 16).replace('T', ' '), source: $('#n-src').value, desc: d, service: $('#n-svc').value || '—', crit: simCrit(), risque: $('#n-risk').value, resp: $('#n-resp').value, statut: 'Ouvert', pec: 0, cause: 'À analyser', action: 'À définir', ech: ech.toISOString().slice(0, 10) }); incSave(INC); return render(); }
   if (t.id === 'pages') { const w = $('#report').offsetWidth, h = $('#report').scrollHeight; $('#pg').textContent = 'Estimation grossière : utiliser « Imprimer / PDF » pour le décompte exact (A4).'; return; }
   if (t.id === 'open-deck') return deckOpen();
-  if (t.id === 'dclose') return deckClose(); if (t.id === 'dprev') return deckShow(dk.i - 1); if (t.id === 'dnext') return deckShow(dk.i + 1); if (t.id === 'dtoggle') return deckTimer();
+  if (t.id === 'dnbtn') { const d = $('#deck'); d.classList.toggle('nonotes'); t.setAttribute('aria-pressed', String(!d.classList.contains('nonotes'))); deckFit(); return; } if (t.id === 'dclose') return deckClose(); if (t.id === 'dprev') return deckShow(dk.i - 1); if (t.id === 'dnext') return deckShow(dk.i + 1); if (t.id === 'dtoggle') return deckTimer();
 });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -202,7 +205,7 @@ document.addEventListener('keydown', e => {
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', () => {
   document.body.insertAdjacentHTML('beforeend', `<div class="drawer-bg" id="dbg"><aside class="drawer" id="drawer" onclick="event.stopPropagation()"></aside></div>
-  <div class="deck" id="deck"><div class="bar2"><b id="dpos"></b><span class="sp" style="flex:1"></span><span id="dtimer" style="font-variant-numeric:tabular-nums;font-weight:700">12:00</span><button class="btn" id="dtoggle">⏱ Chrono</button><button class="btn" id="dprev">←</button><button class="btn" id="dnext">→</button><button class="btn" id="dclose">✕ Quitter</button></div><div class="stage" id="stage"></div><div class="notes" id="dnotes"></div></div>`);
+  <div class="deck" id="deck"><div class="bar2"><b id="dpos"></b><span class="sp" style="flex:1"></span><span id="dtimer" style="font-variant-numeric:tabular-nums;font-weight:700">12:00</span><button class="btn" id="dtoggle">⏱ Chrono</button><button class="btn" id="dnbtn" aria-pressed="true">Notes</button><button class="btn" id="dprev">←</button><button class="btn" id="dnext">→</button><button class="btn" id="dclose">✕ Quitter</button></div><div class="rot" role="note">↻ Tournez l'appareil en horizontal pour mieux lire les diapositives.</div><div class="stage" id="stage"></div><div class="notes" id="dnotes"></div></div>`);
   shell(); initTransp();
   $('#view').insertAdjacentHTML('beforebegin', '');
   route(); setTimeout(loadFonts, 700);
